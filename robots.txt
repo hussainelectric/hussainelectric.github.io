@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hussainelectric.github.io/solar-installation/sitemap.xml
