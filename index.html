@@ -2339,6 +2339,133 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
   .nb2-bar-fill{transition:none}
   .nb2-move,.nb2-gallery figure{transition:none}
 }
+
+/* ===== Net Billing: label-fit fixes + light polish + teaching motion =====
+   Text must always stay inside its label/box: pills wrap inside instead of
+   spilling, the unit-swap and day/night toggle scale to their box, and
+   section headings stay on one line (fitHeadingLabels shrinks the font). */
+/* one-line headings, same system as the rest of the site */
+.nb2-hero h2,.nb2-head h3,.nb2-example h3{display:block;width:fit-content;
+  max-width:100%;white-space:nowrap;overflow-wrap:normal;word-break:normal}
+.nb2-head.center h3{margin-inline:auto}
+/* nowrap hero heading must not stretch the hero grid column */
+.nb2-hero-in{grid-template-columns:minmax(0,1fr)}
+.nb2-hero-in>*{min-width:0}
+/* pill labels: wrap inside the pill, never outside it */
+#netbilling .nb-badge,.nb2-kicker,.nb2-factchips li,.nb2-float,
+.nb2-node .nb2-node-tag,.nb2-arrow-label,.nb2-vs-tag,
+.nb2-journey .nb2-step-tag{white-space:normal;overflow-wrap:break-word;
+  max-width:100%;box-sizing:border-box}
+#netbilling .nb-badge,.nb2-kicker,.nb2-node .nb2-node-tag,
+.nb2-arrow-label,.nb2-vs-tag,.nb2-journey .nb2-step-tag{text-align:center}
+.nb2-factchips li,.nb2-float{flex:0 1 auto;min-width:0}
+.nb2-journey .nb2-step-card>div{min-width:0}
+.nb2-price-row>div,.nb2-ex-chip>span{min-width:0}
+#netbilling .btn{max-width:100%;white-space:normal;text-align:center;
+  transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+#netbilling .btn:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+@media(hover:hover) and (pointer:fine){
+  #netbilling .btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+  #netbilling .btn-wa:hover{box-shadow:0 14px 28px rgba(31,170,85,.42)}
+  #netbilling .btn-sun:hover{box-shadow:0 14px 28px rgba(255,183,3,.5)}
+  #netbilling .btn-call:hover{box-shadow:0 14px 28px rgba(244,93,4,.45)}
+  .nb2-toggle button:not([aria-pressed="true"]):hover{color:var(--navy);
+    background:rgba(255,255,255,.65)}
+}
+@media(prefers-color-scheme:dark){
+  @media(hover:hover) and (pointer:fine){
+    .nb2-toggle button:not([aria-pressed="true"]):hover{color:#fff;
+      background:rgba(255,255,255,.12)}
+  }
+}
+#netbilling .btn:active{transform:translateY(0)}
+/* day/night toggle always fits its pill */
+.nb2-toggle-in{width:min(100%,360px)}
+.nb2-toggle button{flex:1 1 0;min-width:0;justify-content:center;padding:10px 12px}
+@media(max-width:400px){
+  .nb2-toggle button{padding:10px 8px;font-size:.95rem;gap:7px}
+  .nb2-toggle button svg{width:18px;height:18px}
+}
+@media(max-width:340px){
+  .nb2-toggle button{font-size:.85rem;padding-inline:5px;gap:6px}
+  .nb2-toggle button svg{width:16px;height:16px}
+}
+/* unit-for-unit swap scales to its white box at every width */
+.nb2-swap{gap:clamp(8px,3vw,16px);padding:20px clamp(8px,3vw,14px)}
+.nb2-swap>div{min-width:0}
+.nb2-swap b{font-size:clamp(1.05rem,5.6vw,2rem)}
+.nb2-swap span{font-size:clamp(1rem,4.6vw,1.4rem)}
+/* example bars: label + units wrap instead of colliding */
+.nb2-bar-top{flex-wrap:wrap;row-gap:2px}
+.nb2-bar-top span{flex:1 1 auto;min-width:0;overflow-wrap:break-word}
+.nb2-bar-top b{flex:0 0 auto}
+[data-nb-count]{font-variant-numeric:tabular-nums}
+@media(max-width:400px){.nb2-bar-top b{font-size:1.05rem}}
+/* subtle polish: softer layered shadows, rounder gallery, tidy rhythm */
+.nb2-flow-card,.nb2-vs-new,.nb2-panel{box-shadow:0 18px 40px rgba(8,39,94,.13)}
+.nb2-gallery figure{border-radius:22px}
+.nb2-head p{margin-top:2px}
+.nb2-bar-row{margin-bottom:18px}
+.nb2-node .nb2-node-tag{margin-top:14px}
+/* energy dots: a small stream Sun -> Home -> Grid by day;
+   at night the stream runs Grid -> Home and the sun side rests */
+.nb2-arrow-line i.nb2-dot-b{animation-delay:-.63s}
+.nb2-arrow-line i.nb2-dot-c{animation-delay:-1.26s}
+.nb2-flow[data-mode="night"] .nb2-arrow.flip .nb2-arrow-line i{animation-direction:reverse}
+.nb2-flow[data-mode="night"] .nb2-arrow:not(.flip) .nb2-arrow-line i{opacity:.25}
+@media(min-width:900px){
+  /* day export flows Home -> Grid (forward), not reversed */
+  .nb2-arrow.flip .nb2-arrow-line i{animation-direction:normal}
+  .nb2-flow[data-mode="night"] .nb2-arrow.flip .nb2-arrow-line i{animation-direction:reverse}
+}
+/* smooth day/night change: card tint, nodes, labels, captions */
+.nb2-flow-card{transition:background .55s ease}
+.nb2-flow-card:has(.nb2-flow[data-mode="night"]){
+  background:linear-gradient(180deg,var(--surface),rgba(8,39,94,.07))}
+.nb2-node{transition:opacity .5s ease,transform .6s ease,filter .45s ease,border-color .45s ease,background .45s ease}
+/* scroll-reveal (polishReveal) fades these in one by one */
+.nb2-move,.nb2-journey li,.nb2-vs-card,.nb2-panel,.nb2-gallery figure,
+.nb2-ex-chip{transition:opacity .6s ease,transform .55s ease,box-shadow .25s ease}
+.nb2-node .nb2-node-ic{transition:transform .55s ease,box-shadow .55s ease}
+.nb2-flow[data-mode="day"] .nb2-node-sun .nb2-node-ic{transform:scale(1.05);
+  box-shadow:0 16px 34px rgba(244,93,4,.45)}
+.nb2-flow[data-mode="night"] .nb2-node-sun .nb2-node-ic{transform:scale(.92)}
+.nb2-flow[data-mode="night"] .nb2-node-grid .nb2-node-ic{transform:scale(1.05);
+  box-shadow:0 16px 34px rgba(14,138,68,.45)}
+.nb2-arrow-label{transition:color .35s ease,border-color .35s ease}
+@keyframes nb2FadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.nb2-flow-caption,.nb2-node .nb2-node-tag,.nb2-arrow-label{animation:nb2FadeUp .45s ease}
+@media(min-width:900px){
+  /* arrow labels sit above the line on desktop; keep that offset while fading */
+  @keyframes nb2FadeUpLabel{from{opacity:0;transform:translateY(-30px)}
+    to{opacity:1;transform:translateY(-38px)}}
+  .nb2-arrow-label{animation:nb2FadeUpLabel .45s ease}
+}
+/* two-way meter readout in the Grid node (illustrative, counts live) */
+.nb2-meter{display:inline-flex;align-items:baseline;gap:6px;margin-top:10px;
+  background:var(--surface);border:1.5px dashed var(--green2);border-radius:999px;
+  padding:6px 14px;font-family:"Archivo",sans-serif;font-weight:700;font-size:.84rem;
+  color:var(--muted);max-width:100%;box-sizing:border-box;white-space:normal}
+.nb2-meter b{font-weight:900;font-size:1.02rem;color:#0a6b34;
+  font-variant-numeric:tabular-nums;min-width:3.4ch;text-align:right}
+@media(prefers-color-scheme:dark){.nb2-meter b{color:#7fe3ab}}
+.nb2-flow[data-mode="night"] .nb2-meter{border-color:var(--orange)}
+.nb2-flow[data-mode="night"] .nb2-meter b{color:#c44a02}
+@media(prefers-color-scheme:dark){
+  .nb2-flow[data-mode="night"] .nb2-meter b{color:#ffb27a}
+}
+/* bars fill one after another when the example scrolls into view */
+.nb2-example.in .nb2-bar-row:nth-child(2) .nb2-bar-fill{transition-delay:.15s}
+.nb2-example.in .nb2-bar-row:nth-child(3) .nb2-bar-fill{transition-delay:.3s}
+.nb2-example.in .nb2-bar-row:nth-child(4) .nb2-bar-fill{transition-delay:.45s}
+@media(prefers-reduced-motion:reduce){
+  .nb2-flow-caption,.nb2-node .nb2-node-tag,.nb2-arrow-label{animation:none}
+  .nb2-flow-card,.nb2-node,.nb2-node .nb2-node-ic,#netbilling .btn,
+  .nb2-move,.nb2-journey li,.nb2-vs-card,.nb2-panel,.nb2-gallery figure,
+  .nb2-ex-chip{transition:none}
+  #netbilling .btn:hover{transform:none}
+  .nb2-example.in .nb2-bar-fill{transition-delay:0s}
+}
 </style>
 <noscript><style>.page[hidden]{display:block!important}</style></noscript>
 </head>
@@ -3657,6 +3784,7 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
               <p>A two-way meter records both directions.</p>
               <span class="nb2-node-tag only-day">Credit added</span>
               <span class="nb2-node-tag only-night">Units billed</span>
+              <span class="nb2-meter" aria-hidden="true"><b id="nbMeterVal">0.0</b><span id="nbMeterLab">units exported</span></span>
             </div>
           </div>
 
@@ -5834,22 +5962,54 @@ document.getElementById("loadReset").addEventListener("click", function(){
 });
 renderAppliances(); runLoad();
 
-/* ---------- net billing: day/night flow + example bars ---------- */
+/* ---------- net billing: day/night flow, meter + example bars ---------- */
 (function(){
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var flow = document.getElementById("nbFlow");
+  var meterVal = document.getElementById("nbMeterVal");
+  var meterLab = document.getElementById("nbMeterLab");
   if (flow){
+    /* a small stream of energy dots on each arrow, not just one */
+    flow.querySelectorAll(".nb2-arrow-line").forEach(function(line){
+      ["nb2-dot-b", "nb2-dot-c"].forEach(function(cls){
+        var dot = document.createElement("i");
+        dot.className = cls;
+        dot.setAttribute("aria-hidden", "true");
+        line.appendChild(dot);
+      });
+    });
     document.querySelectorAll("[data-nb-mode]").forEach(function(btn){
       btn.addEventListener("click", function(){
-        flow.setAttribute("data-mode", btn.getAttribute("data-nb-mode"));
+        var mode = btn.getAttribute("data-nb-mode");
+        flow.setAttribute("data-mode", mode);
         document.querySelectorAll("[data-nb-mode]").forEach(function(b){
           b.setAttribute("aria-pressed", b === btn ? "true" : "false");
         });
+        if (meterLab) meterLab.textContent =
+          mode === "night" ? "units imported" : "units exported";
       });
     });
+    /* two-way meter readout counts while the diagram is on screen */
+    if (meterVal && !reduced){
+      var units = 0, meterTimer = null;
+      function meterTick(){
+        units += 0.1;
+        if (units >= 99.95) units = 0;
+        meterVal.textContent = units.toFixed(1);
+      }
+      function meterRun(on){
+        if (on && !meterTimer) meterTimer = setInterval(meterTick, 140);
+        if (!on && meterTimer){ clearInterval(meterTimer); meterTimer = null; }
+      }
+      if ("IntersectionObserver" in window){
+        new IntersectionObserver(function(entries){
+          entries.forEach(function(en){ meterRun(en.isIntersecting); });
+        }, {threshold: 0.1}).observe(flow);
+      } else meterRun(true);
+    }
   }
   var example = document.getElementById("nbExample");
   if (!example) return;
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function showExample(){
     example.classList.add("in");
     example.querySelectorAll("[data-nb-count]").forEach(function(el){
@@ -5870,7 +6030,7 @@ renderAppliances(); runLoad();
     entries.forEach(function(en){
       if (en.isIntersecting){ showExample(); io.disconnect(); }
     });
-  }, {threshold: 0.25});
+  }, {threshold: 0.12});
   io.observe(example);
 })();
 
@@ -5878,7 +6038,8 @@ renderAppliances(); runLoad();
 var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function polishReveal(scope){
   var els = (scope || document).querySelectorAll(
-    ".sec-head,.why-card,.svc,.pkg,.proj,.prod,.step,.card,.gallery figure,.calc,.builder,.quote,.rating-card,.review-note,.faq details,.stat,.ba,.tool,.cta-band");
+    ".sec-head,.why-card,.svc,.pkg,.proj,.prod,.step,.card,.gallery figure,.calc,.builder,.quote,.rating-card,.review-note,.faq details,.stat,.ba,.tool,.cta-band," +
+    ".nb2-move,.nb2-journey li,.nb2-vs-card,.nb2-panel,.nb2-gallery figure,.nb2-node,.nb2-ex-chip");
   els.forEach(function(el, i){
     if (el.classList.contains("reveal") || el.classList.contains("in")) return;
     if (el.closest && el.closest("[hidden]")) return;
@@ -7217,7 +7378,8 @@ var PAGE_ALIASES = {
 function fitHeadingLabels(){
   var els = document.querySelectorAll(
     ".sec-head h2,.quote h2,.cta-band h2,.visit-band h2,.subhead," +
-    ".tool h3,.wp-panel h3,.wp-addbox h3,.b-summary h3,.pkg-hero h3");
+    ".tool h3,.wp-panel h3,.wp-addbox h3,.b-summary h3,.pkg-hero h3," +
+    ".nb2-hero h2,.nb2-head h3,.nb2-example h3");
   els.forEach(function(el){
     var parent = el.parentElement;
     if (!parent || !parent.clientWidth) return; /* hidden page: fit on show */
