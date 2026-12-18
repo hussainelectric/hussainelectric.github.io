@@ -46,13 +46,11 @@
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:"Barlow",system-ui,sans-serif;background:var(--bg);color:var(--ink);
-  padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 74px);
   overflow-x:hidden}
 h1,h2,h3,.display{font-family:"Archivo",system-ui,sans-serif}
 a{color:inherit}
 img{max-width:100%;display:block}
 .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
-@media(min-width:900px){body{padding-bottom:0}}
 section,.hero{scroll-margin-top:88px}
 
 /* top bar — always white so the logo stays clear in light and dark mode */
@@ -414,7 +412,7 @@ footer{margin-top:64px;background:#061c44;color:#c9d9f2;padding:44px 0 calc(34px
 
 /* floating WhatsApp */
 .wa-float{position:fixed;right:16px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 12px 28px rgba(31,170,85,.45);text-decoration:none;
-  bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .wa-float svg{width:32px;height:32px}
 .wa-float:hover{transform:translateY(-2px)}
 @media(min-width:900px){.wa-float{right:26px;bottom:26px;width:64px;height:64px}}
@@ -431,13 +429,6 @@ footer{margin-top:64px;background:#061c44;color:#c9d9f2;padding:44px 0 calc(34px
   .lead-row{grid-template-columns:1.2fr 1fr 1fr 1.2fr .8fr .8fr;align-items:center}
 }
 
-/* sticky mobile bar */
-.actionbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:1fr 1fr;gap:10px;
-  padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(10px);
-  border-top:1px solid var(--line)}
-.actionbar .btn{min-height:54px}
-@media(min-width:900px){.actionbar{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 
 /* ===== polish pass ===== */
@@ -641,30 +632,30 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
 .wp-tip{color:var(--muted);line-height:1.6;margin:22px 2px 0;max-width:60rem}
 .wp-tip b{color:var(--ink)}
 
-/* ===== chatbot widget (bottom-left; WhatsApp stays bottom-right) ===== */
-.to-top{bottom:calc(164px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-@media(min-width:900px){.to-top{bottom:98px}}
-.chat-fab{position:fixed;left:16px;z-index:70;display:inline-flex;align-items:center;gap:10px;
+/* ===== chatbot widget (bottom-right, stacked above the WhatsApp float) ===== */
+.to-top{bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(min-width:900px){.to-top{bottom:26px}}
+.chat-fab{position:fixed;right:16px;z-index:70;display:inline-flex;align-items:center;gap:10px;
   min-height:56px;padding:10px 20px 10px 14px;border:0;border-radius:999px;cursor:pointer;
   background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;
   font-family:"Archivo",sans-serif;font-weight:800;font-size:.98rem;
   box-shadow:0 14px 32px rgba(8,39,94,.42);
-  bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  bottom:calc(90px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .chat-fab:hover{transform:translateY(-2px)}
 .chat-fab .ic{position:relative;width:34px;height:34px;border-radius:50%;background:var(--sun);
   display:grid;place-items:center;color:var(--navy);flex:0 0 auto}
 .chat-fab .ic svg{width:20px;height:20px}
 .chat-fab .ic::after{content:"";position:absolute;top:-1px;right:-1px;width:11px;height:11px;
   border-radius:50%;background:#37e08b;border:2px solid #fff}
-@media(min-width:900px){.chat-fab{left:26px;bottom:26px}}
+@media(min-width:900px){.chat-fab{right:26px;bottom:102px}}
 @media(max-width:420px){.chat-fab{padding-right:16px;font-size:.92rem}}
-.chat-panel{position:fixed;left:12px;z-index:80;width:min(384px,calc(100vw - 24px));
-  height:min(580px,calc(100dvh - 246px));min-height:380px;
+.chat-panel{position:fixed;right:12px;z-index:80;width:min(384px,calc(100vw - 24px));
+  height:min(580px,calc(100dvh - 170px));min-height:380px;
   display:flex;flex-direction:column;border-radius:22px;overflow:hidden;
   background:var(--surface);border:1px solid var(--line);box-shadow:0 30px 70px rgba(4,20,46,.4);
-  bottom:calc(160px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  bottom:calc(158px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .chat-panel[hidden]{display:none!important}
-@media(min-width:900px){.chat-panel{left:26px;bottom:96px;height:min(620px,calc(100dvh - 126px))}}
+@media(min-width:900px){.chat-panel{right:26px;bottom:170px;height:min(620px,calc(100dvh - 182px))}}
 .chat-head{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 16px;color:#fff;
   background:linear-gradient(135deg,var(--navy),#0a4d2e)}
 .chat-head img{width:46px;height:46px;object-fit:contain;background:#fff;border-radius:12px;padding:4px;flex:0 0 auto}
@@ -1631,11 +1622,6 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
 <a class="wa-float" href="https://wa.me/923080426282?text=Assalamualaikum!%20I%20want%20details%20about%20solar%20installation." target="_blank" rel="noopener" data-wa data-wa-text="Assalamualaikum! I want details about solar installation." aria-label="Chat on WhatsApp — 0308 0426282">
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>
 </a>
-
-<div class="actionbar">
-  <a class="btn btn-call" href="tel:+923080426282" data-tel data-i18n="callNow">Call Now</a>
-  <a class="btn btn-wa" href="https://wa.me/923080426282?text=Assalamualaikum!%20I%20want%20details%20about%20solar%20installation." target="_blank" rel="noopener" data-wa data-wa-text="Assalamualaikum! I want details about solar installation.">WhatsApp</a>
-</div>
 
 <button class="to-top" id="toTop" type="button" aria-label="Back to top">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
