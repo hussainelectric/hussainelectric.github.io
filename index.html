@@ -669,6 +669,73 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
 .wp-send-note{color:var(--muted);line-height:1.55;font-size:.95rem;margin:12px 0 0}
 .wp-tip{color:var(--muted);line-height:1.6;margin:22px 2px 0;max-width:60rem}
 .wp-tip b{color:var(--ink)}
+/* two ways in: photo preview or live camera preview */
+.wp-source{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.wp-source button{display:grid;gap:4px;align-content:start;text-align:left;min-height:76px;
+  padding:14px 16px;border:2px solid var(--line);border-radius:16px;background:var(--surface);
+  color:var(--ink);font:inherit;cursor:pointer}
+.wp-source button b{font-family:"Archivo",sans-serif;font-size:1rem;line-height:1.25}
+.wp-source button span{color:var(--muted);font-size:.9rem;line-height:1.45}
+.wp-source button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.wp-source button[aria-pressed="true"] span{color:#dbe7fa}
+@media(max-width:560px){.wp-source button{padding:12px;min-height:70px}
+  .wp-source button b{font-size:.94rem}.wp-source button span{font-size:.82rem}}
+.wp-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;background:#04122e}
+.wp-stage.live{background:#04122e}
+.wp-live-badge{position:absolute;top:12px;right:12px;z-index:6;display:inline-flex;align-items:center;gap:7px;
+  background:rgba(6,28,68,.9);color:#fff;font-family:"Archivo",sans-serif;font-weight:800;
+  font-size:.78rem;letter-spacing:.06em;padding:6px 12px;border-radius:999px;pointer-events:none}
+.wp-live-badge[hidden]{display:none}
+.wp-live-badge i{width:9px;height:9px;border-radius:50%;background:#ff4d3d;animation:wpPulse 1.4s ease-in-out infinite}
+@keyframes wpPulse{0%,100%{opacity:1}50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.wp-live-badge i{animation:none}}
+.wp-live-panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;
+  box-shadow:var(--shadow);padding:18px;margin-top:16px}
+.wp-live-panel[hidden]{display:none}
+.wp-live-panel h3{margin:0 0 6px;font-size:1.2rem}
+.wp-live-panel p{color:var(--muted);line-height:1.55;margin:0 0 14px}
+.wp-live-btns{display:flex;flex-wrap:wrap;gap:10px}
+.wp-live-btns .btn{flex:1 1 150px}
+.wp-live-btns .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.wp-live-msg{margin:14px 0 0!important;padding:12px 14px;border-radius:12px;background:var(--chip);
+  color:var(--ink)!important;font-weight:600}
+.wp-live-msg.err{background:#fdecea;color:#8f2413!important}
+@media(prefers-color-scheme:dark){.wp-live-msg.err{background:#3d1a12;color:#ffb59f!important}}
+/* Take / Choose Photo: prominent, together, right above the canvas */
+.wp-photo-btns{margin:0 0 14px}
+.wp-photo-btns .btn{min-height:58px;font-size:1.04rem}
+.wp-choose{background:var(--navy);border-color:var(--navy);color:#fff;
+  box-shadow:0 8px 20px rgba(8,39,94,.35)}
+.wp-photo-btns .btn-danger{flex:1 1 140px}
+/* canvas + compact equipment rail on its side, close together */
+.wp-canvas-row{display:grid;grid-template-columns:minmax(0,1fr) 114px;gap:12px;align-items:start}
+.wp-canvas-row .wp-stage{width:auto;margin-inline:0}
+.wp-canvas-row .wp-addbox{margin-top:0;padding:12px 10px}
+.wp-canvas-row .wp-addbox h3{font-size:1rem;text-align:center;margin:0 0 10px;line-height:1.25}
+.wp-addbox .wp-palette,.wp-addbox .wp-palette.roof{grid-template-columns:1fr;gap:8px}
+.wp-addbox .wp-add{min-height:76px;padding:10px 6px 8px;gap:4px;border-radius:14px}
+.wp-addbox .wp-add svg{height:38px}
+.wp-addbox .wp-palette.roof .wp-add svg{height:30px}
+.wp-addbox .wp-add b{font-size:.86rem}
+.wp-addbox .wp-add small{display:none}
+.wp-addbox .wp-add .plus{width:22px;height:22px;font-size:1rem;top:6px;right:6px}
+.wp-delete-rail{width:100%;margin-top:10px;min-height:54px;padding:8px 6px;
+  background:#b3351b;border-color:#b3351b;color:#fff;font-size:.92rem;line-height:1.2}
+.wp-delete-rail svg{width:18px;height:18px}
+.wp-delete-rail:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.wp-delete-btn{background:#b3351b;border-color:#b3351b;color:#fff}
+@media(max-width:640px){
+  .wp-canvas-row{grid-template-columns:minmax(0,1fr) 88px;gap:8px}
+  .wp-canvas-row .wp-addbox{padding:10px 7px}
+  .wp-canvas-row .wp-addbox h3{font-size:.84rem;white-space:normal;overflow-wrap:break-word}
+  .wp-delete-rail{flex-direction:column;gap:2px;padding:6px 2px}
+  .wp-addbox .wp-add{min-height:68px}
+  .wp-addbox .wp-add svg{height:32px}
+  .wp-addbox .wp-palette.roof .wp-add svg{height:26px}
+  .wp-addbox .wp-add b{font-size:.8rem}
+  .wp-delete-rail{font-size:.84rem;min-height:52px}
+  .wp-photo-btns .btn{min-height:58px}
+}
 
 /* add-equipment box sits directly under the canvas so the buttons
    (incl. Add Battery in both modes) are visible without scrolling */
@@ -1464,48 +1531,85 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
     <div class="wrap">
       <div class="sec-head">
         <h2>Wall &amp; Roof <em>Preview</em></h2>
-        <p>Place equipment on a photo of your wall or roof, then send it to us to confirm the fit.</p>
+        <p>Check the fit two ways: place equipment on a photo of your wall or roof, or open your live camera and move it in front of the wall. Then send us the picture to confirm.</p>
       </div>
 
       <ol class="wp-steps">
-        <li><b>1 · Add your photo</b>Use your wall/roof photo, or try our sample.</li>
-        <li><b>2 · Place the equipment</b>Add equipment, drag to move, pinch to resize.</li>
-        <li><b>3 · Download &amp; send</b>Download the picture and send it on WhatsApp.</li>
+        <li><b>1 · Photo or live camera</b>Use a wall/roof photo, or point your live camera at it.</li>
+        <li><b>2 · Place the equipment</b>Add inverter, battery, DB box or plates — drag to move, pinch to resize.</li>
+        <li><b>3 · Capture &amp; send</b>Download the picture or snapshot and send it on WhatsApp.</li>
       </ol>
 
       <div class="wp-layout">
         <div>
+          <div class="wp-source" role="group" aria-label="Choose preview option">
+            <button type="button" id="wpSrcPhoto" aria-pressed="true">
+              <b>Option 1 · Photo Preview</b>
+              <span>Take or choose a photo of your wall/roof, then place the equipment on it.</span>
+            </button>
+            <button type="button" id="wpSrcLive" aria-pressed="false">
+              <b>Option 2 · Live Camera Preview</b>
+              <span>Open your camera, point it at the wall/roof, and move the equipment live to check the fit.</span>
+            </button>
+          </div>
+
           <div class="calc-tabs wp-tabs" role="group" aria-label="Preview mode">
             <button type="button" id="wpTabWall" aria-pressed="true">Wall — Inverter &amp; Battery</button>
             <button type="button" id="wpTabRoof" aria-pressed="false">Roof — Plates &amp; Battery</button>
           </div>
 
-          <div class="wp-stage" id="wpStage">
-            <img class="wp-photo" id="wpPhoto" alt="Your wall or roof photo" hidden>
-            <div class="wp-items" id="wpItems"></div>
-            <span class="wp-sample" id="wpSampleLabel">Sample wall — add your photo</span>
-            <span class="wp-hint">Drag to move · pinch to resize</span>
-          </div>
-
-          <div class="wp-addbox">
-            <h3 id="wpPaletteTitle">Add equipment</h3>
-            <div class="wp-palette" id="wpPalette"></div>
-          </div>
-
-          <div class="wp-photo-btns">
+          <div class="wp-photo-btns" id="wpPhotoBtns">
             <label class="btn btn-call">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM9 2L7.2 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3.2L15 2H9zm3 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10z"/></svg>
               Take a Photo
               <input class="wp-file" id="wpFileCam" type="file" accept="image/*" capture="environment">
             </label>
-            <label class="btn btn-outline">
+            <label class="btn wp-choose">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zM8.5 11l2.5 3 3.5-4.5L19 16H5l3.5-5z"/></svg>
               Choose a Photo
               <input class="wp-file" id="wpFilePick" type="file" accept="image/*">
             </label>
-            <button class="btn btn-outline" type="button" id="wpSampleBtn" hidden>Use Sample Instead</button>
+            <button class="btn btn-danger" type="button" id="wpDeletePhoto" hidden>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+              Delete Photo
+            </button>
           </div>
-          <p class="wp-privacy"><b>Your photo stays on your phone</b> — it is not uploaded.</p>
+          <div class="wp-canvas-row">
+          <div class="wp-stage" id="wpStage">
+            <img class="wp-photo" id="wpPhoto" alt="Your wall or roof photo" hidden>
+            <video class="wp-video" id="wpVideo" autoplay playsinline muted hidden aria-label="Live camera view of your wall or roof"></video>
+            <div class="wp-items" id="wpItems"></div>
+            <span class="wp-sample" id="wpSampleLabel">Sample wall — add your photo</span>
+            <span class="wp-live-badge" id="wpLiveBadge" hidden><i aria-hidden="true"></i>LIVE CAMERA</span>
+            <span class="wp-hint">Drag to move · pinch to resize</span>
+          </div>
+
+          <div class="wp-addbox">
+            <h3 id="wpPaletteTitle">Add item</h3>
+            <div class="wp-palette" id="wpPalette"></div>
+            <button class="btn wp-delete-rail" type="button" id="wpDeleteRail" disabled>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+              Delete selected
+            </button>
+          </div>
+          </div>
+
+          <div class="wp-live-panel" id="wpLivePanel" hidden>
+            <h3>Live camera</h3>
+            <p>Point your phone at the wall or roof. Add the inverter, battery, DB box or plates from the side buttons, then drag them left–right and pinch to resize until the fit looks right.</p>
+            <div class="wp-live-btns">
+              <button class="btn btn-call" type="button" id="wpCamToggle">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM9 2L7.2 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3.2L15 2H9zm3 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10z"/></svg>
+                <span id="wpCamToggleLabel">Start Camera</span>
+              </button>
+              <button class="btn btn-outline" type="button" id="wpCamFlip" disabled>Flip Camera</button>
+              <button class="btn btn-outline" type="button" id="wpCapture" disabled>Capture Snapshot</button>
+              <button class="btn btn-wa" type="button" id="wpShareSnap" disabled>Send Snapshot on WhatsApp</button>
+            </div>
+            <p class="wp-live-msg" id="wpLiveMsg" role="status" aria-live="polite">Tap Start Camera and allow camera permission. The live view stays on your phone — nothing is uploaded.</p>
+          </div>
+
+          <p class="wp-privacy" id="wpPrivacy"><b>Your photo stays on your phone</b> — it is not uploaded.</p>
         </div>
 
         <aside class="wp-panel">
@@ -1551,7 +1655,10 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
             </label>
             <div class="wp-sel-btns">
               <button class="btn btn-outline" type="button" id="wpDup" disabled>Duplicate</button>
-              <button class="btn btn-danger" type="button" id="wpRemove" disabled>Remove</button>
+              <button class="btn btn-danger wp-delete-btn" type="button" id="wpRemove" disabled>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                Delete item
+              </button>
             </div>
             <button class="wp-clear" type="button" id="wpClear">Clear all items</button>
           </div>
@@ -1560,14 +1667,14 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
           <div class="wp-actions">
             <button class="btn btn-call" type="button" id="wpDownload">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 3h2v10.2l3.6-3.6L18 11l-6 6-6-6 1.4-1.4L11 13.2V3zM5 19h14v2H5z"/></svg>
-              Download Preview Image
+              <span id="wpDownloadLabel">Download Preview Image</span>
             </button>
             <a class="btn btn-wa" id="wpWhatsApp" href="https://wa.me/923080426282" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>
               Send on WhatsApp
             </a>
           </div>
-          <p class="wp-send-note">Download the preview, then attach it in WhatsApp. We will confirm the fit.</p>
+          <p class="wp-send-note" id="wpSendNote">Download the preview, then attach it in WhatsApp. We will confirm the fit.</p>
         </aside>
       </div>
 
@@ -3961,6 +4068,9 @@ var WP_TYPES = {
   dbbox:    {label:"DB Box",          aspect:200/242, defW:19, svg:wpSvgDbBox()}
 };
 var wpMode = "wall", wpSelId = null, wpNextId = 1, wpRoofInit = false;
+/* source: "photo" (upload/take a photo) or "live" (live camera) */
+var wpSource = "photo", wpStream = null, wpFacing = "environment",
+    wpCamStarting = false, wpWaMsg = "";
 var wpWatt = 585, wpRows = 2, wpCols = 4;
 var wpState = {
   wall: {items:[], photoImg:null, photoUrl:null},
@@ -4014,6 +4124,7 @@ function wpSyncControls(){
   size.disabled = rot.disabled = !it;
   document.getElementById("wpDup").disabled = !it;
   document.getElementById("wpRemove").disabled = !it;
+  document.getElementById("wpDeleteRail").disabled = !it;
   if (it){
     size.value = it.w;
     rot.value = wpClamp(Math.round(it.rot), -45, 45);
@@ -4055,47 +4166,56 @@ function wpUpdateSummary(){
   ["inverter", "battery", "panel", "dbbox"].forEach(function(t){
     if (counts[t]) parts.push(counts[t] + "× " + WP_TYPES[t].label);
   });
-  var msg;
+  var msg, how = wpSource === "live" ? "live camera preview" : "preview";
   if (wpMode === "roof"){
-    msg = "Assalamualaikum! I made a roof preview on your website with " + plates +
+    msg = "Assalamualaikum! I made a roof " + how + " on your website with " + plates +
       " solar plates (" + wpWatt + "W each), estimated " + wpKwText() + " kW" +
       (counts.battery ? " and " + counts.battery + " lithium " +
         (counts.battery === 1 ? "battery" : "batteries") : "") +
       ". Please check if this setup will fit on my roof. I am attaching the preview photo here.";
   } else if (parts.length){
-    msg = "Assalamualaikum! I made a wall preview on your website with: " + parts.join(", ") +
+    msg = "Assalamualaikum! I made a wall " + how + " on your website with: " + parts.join(", ") +
       ". Please check if this setup will fit on my wall. I am attaching the preview photo here.";
   } else {
     msg = "Assalamualaikum! I want to check if an inverter setup will fit on my wall. Please guide me.";
   }
+  wpWaMsg = msg;
   document.getElementById("wpWhatsApp").href = waLink(msg);
 }
 function wpSyncPhoto(){
+  if (wpSource === "live"){
+    /* the live video (or the empty stage) is the background now */
+    wpPhotoEl.hidden = true;
+    document.getElementById("wpSampleLabel").hidden = true;
+    document.getElementById("wpDeletePhoto").hidden = true;
+    return;
+  }
   var st = wpState[wpMode];
   if (st.photoUrl){
     wpPhotoEl.src = st.photoUrl;
     wpPhotoEl.hidden = false;
     document.getElementById("wpSampleLabel").hidden = true;
-    document.getElementById("wpSampleBtn").hidden = false;
+    document.getElementById("wpDeletePhoto").hidden = false;
   } else {
     wpPhotoEl.hidden = true;
     wpPhotoEl.removeAttribute("src");
     var lab = document.getElementById("wpSampleLabel");
     lab.hidden = false;
     lab.textContent = wpMode === "roof" ? "Sample roof — add your photo" : "Sample wall — add your photo";
-    document.getElementById("wpSampleBtn").hidden = true;
+    document.getElementById("wpDeletePhoto").hidden = true;
   }
 }
 function wpRenderPalette(){
   var types = wpMode === "roof" ? ["panel", "battery"]
                                 : ["inverter", "battery", "panel", "dbbox"];
-  var addLabel = {inverter:"Add Inverter", battery:"Add Battery",
-                  panel:"Add Solar Plate", dbbox:"Add DB Box"};
+  var addLabel = {inverter:"Inverter", battery:"Battery",
+                  panel:"Solar Plate", dbbox:"DB Box"};
   wpPaletteEl.className = "wp-palette" + (wpMode === "roof" ? " roof" : "");
   document.getElementById("wpPaletteTitle").textContent =
-    wpMode === "roof" ? "Add plates or battery" : "Add equipment";
+    "Add item";
   wpPaletteEl.innerHTML = types.map(function(t){
-    return '<button type="button" class="wp-add" data-add="' + t + '">' + WP_TYPES[t].svg +
+    return '<button type="button" class="wp-add" data-add="' + t + '" aria-label="Add ' +
+      WP_TYPES[t].label + '">' + WP_TYPES[t].svg +
       '<span><b>' + addLabel[t] + '</b><small>' + WP_TYPES[t].label + ' — tap to add</small></span>' +
       '<span class="plus" aria-hidden="true">+</span></button>';
   }).join("");
@@ -4208,12 +4328,15 @@ document.getElementById("wpDup").addEventListener("click", function(){
   wpSelId = copy.id;
   wpRenderItems(); wpSyncControls(); wpUpdateSummary();
 });
-document.getElementById("wpRemove").addEventListener("click", function(){
+function wpDeleteSelected(){
+  if (wpSelId == null) return;
   var st = wpState[wpMode];
   st.items = st.items.filter(function(it){ return it.id !== wpSelId; });
   wpSelId = null;
   wpRenderItems(); wpSyncControls(); wpUpdateSummary();
-});
+}
+document.getElementById("wpRemove").addEventListener("click", wpDeleteSelected);
+document.getElementById("wpDeleteRail").addEventListener("click", wpDeleteSelected);
 document.getElementById("wpClear").addEventListener("click", function(){
   wpState[wpMode].items = [];
   wpSelId = null;
@@ -4238,7 +4361,7 @@ function wpHandleFile(input){
 }
 document.getElementById("wpFileCam").addEventListener("change", function(){ wpHandleFile(this); });
 document.getElementById("wpFilePick").addEventListener("change", function(){ wpHandleFile(this); });
-document.getElementById("wpSampleBtn").addEventListener("click", function(){
+document.getElementById("wpDeletePhoto").addEventListener("click", function(){
   var st = wpState[wpMode];
   if (st.photoUrl) URL.revokeObjectURL(st.photoUrl);
   st.photoUrl = null; st.photoImg = null;
@@ -4345,10 +4468,9 @@ function wpDrawSample(ctx, W, H){
     for (var vx = 0; vx <= W; vx += 160){ ctx.beginPath(); ctx.moveTo(vx, 0); ctx.lineTo(vx, H * 0.79); ctx.stroke(); }
   }
 }
-document.getElementById("wpDownload").addEventListener("click", function(){
-  var btn = this, label = btn.innerHTML;
-  btn.disabled = true;
-  btn.textContent = "Preparing your picture…";
+/* build the preview picture on a canvas: live camera frame, the
+   customer's photo, or the sample scene, with equipment on top */
+function wpBuildPreviewCanvas(done){
   var W = 1400;
   var H = (wpStage.clientWidth && wpStage.clientHeight)
     ? Math.round(W * wpStage.clientHeight / wpStage.clientWidth) : 1050;
@@ -4357,7 +4479,13 @@ document.getElementById("wpDownload").addEventListener("click", function(){
   canvas.width = W; canvas.height = H;
   var ctx = canvas.getContext("2d");
   var st = wpState[wpMode];
-  if (st.photoImg){
+  var video = document.getElementById("wpVideo");
+  if (wpSource === "live" && wpStream && video.videoWidth && video.readyState >= 2){
+    /* same centre crop the stage shows (object-fit: cover) */
+    var vScale = Math.max(W / video.videoWidth, H / video.videoHeight);
+    var vw = video.videoWidth * vScale, vh = video.videoHeight * vScale;
+    ctx.drawImage(video, (W - vw) / 2, (H - vh) / 2, vw, vh);
+  } else if (wpSource === "photo" && st.photoImg){
     var img = st.photoImg;
     var scale = Math.max(W / img.naturalWidth, H / img.naturalHeight);
     var dw = img.naturalWidth * scale, dh = img.naturalHeight * scale;
@@ -4398,34 +4526,202 @@ document.getElementById("wpDownload").addEventListener("click", function(){
     ctx.fillText("Hussain Electric Solar Installation", 66, H - 27);
     ctx.textAlign = "right";
     ctx.fillText(SITE.phone, W - 28, H - 27);
-    var name = (wpMode === "roof" ? "roof-preview" : "wall-preview") + ".png";
-    function done(){
-      btn.disabled = false;
-      btn.innerHTML = label;
-    }
-    if (canvas.toBlob){
-      canvas.toBlob(function(b){
-        if (!b){ done(); return; }
-        var a = document.createElement("a");
-        a.href = URL.createObjectURL(b);
-        a.download = name;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
-        done();
-      }, "image/png");
-    } else {
-      var a2 = document.createElement("a");
-      a2.href = canvas.toDataURL("image/png");
-      a2.download = name;
-      document.body.appendChild(a2);
-      a2.click();
-      a2.remove();
-      done();
-    }
+    done(canvas);
+  });
+}
+function wpPreviewName(){
+  return (wpSource === "live" ? "live-" : "") +
+    (wpMode === "roof" ? "roof-preview" : "wall-preview") + ".png";
+}
+function wpSaveCanvasPng(canvas, name){
+  if (canvas.toBlob){
+    canvas.toBlob(function(b){
+      if (!b) return;
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(b);
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+    }, "image/png");
+  } else {
+    var a2 = document.createElement("a");
+    a2.href = canvas.toDataURL("image/png");
+    a2.download = name;
+    document.body.appendChild(a2);
+    a2.click();
+    a2.remove();
+  }
+}
+function wpDownloadPreview(btn){
+  if (btn.disabled) return;
+  var label = btn.innerHTML;
+  btn.disabled = true;
+  btn.textContent = "Preparing your picture\u2026";
+  wpBuildPreviewCanvas(function(canvas){
+    wpSaveCanvasPng(canvas, wpPreviewName());
+    btn.disabled = false;
+    btn.innerHTML = label;
+    if (wpSource === "live")
+      wpLiveMsg("Snapshot saved as a PNG. Attach it in WhatsApp and we will confirm the fit.", false);
+  });
+}
+document.getElementById("wpDownload").addEventListener("click", function(){
+  wpDownloadPreview(this);
+});
+document.getElementById("wpCapture").addEventListener("click", function(){
+  wpDownloadPreview(this);
+});
+/* send the snapshot: phone share sheet (pick WhatsApp) when the
+   browser can share files, otherwise save the PNG and open WhatsApp
+   with the message ready to attach it to */
+document.getElementById("wpShareSnap").addEventListener("click", function(){
+  var btn = this, label = btn.innerHTML;
+  if (btn.disabled) return;
+  btn.disabled = true;
+  btn.textContent = "Preparing snapshot\u2026";
+  wpBuildPreviewCanvas(function(canvas){
+    function finish(){ btn.disabled = false; btn.innerHTML = label; }
+    if (!canvas.toBlob){ finish(); wpSaveCanvasPng(canvas, wpPreviewName()); return; }
+    canvas.toBlob(function(b){
+      if (!b){ finish(); return; }
+      var file = null;
+      try { file = new File([b], wpPreviewName(), {type: "image/png"}); } catch (e) {}
+      if (file && navigator.share && navigator.canShare && navigator.canShare({files: [file]})){
+        navigator.share({files: [file], text: wpWaMsg}).then(finish, function(err){
+          finish();
+          if (err && err.name !== "AbortError")
+            wpLiveMsg("Sharing did not open. Use Capture Snapshot to save the PNG, then attach it in WhatsApp.", true);
+        });
+      } else {
+        wpSaveCanvasPng(canvas, wpPreviewName());
+        finish();
+        wpLiveMsg("Snapshot saved. WhatsApp is opening \u2014 attach the saved picture there and we will confirm the fit.", false);
+        window.open(waLink(wpWaMsg), "_blank", "noopener");
+      }
+    }, "image/png");
   });
 });
+
+/* ---------- live camera preview ----------
+   getUserMedia rear camera as the stage background; the same
+   draggable inverter / battery / DB box / plate overlays sit on
+   top. The stream never leaves the phone, and it is stopped when
+   the customer switches back to the photo option, leaves this
+   page, or closes the tab. */
+function wpLiveMsg(text, isErr){
+  var el = document.getElementById("wpLiveMsg");
+  el.textContent = text;
+  el.classList.toggle("err", !!isErr);
+}
+function wpCamUi(live){
+  document.getElementById("wpCamToggleLabel").textContent = live ? "Stop Camera" : "Start Camera";
+  document.getElementById("wpCamFlip").disabled = !live;
+  document.getElementById("wpCapture").disabled = !live;
+  document.getElementById("wpShareSnap").disabled = !live;
+  document.getElementById("wpLiveBadge").hidden = !live;
+  wpStage.classList.toggle("live", live);
+}
+function wpStopCamera(){
+  if (wpStream){
+    wpStream.getTracks().forEach(function(t){ t.stop(); });
+    wpStream = null;
+  }
+  var video = document.getElementById("wpVideo");
+  video.pause();
+  video.srcObject = null;
+  video.hidden = true;
+  wpCamUi(false);
+}
+function wpStartCamera(){
+  if (wpCamStarting || wpStream) return;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    wpLiveMsg("Live camera is not available in this browser. Please use Option 1 \u2014 take or choose a photo of your wall/roof instead.", true);
+    return;
+  }
+  wpCamStarting = true;
+  wpLiveMsg("Opening your camera\u2026 please allow camera permission.", false);
+  navigator.mediaDevices.getUserMedia({
+    audio: false,
+    video: {
+      facingMode: {ideal: wpFacing},
+      width: {ideal: 1280},
+      height: {ideal: 960}
+    }
+  }).then(function(stream){
+    wpCamStarting = false;
+    if (wpSource !== "live"){ /* switched away while asking */
+      stream.getTracks().forEach(function(t){ t.stop(); });
+      return;
+    }
+    wpStream = stream;
+    var video = document.getElementById("wpVideo");
+    video.srcObject = stream;
+    video.hidden = false;
+    var play = video.play();
+    if (play && play.catch) play.catch(function(){});
+    wpSyncPhoto();
+    wpCamUi(true);
+    wpLiveMsg("Camera is live \u2014 point it at your wall or roof, then drag the equipment to check the fit. Pinch to resize, or use the Size and Rotate sliders.", false);
+  }).catch(function(err){
+    wpCamStarting = false;
+    wpStopCamera();
+    var name = err && err.name;
+    if (name === "NotAllowedError" || name === "SecurityError")
+      wpLiveMsg("Camera permission was not allowed, so the live preview cannot start. Allow camera access for this site in your browser settings and tap Start Camera again \u2014 or use Option 1 and take a photo instead.", true);
+    else if (name === "NotFoundError" || name === "OverconstrainedError" || name === "DevicesNotFoundError")
+      wpLiveMsg("No camera was found on this device. Please use Option 1 \u2014 take or choose a photo of your wall/roof instead.", true);
+    else if (name === "NotReadableError")
+      wpLiveMsg("Your camera is busy in another app. Close that app, then tap Start Camera again \u2014 or use Option 1 with a photo.", true);
+    else
+      wpLiveMsg("The camera could not be opened. Tap Start Camera to try again, or use Option 1 and take a photo instead.", true);
+  });
+}
+function wpSetSource(src){
+  wpSource = src;
+  document.getElementById("wpSrcPhoto").setAttribute("aria-pressed", src === "photo" ? "true" : "false");
+  document.getElementById("wpSrcLive").setAttribute("aria-pressed", src === "live" ? "true" : "false");
+  document.getElementById("wpLivePanel").hidden = src !== "live";
+  document.getElementById("wpPhotoBtns").hidden = src === "live";
+  document.getElementById("wpPrivacy").innerHTML = src === "live"
+    ? "<b>Your live camera stays on your phone</b> \u2014 it is not uploaded or recorded."
+    : "<b>Your photo stays on your phone</b> \u2014 it is not uploaded.";
+  document.getElementById("wpDownloadLabel").textContent =
+    src === "live" ? "Capture Snapshot (PNG)" : "Download Preview Image";
+  document.getElementById("wpSendNote").textContent = src === "live"
+    ? "Capture a snapshot of the live view, then attach it in WhatsApp. We will confirm the fit."
+    : "Download the preview, then attach it in WhatsApp. We will confirm the fit.";
+  if (src === "live"){
+    wpSyncPhoto();
+    wpUpdateSummary();
+    wpStartCamera();
+  } else {
+    wpStopCamera();
+    wpSyncPhoto();
+    wpUpdateSummary();
+  }
+}
+document.getElementById("wpSrcPhoto").addEventListener("click", function(){ wpSetSource("photo"); });
+document.getElementById("wpSrcLive").addEventListener("click", function(){ wpSetSource("live"); });
+document.getElementById("wpCamToggle").addEventListener("click", function(){
+  if (wpStream){
+    wpStopCamera();
+    wpLiveMsg("Camera stopped. Tap Start Camera to open it again, or switch to Option 1 for a photo.", false);
+  } else wpStartCamera();
+});
+document.getElementById("wpCamFlip").addEventListener("click", function(){
+  wpFacing = wpFacing === "environment" ? "user" : "environment";
+  wpStopCamera();
+  wpStartCamera();
+});
+/* never leave the camera running off this page */
+window.addEventListener("pagehide", wpStopCamera);
+window.addEventListener("hashchange", function(){
+  var h = location.hash.replace(/^#\/?/, "").split(/[?\/]/)[0].toLowerCase();
+  if (h !== "wall-preview") wpStopCamera();
+});
+
 /* starter scene so the page shows the idea before any photo */
 wpAddItem("inverter", 33, 43, 25, 0);
 wpAddItem("battery", 59, 46, 22, 0);
@@ -4638,7 +4934,7 @@ function chatAnswer(raw){
     return;
   }
   if (/(wall|roof|preview|fit on|photo)/.test(s)){
-    chatBot("Try our <a href=\"#/wall-preview\">Wall &amp; Roof Preview</a>: place equipment on your wall/roof photo, download it and send it on WhatsApp.");
+    chatBot("Try our <a href=\"#/wall-preview\">Wall &amp; Roof Preview</a>: place the inverter, battery or DB box on a photo of your wall/roof — or open the live camera, point it at the wall and move the equipment to check the fit. Then capture a snapshot and send it on WhatsApp.");
     return;
   }
   if (/(custom|appliance|build my|my load)/.test(s)){
@@ -4881,6 +5177,8 @@ function showPage(page){
     else a.removeAttribute("aria-current");
   });
   document.title = PAGE_TITLES[page] || PAGE_TITLES.home;
+  /* leaving the preview page always turns the live camera off */
+  if (page !== "wall-preview" && typeof wpStopCamera === "function") wpStopCamera();
   if (page === "admin" && typeof loadAdmin === "function") loadAdmin();
   var pageEl = document.querySelector('.page[data-page="' + page + '"]');
   if (pageEl && typeof polishReveal === "function") polishReveal(pageEl);
