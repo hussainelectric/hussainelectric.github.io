@@ -139,10 +139,24 @@ h1 .hl2{color:var(--orange2)}
 .hero-photo{border-radius:22px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.4);border:4px solid rgba(255,255,255,.85)}
 .hero-photo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
 
-/* strip */
-.strip{background:var(--orange);color:#fff}
-.strip-in{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 34px;padding:14px 0;
-  font-family:"Archivo",sans-serif;font-weight:800;text-align:center}
+/* strip — animated scrolling marquee label below the hero */
+.strip{background:var(--orange);color:#fff;overflow:hidden}
+.marquee{overflow:hidden;padding:14px 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.marquee-track{display:flex;width:max-content;animation:marqueeScroll 24s linear infinite;will-change:transform}
+.marquee:hover .marquee-track,.marquee:active .marquee-track,
+.marquee:focus-within .marquee-track{animation-play-state:paused}
+.marquee-group{display:flex;align-items:center;gap:34px;padding-right:34px;
+  font-family:"Archivo",sans-serif;font-weight:800;white-space:nowrap}
+.marquee-group .mq-sep{color:var(--sun);font-size:.95em}
+@keyframes marqueeScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){
+  .marquee{-webkit-mask-image:none;mask-image:none}
+  .marquee-track{animation:none;width:auto;justify-content:center}
+  .marquee-group{flex-wrap:wrap;justify-content:center;white-space:normal;text-align:center;padding-right:0}
+  .marquee-group[aria-hidden="true"]{display:none}
+}
 
 section{padding:60px 0 8px}
 .sec-head{max-width:44rem;margin-bottom:30px}
@@ -754,6 +768,27 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
   background:var(--orange);color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(244,93,4,.35)}
 .chat-send svg{width:22px;height:22px}
 
+/* ===== package detail pages ===== */
+.pkg-detail{display:grid;gap:16px;align-items:start}
+@media(min-width:900px){.pkg-detail{grid-template-columns:.85fr 1.15fr}}
+.pkg-hero{background:linear-gradient(150deg,var(--navy),#0a4d2e);color:#fff;border-radius:24px;
+  padding:36px 28px;box-shadow:var(--shadow);text-align:center}
+.pkg-hero .kw{font-family:"Archivo",sans-serif;font-size:4.4rem;font-weight:900;line-height:1;color:var(--sun)}
+.pkg-hero .kw small{font-size:1.8rem;color:var(--orange2)}
+.pkg-hero h3{margin:12px 0 8px;font-size:1.35rem}
+.pkg-hero p{color:#dbe7fa;line-height:1.6;margin:0}
+.pkg-hero .price{font-family:"Archivo",sans-serif;font-weight:800;color:var(--sun);margin:18px 0 0}
+.pkg-detail .card p:last-child{margin-bottom:0}
+.pkg-detail ul{margin:0;padding-left:20px;color:var(--muted);line-height:1.7}
+.pkg-detail ul b{color:var(--ink)}
+.pkg-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.pkg-actions .btn{flex:1 1 200px}
+.other-sizes{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.other-sizes a{min-height:48px;display:inline-flex;align-items:center;padding:10px 20px;border-radius:999px;
+  border:2px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;
+  font-family:"Archivo",sans-serif;font-weight:800}
+.other-sizes a:hover{border-color:var(--orange);color:var(--orange)}
+
 /* ===== free site visit booking ===== */
 .btn-sun{background:var(--sun);color:#13263f;box-shadow:0 8px 20px rgba(255,183,3,.4)}
 .visit-band{background:linear-gradient(120deg,#f45d04,#ff7a1a 55%,#ffb703 130%);border-radius:24px;
@@ -799,7 +834,7 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
       <a href="#/wall-preview">Wall &amp; Roof Preview</a>
       <a href="#/packages">Packages</a>
       <a href="#/calculator">Calculator</a>
-      <a href="#/contact" data-scroll-to="site-visit">Free Site Visit</a>
+      <a href="#/book-visit">Free Site Visit</a>
       <a href="#/contact">Contact</a>
       <a href="#/about">About</a>
     </nav>
@@ -819,7 +854,7 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
     <a href="#/wall-preview">Wall &amp; Roof Preview — See It On Your Wall</a>
     <a href="#/packages">Solar Packages</a>
     <a href="#/calculator">Solar Calculator</a>
-    <a href="#/contact" data-scroll-to="site-visit">Book Free Site Visit in Lahore</a>
+    <a href="#/book-visit">Book Free Site Visit in Lahore</a>
     <a href="#/contact">Contact Us — Free Quote, Address &amp; Hours</a>
     <a href="#/about">About Us</a>
   </nav>
@@ -845,7 +880,7 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>
             <span data-i18n="whatsappUs">WhatsApp Us</span>
           </a>
-          <a class="btn btn-sun" href="#/contact" data-scroll-to="site-visit">
+          <a class="btn btn-sun" href="#/book-visit">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
             Book Free Site Visit in Lahore
           </a>
@@ -870,34 +905,43 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
   </div>
 
   <div class="strip" aria-label="Highlights">
-    <div class="wrap strip-in">
-      <span data-i18n="stripSystems">6kW · 10kW · 15kW · 20kW Systems</span>
-      <span data-i18n="stripSave">Save Energy, Save Money</span>
-      <span data-i18n="stripTomorrow">Build a Better Tomorrow</span>
+    <div class="marquee">
+      <div class="marquee-track">
+      <div class="marquee-group">
+        <span data-i18n="stripSystems">6kW · 10kW · 15kW · 20kW Systems</span><span class="mq-sep" aria-hidden="true">☀</span>
+        <span data-i18n="stripSave">Save Energy, Save Money</span><span class="mq-sep" aria-hidden="true">☀</span>
+        <span data-i18n="stripTomorrow">Build a Better Tomorrow</span><span class="mq-sep" aria-hidden="true">☀</span>
+      </div>
+      <div class="marquee-group" aria-hidden="true">
+        <span data-i18n="stripSystems">6kW · 10kW · 15kW · 20kW Systems</span><span class="mq-sep" aria-hidden="true">☀</span>
+        <span data-i18n="stripSave">Save Energy, Save Money</span><span class="mq-sep" aria-hidden="true">☀</span>
+        <span data-i18n="stripTomorrow">Build a Better Tomorrow</span><span class="mq-sep" aria-hidden="true">☀</span>
+      </div>
+      <div class="marquee-group" aria-hidden="true">
+        <span data-i18n="stripSystems">6kW · 10kW · 15kW · 20kW Systems</span><span class="mq-sep" aria-hidden="true">☀</span>
+        <span data-i18n="stripSave">Save Energy, Save Money</span><span class="mq-sep" aria-hidden="true">☀</span>
+        <span data-i18n="stripTomorrow">Build a Better Tomorrow</span><span class="mq-sep" aria-hidden="true">☀</span>
+      </div>
+      <div class="marquee-group" aria-hidden="true">
+        <span data-i18n="stripSystems">6kW · 10kW · 15kW · 20kW Systems</span><span class="mq-sep" aria-hidden="true">☀</span>
+        <span data-i18n="stripSave">Save Energy, Save Money</span><span class="mq-sep" aria-hidden="true">☀</span>
+        <span data-i18n="stripTomorrow">Build a Better Tomorrow</span><span class="mq-sep" aria-hidden="true">☀</span>
+      </div>
+      <div class="marquee-group" aria-hidden="true">
+        <span data-i18n="stripSystems">6kW · 10kW · 15kW · 20kW Systems</span><span class="mq-sep" aria-hidden="true">☀</span>
+        <span data-i18n="stripSave">Save Energy, Save Money</span><span class="mq-sep" aria-hidden="true">☀</span>
+        <span data-i18n="stripTomorrow">Build a Better Tomorrow</span><span class="mq-sep" aria-hidden="true">☀</span>
+      </div>
+      <div class="marquee-group" aria-hidden="true">
+        <span data-i18n="stripSystems">6kW · 10kW · 15kW · 20kW Systems</span><span class="mq-sep" aria-hidden="true">☀</span>
+        <span data-i18n="stripSave">Save Energy, Save Money</span><span class="mq-sep" aria-hidden="true">☀</span>
+        <span data-i18n="stripTomorrow">Build a Better Tomorrow</span><span class="mq-sep" aria-hidden="true">☀</span>
+      </div>
+      </div>
     </div>
     <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,32 C240,62 480,2 720,30 C960,58 1200,6 1440,34 L1440,60 L0,60 Z" fill="var(--bg)"></path></svg>
   </div>
 
-
-  <!-- HOME: FREE SITE VISIT -->
-  <section id="home-site-visit">
-    <div class="wrap">
-      <div class="visit-band">
-        <div>
-          <span class="free-tag">FREE SITE VISIT IN LAHORE</span>
-          <h2>We Come to Your Home — Free Site Visit in Lahore</h2>
-          <p>Not sure which solar system fits your home? Book a <strong>free site visit anywhere within Lahore</strong> and our team will check your roof, load and wiring, then guide you to the right system size. <strong>Available within Lahore only.</strong></p>
-        </div>
-        <div class="visit-actions">
-          <a class="btn btn-sun" href="#/contact" data-scroll-to="site-visit">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
-            Book Free Site Visit
-          </a>
-          <p class="visit-note">Pick your date &amp; time — our team confirms on WhatsApp. Sunday closed.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- HOME: SERVICES PREVIEW -->
   <section id="home-services">
@@ -950,10 +994,10 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
         <p>Four system sizes for homes and businesses — or build your own custom package. Not sure which size fits? Try the <a href="#/calculator" style="color:var(--orange);font-weight:800">solar calculator</a>.</p>
       </div>
       <div class="pkgs">
-        <a class="pkg" href="#/packages"><div class="kw">6<small>kW</small></div><h3>6kW Solar System</h3><p>A solid starting size for a family home's everyday load.</p><div class="price">View package &rarr;</div></a>
-        <a class="pkg" href="#/packages"><div class="kw">10<small>kW</small></div><h3>10kW Solar System</h3><p>More headroom for ACs and heavier household load.</p><div class="price">View package &rarr;</div></a>
-        <a class="pkg" href="#/packages"><div class="kw">15<small>kW</small></div><h3>15kW Solar System</h3><p>For large homes and small businesses with heavy daytime load.</p><div class="price">View package &rarr;</div></a>
-        <a class="pkg" href="#/packages"><div class="kw">20<small>kW</small></div><h3>20kW Solar System</h3><p>Our largest standard size for big homes and commercial setups.</p><div class="price">View package &rarr;</div></a>
+        <a class="pkg" href="#/package-6kw" aria-label="6kW solar system — view package details"><div class="kw">6<small>kW</small></div><h3>6kW Solar System</h3><p>A solid starting size for a family home's everyday load.</p><div class="price">View package &rarr;</div></a>
+        <a class="pkg" href="#/package-10kw" aria-label="10kW solar system — view package details"><div class="kw">10<small>kW</small></div><h3>10kW Solar System</h3><p>More headroom for ACs and heavier household load.</p><div class="price">View package &rarr;</div></a>
+        <a class="pkg" href="#/package-15kw" aria-label="15kW solar system — view package details"><div class="kw">15<small>kW</small></div><h3>15kW Solar System</h3><p>For large homes and small businesses with heavy daytime load.</p><div class="price">View package &rarr;</div></a>
+        <a class="pkg" href="#/package-20kw" aria-label="20kW solar system — view package details"><div class="kw">20<small>kW</small></div><h3>20kW Solar System</h3><p>Our largest standard size for big homes and commercial setups.</p><div class="price">View package &rarr;</div></a>
       </div>
       <p class="sec-more"><a href="#/custom-package">Build your own custom package &rarr;</a></p>
     </div>
@@ -1304,9 +1348,290 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
     <div class="wrap">
       <div class="sec-head">
         <h2 data-i18n-html="packagesTitle">Solar <em>Packages</em></h2>
-        <p data-i18n="packagesIntro">Four system sizes for homes and businesses — or tap the Custom card to build your own package on its own page. Prices depend on your load and site, so ask us on WhatsApp for an exact quote. Not sure which size fits? Consultation is part of the service.</p>
+        <p data-i18n="packagesIntro">Four system sizes for homes and businesses — tap any package to open its own page, or tap the Custom card to build your own package. Prices depend on your load and site, so ask us on WhatsApp for an exact quote. Not sure which size fits? Consultation is part of the service.</p>
       </div>
       <div class="pkgs" id="pkgGrid"></div>
+    </div>
+  </section>
+  </div>
+
+
+  <!-- ===== PAGE: 6kW PACKAGE ===== -->
+  <div class="page" data-page="package-6kw" hidden>
+  <section id="package-6kw">
+    <div class="wrap">
+      <p class="back-link"><a href="#/packages">&larr; Back to Solar Packages</a></p>
+      <div class="sec-head">
+        <h2>6kW Solar <em>System</em></h2>
+        <p>A solid starting size for a family home — run your everyday load on sunshine and cut the electricity bill.</p>
+      </div>
+      <div class="pkg-detail">
+        <div class="pkg-hero">
+          <div class="kw">6<small>kW</small></div>
+          <h3>6kW Solar System Package</h3>
+          <p>Designed, installed and supported by Hussain Electric Solar Installation, Lahore.</p>
+          <p class="price">Price on request — exact price in your written quote</p>
+        </div>
+        <div>
+          <div class="card">
+            <h3>What's Included in This Package</h3>
+            <ul>
+              <li><b>Solar panels</b> — about 10–11 plates <span>(estimate, based on 550–610W plates; exact plate count and wattage confirmed in your written quote)</span></li>
+              <li><b>Inverter</b> — 6kW-class inverter, with type options to suit your home: <b>on-grid</b> (best for cutting your bill), <b>hybrid</b> (solar + battery backup during load-shedding) or <b>off-grid</b> (runs fully on battery)</li>
+              <li><b>Mounting structure</b> — rooftop structure fitted to your roof</li>
+              <li><b>DC/AC wiring &amp; protection</b> — cabling and safety protection for the system</li>
+              <li><b>DB box</b> — distribution board work to connect the system safely to your home</li>
+              <li><b>Installation &amp; testing</b> — complete fitting, setup and checking before handover</li>
+              <li><b>Consultation &amp; site survey</b> — we check your roof, load and wiring and guide you on the right setup</li>
+            </ul>
+            <p style="margin-top:14px">Exact brands, models, plate count and total price are <strong>confirmed in your written quote</strong> before any work begins — no guessed prices here.</p>
+          </div>
+          <div class="card" style="margin-top:16px">
+            <h3>Optional Add-Ons</h3>
+            <p>Ask us to add any of these to your 6kW package — each is quoted separately in writing:</p>
+            <ul>
+              <li><b>Lithium battery backup</b> — keep essential load running during load-shedding</li>
+              <li><b>Net metering</b> — guidance and setup so surplus units can go back to the grid, where applicable</li>
+              <li><b>CCTV installation</b> — cameras and wiring for your home or shop</li>
+              <li><b>UPS &amp; inverter work</b> — backup setup and troubleshooting</li>
+              <li><b>House wiring, fan/motor &amp; AC wiring, meter &amp; DB box</b> — done by the same team</li>
+            </ul>
+          </div>
+          <div class="card" style="margin-top:16px">
+            <h3>Who Is It Suitable For?</h3>
+            <p>A family home's everyday load. <b>Example load (guidance only):</b> lights, fans, fridge, TV, washing machine and routine appliances through the day, with limited AC use in sunshine hours. A good first step into solar if your bill is moderate and you want to start saving without oversizing.</p>
+            <p>Actual suitability depends on your appliances and usage hours — we confirm the right size after checking your load. Not sure this is your size? Try the <a href="#/calculator" style="color:var(--orange);font-weight:800">solar calculator</a>, or book a free site visit.</p>
+          </div>
+          <div class="card" style="margin-top:16px">
+            <h3>Estimated Monthly Units</h3>
+            <p><strong>about 600–780 units per month (estimate)</strong> — a guidance figure for a 6kW system in Lahore conditions. Actual generation varies with season, weather, roof direction, shading and panel cleanliness, so treat this as an estimate, not a guarantee.</p>
+          </div>
+          <div class="pkg-actions">
+            <a class="btn btn-wa" target="_blank" rel="noopener" data-wa data-wa-text="Assalamualaikum! Please give me the price and details for the 6kW solar system package." href="https://wa.me/923080426282?text=Assalamualaikum%21%20Please%20give%20me%20the%20price%20and%20details%20for%20the%206kW%20solar%20system%20package."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg> Get Price on WhatsApp</a>
+            <a class="btn btn-sun" href="#/book-visit">Book Free Site Visit</a>
+            <a class="btn btn-call" href="#/custom-package">Build Custom Package</a>
+          </div>
+          <h3 class="subhead" style="margin-top:30px">Other Package Sizes</h3>
+          <div class="other-sizes"><a href="#/package-10kw">10kW</a><a href="#/package-15kw">15kW</a><a href="#/package-20kw">20kW</a><a href="#/packages">All Packages</a>
+      <h3 class="subhead">How It Works — From Survey to Switch-On</h3>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>Free Site Visit &amp; Survey</h3><p>Book a free visit in Lahore — we check your roof, load and wiring and confirm whether 6kW is the right size for you.</p></div>
+        <div class="step"><div class="n">2</div><h3>Written Quote</h3><p>You receive a clear written quote confirming exact plates, inverter, battery (if any), warranty terms and total price before you decide.</p></div>
+        <div class="step"><div class="n">3</div><h3>Installation &amp; Testing</h3><p>Our team installs the complete system — panels, structure, inverter, wiring and DB box — then tests everything before handover.</p></div>
+      </div>
+      <p class="sec-more">Price is on request for this package. <a href="#/book-visit">Book a free site visit</a> or get the exact price on WhatsApp using the buttons above.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <!-- ===== PAGE: 10kW PACKAGE ===== -->
+  <div class="page" data-page="package-10kw" hidden>
+  <section id="package-10kw">
+    <div class="wrap">
+      <p class="back-link"><a href="#/packages">&larr; Back to Solar Packages</a></p>
+      <div class="sec-head">
+        <h2>10kW Solar <em>System</em></h2>
+        <p>More headroom for ACs and heavier household load, with room to grow as your needs increase.</p>
+      </div>
+      <div class="pkg-detail">
+        <div class="pkg-hero">
+          <div class="kw">10<small>kW</small></div>
+          <h3>10kW Solar System Package</h3>
+          <p>Designed, installed and supported by Hussain Electric Solar Installation, Lahore.</p>
+          <p class="price">Price on request — exact price in your written quote</p>
+        </div>
+        <div>
+          <div class="card">
+            <h3>What's Included in This Package</h3>
+            <ul>
+              <li><b>Solar panels</b> — about 17–18 plates <span>(estimate, based on 550–610W plates; exact plate count and wattage confirmed in your written quote)</span></li>
+              <li><b>Inverter</b> — 10kW-class inverter, with type options to suit your home: <b>on-grid</b> (best for cutting your bill), <b>hybrid</b> (solar + battery backup during load-shedding) or <b>off-grid</b> (runs fully on battery)</li>
+              <li><b>Mounting structure</b> — rooftop structure fitted to your roof</li>
+              <li><b>DC/AC wiring &amp; protection</b> — cabling and safety protection for the system</li>
+              <li><b>DB box</b> — distribution board work to connect the system safely to your home</li>
+              <li><b>Installation &amp; testing</b> — complete fitting, setup and checking before handover</li>
+              <li><b>Consultation &amp; site survey</b> — we check your roof, load and wiring and guide you on the right setup</li>
+            </ul>
+            <p style="margin-top:14px">Exact brands, models, plate count and total price are <strong>confirmed in your written quote</strong> before any work begins — no guessed prices here.</p>
+          </div>
+          <div class="card" style="margin-top:16px">
+            <h3>Optional Add-Ons</h3>
+            <p>Ask us to add any of these to your 10kW package — each is quoted separately in writing:</p>
+            <ul>
+              <li><b>Lithium battery backup</b> — keep essential load running during load-shedding</li>
+              <li><b>Net metering</b> — guidance and setup so surplus units can go back to the grid, where applicable</li>
+              <li><b>CCTV installation</b> — cameras and wiring for your home or shop</li>
+              <li><b>UPS &amp; inverter work</b> — backup setup and troubleshooting</li>
+              <li><b>House wiring, fan/motor &amp; AC wiring, meter &amp; DB box</b> — done by the same team</li>
+            </ul>
+          </div>
+          <div class="card" style="margin-top:16px">
+            <h3>Who Is It Suitable For?</h3>
+            <p>Homes running air conditioners and a heavier household load. <b>Example load (guidance only):</b> everyday appliances plus AC use during the day, with headroom as your family's needs grow. The extra capacity means the system is not working at its limit on hot Lahore days.</p>
+            <p>Actual suitability depends on your appliances and usage hours — we confirm the right size after checking your load. Not sure this is your size? Try the <a href="#/calculator" style="color:var(--orange);font-weight:800">solar calculator</a>, or book a free site visit.</p>
+          </div>
+          <div class="card" style="margin-top:16px">
+            <h3>Estimated Monthly Units</h3>
+            <p><strong>about 1,000–1,300 units per month (estimate)</strong> — a guidance figure for a 10kW system in Lahore conditions. Actual generation varies with season, weather, roof direction, shading and panel cleanliness, so treat this as an estimate, not a guarantee.</p>
+          </div>
+          <div class="pkg-actions">
+            <a class="btn btn-wa" target="_blank" rel="noopener" data-wa data-wa-text="Assalamualaikum! Please give me the price and details for the 10kW solar system package." href="https://wa.me/923080426282?text=Assalamualaikum%21%20Please%20give%20me%20the%20price%20and%20details%20for%20the%2010kW%20solar%20system%20package."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg> Get Price on WhatsApp</a>
+            <a class="btn btn-sun" href="#/book-visit">Book Free Site Visit</a>
+            <a class="btn btn-call" href="#/custom-package">Build Custom Package</a>
+          </div>
+          <h3 class="subhead" style="margin-top:30px">Other Package Sizes</h3>
+          <div class="other-sizes"><a href="#/package-6kw">6kW</a><a href="#/package-15kw">15kW</a><a href="#/package-20kw">20kW</a><a href="#/packages">All Packages</a>
+      <h3 class="subhead">How It Works — From Survey to Switch-On</h3>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>Free Site Visit &amp; Survey</h3><p>Book a free visit in Lahore — we check your roof, load and wiring and confirm whether 10kW is the right size for you.</p></div>
+        <div class="step"><div class="n">2</div><h3>Written Quote</h3><p>You receive a clear written quote confirming exact plates, inverter, battery (if any), warranty terms and total price before you decide.</p></div>
+        <div class="step"><div class="n">3</div><h3>Installation &amp; Testing</h3><p>Our team installs the complete system — panels, structure, inverter, wiring and DB box — then tests everything before handover.</p></div>
+      </div>
+      <p class="sec-more">Price is on request for this package. <a href="#/book-visit">Book a free site visit</a> or get the exact price on WhatsApp using the buttons above.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <!-- ===== PAGE: 15kW PACKAGE ===== -->
+  <div class="page" data-page="package-15kw" hidden>
+  <section id="package-15kw">
+    <div class="wrap">
+      <p class="back-link"><a href="#/packages">&larr; Back to Solar Packages</a></p>
+      <div class="sec-head">
+        <h2>15kW Solar <em>System</em></h2>
+        <p>Built for larger homes and small businesses that run a heavy load through the day.</p>
+      </div>
+      <div class="pkg-detail">
+        <div class="pkg-hero">
+          <div class="kw">15<small>kW</small></div>
+          <h3>15kW Solar System Package</h3>
+          <p>Designed, installed and supported by Hussain Electric Solar Installation, Lahore.</p>
+          <p class="price">Price on request — exact price in your written quote</p>
+        </div>
+        <div>
+          <div class="card">
+            <h3>What's Included in This Package</h3>
+            <ul>
+              <li><b>Solar panels</b> — about 25–27 plates <span>(estimate, based on 550–610W plates; exact plate count and wattage confirmed in your written quote)</span></li>
+              <li><b>Inverter</b> — 15kW-class inverter, with type options to suit your home: <b>on-grid</b> (best for cutting your bill), <b>hybrid</b> (solar + battery backup during load-shedding) or <b>off-grid</b> (runs fully on battery)</li>
+              <li><b>Mounting structure</b> — rooftop structure fitted to your roof</li>
+              <li><b>DC/AC wiring &amp; protection</b> — cabling and safety protection for the system</li>
+              <li><b>DB box</b> — distribution board work to connect the system safely to your home</li>
+              <li><b>Installation &amp; testing</b> — complete fitting, setup and checking before handover</li>
+              <li><b>Consultation &amp; site survey</b> — we check your roof, load and wiring and guide you on the right setup</li>
+            </ul>
+            <p style="margin-top:14px">Exact brands, models, plate count and total price are <strong>confirmed in your written quote</strong> before any work begins — no guessed prices here.</p>
+          </div>
+          <div class="card" style="margin-top:16px">
+            <h3>Optional Add-Ons</h3>
+            <p>Ask us to add any of these to your 15kW package — each is quoted separately in writing:</p>
+            <ul>
+              <li><b>Lithium battery backup</b> — keep essential load running during load-shedding</li>
+              <li><b>Net metering</b> — guidance and setup so surplus units can go back to the grid, where applicable</li>
+              <li><b>CCTV installation</b> — cameras and wiring for your home or shop</li>
+              <li><b>UPS &amp; inverter work</b> — backup setup and troubleshooting</li>
+              <li><b>House wiring, fan/motor &amp; AC wiring, meter &amp; DB box</b> — done by the same team</li>
+            </ul>
+          </div>
+          <div class="card" style="margin-top:16px">
+            <h3>Who Is It Suitable For?</h3>
+            <p>Larger homes and small businesses with a heavy daytime load. <b>Example load (guidance only):</b> multiple ACs and appliances running together through the day. Suits premises where most electricity is used while the sun is up.</p>
+            <p>Actual suitability depends on your appliances and usage hours — we confirm the right size after checking your load. Not sure this is your size? Try the <a href="#/calculator" style="color:var(--orange);font-weight:800">solar calculator</a>, or book a free site visit.</p>
+          </div>
+          <div class="card" style="margin-top:16px">
+            <h3>Estimated Monthly Units</h3>
+            <p><strong>about 1,500–1,950 units per month (estimate)</strong> — a guidance figure for a 15kW system in Lahore conditions. Actual generation varies with season, weather, roof direction, shading and panel cleanliness, so treat this as an estimate, not a guarantee.</p>
+          </div>
+          <div class="pkg-actions">
+            <a class="btn btn-wa" target="_blank" rel="noopener" data-wa data-wa-text="Assalamualaikum! Please give me the price and details for the 15kW solar system package." href="https://wa.me/923080426282?text=Assalamualaikum%21%20Please%20give%20me%20the%20price%20and%20details%20for%20the%2015kW%20solar%20system%20package."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg> Get Price on WhatsApp</a>
+            <a class="btn btn-sun" href="#/book-visit">Book Free Site Visit</a>
+            <a class="btn btn-call" href="#/custom-package">Build Custom Package</a>
+          </div>
+          <h3 class="subhead" style="margin-top:30px">Other Package Sizes</h3>
+          <div class="other-sizes"><a href="#/package-6kw">6kW</a><a href="#/package-10kw">10kW</a><a href="#/package-20kw">20kW</a><a href="#/packages">All Packages</a>
+      <h3 class="subhead">How It Works — From Survey to Switch-On</h3>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>Free Site Visit &amp; Survey</h3><p>Book a free visit in Lahore — we check your roof, load and wiring and confirm whether 15kW is the right size for you.</p></div>
+        <div class="step"><div class="n">2</div><h3>Written Quote</h3><p>You receive a clear written quote confirming exact plates, inverter, battery (if any), warranty terms and total price before you decide.</p></div>
+        <div class="step"><div class="n">3</div><h3>Installation &amp; Testing</h3><p>Our team installs the complete system — panels, structure, inverter, wiring and DB box — then tests everything before handover.</p></div>
+      </div>
+      <p class="sec-more">Price is on request for this package. <a href="#/book-visit">Book a free site visit</a> or get the exact price on WhatsApp using the buttons above.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <!-- ===== PAGE: 20kW PACKAGE ===== -->
+  <div class="page" data-page="package-20kw" hidden>
+  <section id="package-20kw">
+    <div class="wrap">
+      <p class="back-link"><a href="#/packages">&larr; Back to Solar Packages</a></p>
+      <div class="sec-head">
+        <h2>20kW Solar <em>System</em></h2>
+        <p>Our largest listed size for big homes, shops and commercial setups with serious power needs.</p>
+      </div>
+      <div class="pkg-detail">
+        <div class="pkg-hero">
+          <div class="kw">20<small>kW</small></div>
+          <h3>20kW Solar System Package</h3>
+          <p>Designed, installed and supported by Hussain Electric Solar Installation, Lahore.</p>
+          <p class="price">Price on request — exact price in your written quote</p>
+        </div>
+        <div>
+          <div class="card">
+            <h3>What's Included in This Package</h3>
+            <ul>
+              <li><b>Solar panels</b> — about 33–36 plates <span>(estimate, based on 550–610W plates; exact plate count and wattage confirmed in your written quote)</span></li>
+              <li><b>Inverter</b> — 20kW-class inverter, with type options to suit your home: <b>on-grid</b> (best for cutting your bill), <b>hybrid</b> (solar + battery backup during load-shedding) or <b>off-grid</b> (runs fully on battery)</li>
+              <li><b>Mounting structure</b> — rooftop structure fitted to your roof</li>
+              <li><b>DC/AC wiring &amp; protection</b> — cabling and safety protection for the system</li>
+              <li><b>DB box</b> — distribution board work to connect the system safely to your home</li>
+              <li><b>Installation &amp; testing</b> — complete fitting, setup and checking before handover</li>
+              <li><b>Consultation &amp; site survey</b> — we check your roof, load and wiring and guide you on the right setup</li>
+            </ul>
+            <p style="margin-top:14px">Exact brands, models, plate count and total price are <strong>confirmed in your written quote</strong> before any work begins — no guessed prices here.</p>
+          </div>
+          <div class="card" style="margin-top:16px">
+            <h3>Optional Add-Ons</h3>
+            <p>Ask us to add any of these to your 20kW package — each is quoted separately in writing:</p>
+            <ul>
+              <li><b>Lithium battery backup</b> — keep essential load running during load-shedding</li>
+              <li><b>Net metering</b> — guidance and setup so surplus units can go back to the grid, where applicable</li>
+              <li><b>CCTV installation</b> — cameras and wiring for your home or shop</li>
+              <li><b>UPS &amp; inverter work</b> — backup setup and troubleshooting</li>
+              <li><b>House wiring, fan/motor &amp; AC wiring, meter &amp; DB box</b> — done by the same team</li>
+            </ul>
+          </div>
+          <div class="card" style="margin-top:16px">
+            <h3>Who Is It Suitable For?</h3>
+            <p>Big homes, shops and commercial setups with serious power needs. <b>Example load (guidance only):</b> a large household or commercial load running through the day. Our largest standard size — for premises where cutting a large electricity bill is the priority.</p>
+            <p>Actual suitability depends on your appliances and usage hours — we confirm the right size after checking your load. Not sure this is your size? Try the <a href="#/calculator" style="color:var(--orange);font-weight:800">solar calculator</a>, or book a free site visit.</p>
+          </div>
+          <div class="card" style="margin-top:16px">
+            <h3>Estimated Monthly Units</h3>
+            <p><strong>about 2,000–2,600 units per month (estimate)</strong> — a guidance figure for a 20kW system in Lahore conditions. Actual generation varies with season, weather, roof direction, shading and panel cleanliness, so treat this as an estimate, not a guarantee.</p>
+          </div>
+          <div class="pkg-actions">
+            <a class="btn btn-wa" target="_blank" rel="noopener" data-wa data-wa-text="Assalamualaikum! Please give me the price and details for the 20kW solar system package." href="https://wa.me/923080426282?text=Assalamualaikum%21%20Please%20give%20me%20the%20price%20and%20details%20for%20the%2020kW%20solar%20system%20package."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg> Get Price on WhatsApp</a>
+            <a class="btn btn-sun" href="#/book-visit">Book Free Site Visit</a>
+            <a class="btn btn-call" href="#/custom-package">Build Custom Package</a>
+          </div>
+          <h3 class="subhead" style="margin-top:30px">Other Package Sizes</h3>
+          <div class="other-sizes"><a href="#/package-6kw">6kW</a><a href="#/package-10kw">10kW</a><a href="#/package-15kw">15kW</a><a href="#/packages">All Packages</a>
+      <h3 class="subhead">How It Works — From Survey to Switch-On</h3>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>Free Site Visit &amp; Survey</h3><p>Book a free visit in Lahore — we check your roof, load and wiring and confirm whether 20kW is the right size for you.</p></div>
+        <div class="step"><div class="n">2</div><h3>Written Quote</h3><p>You receive a clear written quote confirming exact plates, inverter, battery (if any), warranty terms and total price before you decide.</p></div>
+        <div class="step"><div class="n">3</div><h3>Installation &amp; Testing</h3><p>Our team installs the complete system — panels, structure, inverter, wiring and DB box — then tests everything before handover.</p></div>
+      </div>
+      <p class="sec-more">Price is on request for this package. <a href="#/book-visit">Book a free site visit</a> or get the exact price on WhatsApp using the buttons above.</p></div>
+        </div>
+      </div>
     </div>
   </section>
   </div>
@@ -1515,14 +1840,23 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
 
   </div>
 
-  <!-- ===== PAGE: CONTACT ===== -->
-  <div class="page" data-page="contact" hidden>
+  <!-- ===== PAGE: BOOK FREE SITE VISIT ===== -->
+  <div class="page" data-page="book-visit" hidden>
+  <section style="padding-top:34px">
+    <div class="wrap">
+      <p class="back-link"><a href="#/">&larr; Back to Home</a></p>
+      <div class="sec-head" style="margin-bottom:24px">
+        <h2>Book Free Site Visit in <em>Lahore</em></h2>
+        <p>Share your name, WhatsApp number and location — pick a date and time, and our team will come to your home to check your roof, load and wiring. Free within Lahore.</p>
+      </div>
+    </div>
+  </section>
   <!-- FREE SITE VISIT BOOKING -->
-  <section id="site-visit">
+  <section id="site-visit" style="padding-top:0">
     <div class="wrap">
       <div class="quote">
         <div>
-          <h2>Book a Free Site Visit in <em>Lahore</em></h2>
+          <h2>Tell Us Where to <em>Come</em></h2>
           <p>Choose a date and time that suit you — our team will visit your home, check your roof and load, and guide you to the right solar system. <strong style="color:#fff">Available within Lahore only.</strong></p>
           <ul class="visit-hours">
             <li><span><b>Monday – Thursday &amp; Saturday:</b> 9:45 am – 8:45 pm</span></li>
@@ -1583,6 +1917,45 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
           </button>
           <span class="hint">WhatsApp will open with your booking details ready to send to <span data-phone-display>0308 0426282</span>. Our team will then confirm the visit time with you on WhatsApp.</span>
         </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW BOOKING WORKS -->
+  <section id="book-visit-steps">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>How It <em>Works</em></h2>
+        <p>Three simple steps — no charges for the visit, and no obligation to buy.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>Send the Form</h3><p>Fill in your name, WhatsApp number, Lahore location, and your preferred date and time above. It opens WhatsApp with everything ready to send.</p></div>
+        <div class="step"><div class="n">2</div><h3>We Confirm on WhatsApp</h3><p>Our team replies on WhatsApp to confirm your visit time. Your booking is confirmed only once the team replies.</p></div>
+        <div class="step"><div class="n">3</div><h3>Visit &amp; Written Quote</h3><p>We check your roof, load and wiring at your home, guide you to the right system size, and share a clear written quote.</p></div>
+      </div>
+      <p class="sec-more">Prefer to talk first? <a href="#/contact">Contact us for a free quote, address &amp; hours &rarr;</a></p>
+    </div>
+  </section>
+  </div>
+
+  <!-- ===== PAGE: CONTACT ===== -->
+  <div class="page" data-page="contact" hidden>
+  <!-- FREE SITE VISIT CTA (booking form lives on its own #/book-visit page) -->
+  <section id="contact-site-visit">
+    <div class="wrap">
+      <div class="visit-band">
+        <div>
+          <span class="free-tag">FREE SITE VISIT IN LAHORE</span>
+          <h2>Want Us to Come to Your Home?</h2>
+          <p>Book a <strong>free site visit anywhere within Lahore</strong> — our team will check your roof, load and wiring, then guide you to the right system size. <strong>Available within Lahore only.</strong></p>
+        </div>
+        <div class="visit-actions">
+          <a class="btn btn-sun" href="#/book-visit">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+            Book Free Site Visit
+          </a>
+          <p class="visit-note">Pick your date &amp; time — our team confirms on WhatsApp. Sunday closed.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -1705,7 +2078,7 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
         <details><summary>What solar system sizes do you install?</summary>
           <p>We install complete solar systems in 6kW, 10kW, 15kW and 20kW sizes. If you are not sure which one fits your home, try our <a href="#/calculator">solar calculator</a> or message us your monthly bill and load on WhatsApp — consultation is part of the service.</p></details>
         <details><summary>Can I book a free site visit?</summary>
-          <p>Yes — free site visits are available <strong>within Lahore only</strong>. Use the <a href="#/contact" data-scroll-to="site-visit">Free Site Visit booking form</a> at the top of this page, pick a date and time (Monday to Thursday &amp; Saturday 9:45 am – 8:45 pm, Friday 2:45 pm – 8:45 pm, Sunday closed), and send it on WhatsApp. Our team will confirm your visit time on WhatsApp.</p></details>
+          <p>Yes — free site visits are available <strong>within Lahore only</strong>. Use our <a href="#/book-visit">Free Site Visit booking form</a>, pick a date and time (Monday to Thursday &amp; Saturday 9:45 am – 8:45 pm, Friday 2:45 pm – 8:45 pm, Sunday closed), and send it on WhatsApp. Our team will confirm your visit time on WhatsApp.</p></details>
         <details><summary>How do I get a quote?</summary>
           <p>Fill in the <a href="#/contact" data-scroll-to="quote">free quote form</a> on this page and it opens WhatsApp with your details ready to send to <span data-phone-display>0308 0426282</span>. You can also simply call the same number. We will discuss your load and requirements, then share a quote for the right system or repair.</p></details>
         <details><summary>Do you only do solar, or electrical work too?</summary>
@@ -1815,7 +2188,7 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
       <a href="#/wall-preview">Wall &amp; Roof Preview</a>
       <a href="#/packages">Packages</a>
       <a href="#/calculator">Calculator</a>
-      <a href="#/contact" data-scroll-to="site-visit">Free Site Visit in Lahore</a>
+      <a href="#/book-visit">Free Site Visit in Lahore</a>
       <a href="#/contact">Contact</a>
       <a href="#/about">About</a>
     </nav>
@@ -1978,7 +2351,7 @@ var STRINGS = {
     servicesTitle:"Our <em>Services</em>",
     servicesIntro:"From a complete rooftop solar setup to a single faulty switch — one call covers your home's electrical work.",
     packagesTitle:"Solar <em>Packages</em>",
-    packagesIntro:"Four system sizes for homes and businesses — or tap the Custom card to build your own package on its own page. Prices depend on your load and site, so ask us on WhatsApp for an exact quote. Not sure which size fits? Consultation is part of the service.",
+    packagesIntro:"Four system sizes for homes and businesses — tap any package to open its own page, or tap the Custom card to build your own package. Prices depend on your load and site, so ask us on WhatsApp for an exact quote. Not sure which size fits? Consultation is part of the service.",
     priceOnRequest:"Price on request — ask on WhatsApp",
     askWhatsapp:"Ask on WhatsApp",
     customCardTitle:"Build Your Own Package",
@@ -2129,12 +2502,11 @@ function renderGallery(){
 function renderPackages(){
   document.getElementById("pkgGrid").innerHTML = SITE.packages.map(function(p){
     var text = p.text;
-    return '<article class="pkg"><div class="kw">' + esc(p.kw) + '<small>kW</small></div>' +
+    return '<a class="pkg" href="#/package-' + esc(p.kw) + 'kw" aria-label="' +
+      esc(p.title) + ' — view package details"><div class="kw">' + esc(p.kw) + '<small>kW</small></div>' +
       '<h3>' + esc(p.title) + '</h3><p>' + esc(text) + '</p>' +
       '<div class="price">' + esc(p.price ? p.price : t("priceOnRequest")) + '</div>' +
-      '<a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="' +
-      waLink("Assalamualaikum! I want details and a quote for the " + p.title + ".") +
-      '">' + esc(t("askWhatsapp")) + '</a></article>';
+      '<span class="btn btn-call btn-sm">View Package \u2192</span></a>';
   }).join("") +
   '<a class="pkg pkg-custom" href="#/custom-package" aria-label="Custom package — open the Build My Package page"><div class="kw">Custom</div>' +
     '<h3>' + esc(t("customCardTitle")) + '</h3><p>' + esc(t("customCardText")) + '</p>' +
@@ -4063,8 +4435,9 @@ chatSyncWa();
 
 /* ---------- multi-page routing ----------
    Front page: #/ (home). Back pages: #/services, #/projects,
-   #/products, #/wall-preview, #/packages, #/custom-package,
-   #/calculator, #/contact,
+   #/products, #/wall-preview, #/packages, #/package-6kw (and
+   10/15/20kW), #/custom-package,
+   #/calculator, #/book-visit, #/contact,
    #/about, #/admin.
    Each opens as its own page view, scrolled to the top, with the
    matching nav item highlighted; browser back/forward and deep
@@ -4077,8 +4450,13 @@ var PAGE_TITLES = {
   products: "Products & Equipment | Hussain Electric Solar Installation",
   "wall-preview": "Wall & Roof Preview | Hussain Electric Solar Installation",
   packages: "Solar Packages | Hussain Electric Solar Installation",
+  "package-6kw": "6kW Solar System Package | Hussain Electric Solar Installation",
+  "package-10kw": "10kW Solar System Package | Hussain Electric Solar Installation",
+  "package-15kw": "15kW Solar System Package | Hussain Electric Solar Installation",
+  "package-20kw": "20kW Solar System Package | Hussain Electric Solar Installation",
   "custom-package": "Build Your Custom Package | Hussain Electric Solar Installation",
   calculator: "Solar Calculator | Hussain Electric Solar Installation",
+  "book-visit": "Book Free Site Visit in Lahore | Hussain Electric Solar Installation",
   contact: "Contact Us & Free Quote | Hussain Electric Solar Installation",
   about: "About Us | Hussain Electric Solar Installation",
   admin: "Admin Dashboard | Hussain Electric Solar Installation"
@@ -4090,8 +4468,10 @@ var PAGE_ALIASES = {
   products:"products", trust:"products",
   "wall-preview":"wall-preview",
   packages:"packages", custom:"custom-package", "custom-package":"custom-package",
+  "package-6kw":"package-6kw", "package-10kw":"package-10kw", "package-15kw":"package-15kw", "package-20kw":"package-20kw",
   calculator:"calculator", netmetering:"calculator",
-  quote:"contact", contact:"contact", faq:"contact", "site-visit":"contact",
+  quote:"contact", contact:"contact", faq:"contact",
+  "book-visit":"book-visit", "site-visit":"book-visit",
   about:"about", admin:"admin"
 };
 var pendingScroll = null;
@@ -4113,7 +4493,7 @@ function showPage(page){
   document.querySelectorAll(".top-nav a, .mobile-menu a, .foot-nav a").forEach(function(a){
     var href = a.getAttribute("href") || "";
     var target = href === "#/" ? "home" : href.replace(/^#\//, "");
-    var on = target === page || (page === "custom-package" && target === "packages");
+    var on = target === page || ((page === "custom-package" || page.indexOf("package-") === 0) && target === "packages");
     a.classList.toggle("active", on);
     if (on) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
@@ -4150,8 +4530,8 @@ function goTo(page, targetId){
   else
     location.hash = want;
 }
-/* links that land on a section inside another page (e.g. the Free
-   Site Visit form inside the Contact page) */
+/* links that land on a section inside another page (e.g. the free
+   quote form inside the Contact page) */
 document.addEventListener("click", function(e){
   var a = e.target.closest ? e.target.closest("a[data-scroll-to]") : null;
   if (!a) return;
