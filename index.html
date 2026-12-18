@@ -425,13 +425,6 @@ footer{margin-top:64px;background:#061c44;color:#c9d9f2;padding:44px 0 calc(34px
 @media(min-width:900px){.mission{grid-template-columns:1fr 1fr}}
 .mission .card p{margin:0}
 
-/* floating WhatsApp */
-.wa-float{position:fixed;right:16px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 12px 28px rgba(31,170,85,.45);text-decoration:none;
-  bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-.wa-float svg{width:32px;height:32px}
-.wa-float:hover{transform:translateY(-2px)}
-@media(min-width:900px){.wa-float{right:26px;bottom:26px;width:64px;height:64px}}
-
 /* admin */
 .admin-box{background:var(--surface);border:2px dashed var(--line);border-radius:20px;padding:28px}
 .admin-box p,.admin-box li{color:var(--muted);line-height:1.65}
@@ -483,9 +476,6 @@ footer{margin-top:64px;background:#061c44;color:#c9d9f2;padding:44px 0 calc(34px
 .pkg-custom{outline:3px solid var(--sun);outline-offset:-3px}
 .calc-result .big.pop{animation:calcPop .45s ease}
 @keyframes calcPop{0%{transform:scale(.82)}55%{transform:scale(1.14)}100%{transform:scale(1)}}
-.wa-float::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:3px solid rgba(31,170,85,.65);
-  animation:waPulse 2.2s ease-out infinite;pointer-events:none}
-@keyframes waPulse{0%{transform:scale(.82);opacity:1}100%{transform:scale(1.28);opacity:0}}
 .to-top{position:fixed;left:16px;z-index:60;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;
   background:var(--navy);color:var(--sun);display:none;place-items:center;box-shadow:0 12px 28px rgba(8,39,94,.4);
   bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -535,7 +525,7 @@ footer{margin-top:64px;background:#061c44;color:#c9d9f2;padding:44px 0 calc(34px
 .tool .btn-row{display:grid;gap:10px}
 @media(min-width:640px){.tool .btn-row{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){
-  .hero,.hero-sun,.hero-photo img,.float-chip,.wa-float::after,.calc-result .big.pop,.save-result .amt.pop{animation:none!important}
+  .hero,.hero-sun,.hero-photo img,.float-chip,.calc-result .big.pop,.save-result .amt.pop{animation:none!important}
   .reveal{opacity:1;transform:none;transition:none}
   .svc,.why-card,.pkg,.proj,.prod,.step,.card,.gallery figure,.to-top{transition:none}
 }
@@ -648,27 +638,80 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
 .wp-tip{color:var(--muted);line-height:1.6;margin:22px 2px 0;max-width:60rem}
 .wp-tip b{color:var(--ink)}
 
-/* ===== chatbot widget (bottom-right, stacked above the WhatsApp float) ===== */
+/* add-equipment box sits directly under the canvas so the buttons
+   (incl. Add Battery in both modes) are visible without scrolling */
+.wp-addbox{background:var(--surface);border:1px solid var(--line);border-radius:20px;
+  box-shadow:var(--shadow);padding:18px;margin-top:16px}
+.wp-addbox h3{margin:0 0 14px;font-size:1.2rem}
+.wp-palette.roof{grid-template-columns:1fr 1fr}
+.wp-add{position:relative;flex-direction:column;justify-content:center;text-align:center;
+  gap:6px;min-height:122px;padding:16px 10px 14px;border-width:2px}
+.wp-add svg{height:60px}
+.wp-palette.roof .wp-add svg{height:52px}
+.wp-add b{font-size:1.02rem}
+.wp-add small{font-size:.9rem}
+.wp-add .plus{position:absolute;top:9px;right:9px;margin:0;width:32px;height:32px}
+@media(min-width:1024px){.wp-palette{grid-template-columns:repeat(4,1fr)}
+  .wp-palette.roof{grid-template-columns:1fr 1fr}}
+/* name label under placed equipment so it reads clearly on a phone */
+.wp-item-lab{position:absolute;left:50%;top:-9px;transform:translate(-50%,-100%);
+  background:rgba(6,28,68,.92);color:#fff;font-family:"Archivo",sans-serif;font-weight:800;
+  font-size:.72rem;line-height:1;padding:5px 9px;border-radius:999px;white-space:nowrap;
+  pointer-events:none}
+/* stronger roof contrast so plates + battery stand out */
+.wp-stage.roof{background:
+    repeating-linear-gradient(0deg,rgba(8,39,94,.22) 0 2px,transparent 2px 54px),
+    repeating-linear-gradient(90deg,rgba(8,39,94,.22) 0 2px,transparent 2px 54px),
+    linear-gradient(165deg,#e6eaef 0%,#c3c9d2 55%,#a7aeb9 100%)}
+@media(max-width:640px){
+  /* canvas: full phone width and square, so nothing feels cramped */
+  .wp-stage{aspect-ratio:1/1;width:calc(100vw - 16px);
+    margin-inline:calc(50% - 50vw + 8px);border-radius:18px}
+  .wp-tabs button{min-height:58px;font-size:.98rem}
+  .wp-sample{font-size:.85rem;padding:7px 12px}
+  .wp-hint{font-size:.85rem;padding:7px 13px}
+  .wp-addbox{padding:16px 14px}
+  .wp-add{min-height:128px}
+  .wp-add svg{height:64px}
+  .wp-palette.roof .wp-add svg{height:54px}
+  .wp-photo-btns .btn{min-height:56px;font-size:1.02rem}
+  .wp-panel{padding:20px 16px}
+  .wp-panel h3{font-size:1.22rem}
+  .wp-grid-ctl .row{font-size:1.05rem}
+  .wp-grid-ctl .stepper button{width:48px;height:48px}
+  .wp-grid-ctl .btn{min-height:54px}
+  .wp-watts button{min-height:52px;padding:10px 20px;font-size:1rem}
+  .wp-counter .big{font-size:2.05rem}
+  .wp-sel input[type=range]{min-height:52px}
+  .wp-sel-btns .btn{min-height:54px;font-size:1rem}
+  .wp-actions .btn{min-height:56px;font-size:1.02rem}
+  /* hero rooftop photo: chips below the photo, no zoom, nothing covering it */
+  .hero-photo img{animation:none}
+  .float-chips{position:static;margin-top:12px}
+  .float-chip{animation:none;padding:9px 13px}
+}
+
+/* ===== chatbot widget (only floating icon, bottom-right) ===== */
 .to-top{bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 @media(min-width:900px){.to-top{bottom:26px}}
 .chat-fab{position:fixed;right:16px;z-index:70;width:60px;height:60px;padding:0;border:0;
   border-radius:50%;cursor:pointer;display:grid;place-items:center;
   background:linear-gradient(135deg,var(--navy),var(--navy2));color:var(--sun);
   box-shadow:0 12px 28px rgba(8,39,94,.45);
-  bottom:calc(90px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .chat-fab:hover{transform:translateY(-2px)}
 .chat-fab .ic{display:grid;place-items:center}
 .chat-fab .ic svg{width:30px;height:30px}
 .chat-fab .ic::after{content:"";position:absolute;top:2px;right:2px;width:13px;height:13px;
   border-radius:50%;background:#37e08b;border:2px solid #fff}
-@media(min-width:900px){.chat-fab{right:26px;bottom:102px;width:64px;height:64px}.chat-fab .ic svg{width:32px;height:32px}}
+@media(min-width:900px){.chat-fab{right:26px;bottom:26px;width:64px;height:64px}.chat-fab .ic svg{width:32px;height:32px}}
 .chat-panel{position:fixed;right:12px;z-index:80;width:min(384px,calc(100vw - 24px));
-  height:min(580px,calc(100dvh - 170px));min-height:380px;
+  height:min(580px,calc(100dvh - 102px));min-height:380px;
   display:flex;flex-direction:column;border-radius:22px;overflow:hidden;
   background:var(--surface);border:1px solid var(--line);box-shadow:0 30px 70px rgba(4,20,46,.4);
-  bottom:calc(158px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  bottom:calc(90px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .chat-panel[hidden]{display:none!important}
-@media(min-width:900px){.chat-panel{right:26px;bottom:170px;height:min(620px,calc(100dvh - 182px))}}
+@media(min-width:900px){.chat-panel{right:26px;bottom:102px;height:min(620px,calc(100dvh - 114px))}}
 .chat-head{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 16px;color:#fff;
   background:linear-gradient(135deg,var(--navy),#0a4d2e)}
 .chat-head img{width:46px;height:46px;object-fit:contain;background:#fff;border-radius:12px;padding:4px;flex:0 0 auto}
@@ -1100,7 +1143,7 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
         <div>
           <div class="calc-tabs wp-tabs" role="group" aria-label="Preview mode">
             <button type="button" id="wpTabWall" aria-pressed="true">Wall — Inverter &amp; Battery</button>
-            <button type="button" id="wpTabRoof" aria-pressed="false">Roof — Solar Plates</button>
+            <button type="button" id="wpTabRoof" aria-pressed="false">Roof — Plates &amp; Battery</button>
           </div>
 
           <div class="wp-stage" id="wpStage">
@@ -1108,6 +1151,11 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
             <div class="wp-items" id="wpItems"></div>
             <span class="wp-sample" id="wpSampleLabel">Sample wall — add your photo</span>
             <span class="wp-hint">Drag to move · pinch to resize</span>
+          </div>
+
+          <div class="wp-addbox">
+            <h3 id="wpPaletteTitle">Add equipment</h3>
+            <div class="wp-palette" id="wpPalette"></div>
           </div>
 
           <div class="wp-photo-btns">
@@ -1127,10 +1175,8 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
         </div>
 
         <aside class="wp-panel">
-          <h3 id="wpPaletteTitle">Add equipment</h3>
-          <div class="wp-palette" id="wpPalette"></div>
-
           <div id="wpRoofControls" hidden>
+            <h3>Roof panel grid</h3>
             <div class="wp-grid-ctl">
               <div class="row"><span>Rows</span>
                 <span class="stepper">
@@ -1652,9 +1698,6 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
   </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/923080426282?text=Assalamualaikum!%20I%20want%20details%20about%20solar%20installation." target="_blank" rel="noopener" data-wa data-wa-text="Assalamualaikum! I want details about solar installation." aria-label="Chat on WhatsApp — 0308 0426282">
-  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>
-</a>
 
 <button class="to-top" id="toTop" type="button" aria-label="Back to top">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
@@ -2860,17 +2903,13 @@ document.addEventListener("keydown", function(e){
    plate count and estimated kW. */
 function wpSvgPanel(){
   var cells = "";
-  for (var r = 0; r < 4; r++) for (var c = 0; c < 8; c++){
-    var x = 14 + c * 37, y = 14 + r * 36.5;
-    cells += '<rect x="' + x + '" y="' + y + '" width="33" height="32.5" rx="3" fill="' +
-      ((r + c) % 2 ? "#16479c" : "#123c85") + '"/>' +
-      '<line x1="' + (x + 11) + '" y1="' + y + '" x2="' + (x + 11) + '" y2="' + (y + 32.5) +
-      '" stroke="rgba(255,255,255,.28)" stroke-width="1.6"/>' +
-      '<line x1="' + (x + 22) + '" y1="' + y + '" x2="' + (x + 22) + '" y2="' + (y + 32.5) +
-      '" stroke="rgba(255,255,255,.28)" stroke-width="1.6"/>';
+  for (var r = 0; r < 3; r++) for (var c = 0; c < 6; c++){
+    var x = 14 + c * 49.3, y = 14 + r * 48.7;
+    cells += '<rect x="' + x + '" y="' + y + '" width="45.3" height="44.7" rx="4" fill="' +
+      ((r + c) % 2 ? "#1d5cbf" : "#174ea6") + '"/>';
   }
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 170" role="img" aria-label="Solar panel">' +
-    '<rect x="3" y="3" width="314" height="164" rx="10" fill="#d5dde8"/>' +
+    '<rect x="3" y="3" width="314" height="164" rx="10" fill="#f2f5f9" stroke="#8fa3ba" stroke-width="3"/>' +
     '<rect x="10" y="10" width="300" height="150" rx="6" fill="#0a2a5c"/>' + cells +
     '<polygon points="10,160 150,10 230,10 90,160" fill="rgba(255,255,255,.09)"/></svg>';
 }
@@ -2969,7 +3008,10 @@ function wpRenderItems(){
     el.setAttribute("role", "button");
     el.setAttribute("aria-label", WP_TYPES[it.type].label + " — drag to move, arrow keys also move it");
     el.style.zIndex = idx + 1;
-    el.innerHTML = WP_TYPES[it.type].svg;
+    var shortLab = {inverter:"Inverter", battery:"Battery", dbbox:"DB Box"};
+    el.innerHTML = WP_TYPES[it.type].svg +
+      (it.type === "panel" ? "" :
+        '<span class="wp-item-lab">' + shortLab[it.type] + '</span>');
     wpApply(el, it);
     wpItemsEl.appendChild(el);
   });
@@ -3019,7 +3061,10 @@ function wpUpdateSummary(){
   document.getElementById("wpCountBig").textContent =
     plates + (plates === 1 ? " plate" : " plates") + " · ≈ " + wpKwText() + " kW";
   document.getElementById("wpCountNote").textContent =
-    "Estimated size at " + wpWatt + "W per plate. The final size is confirmed on the site visit after measuring your roof.";
+    "Estimated size at " + wpWatt + "W per plate" +
+    (counts.battery ? ", with " + counts.battery + " lithium " +
+      (counts.battery === 1 ? "battery" : "batteries") : "") +
+    ". The final size is confirmed on the site visit after measuring your roof.";
   var parts = [];
   ["inverter", "battery", "panel", "dbbox"].forEach(function(t){
     if (counts[t]) parts.push(counts[t] + "× " + WP_TYPES[t].label);
@@ -3027,8 +3072,10 @@ function wpUpdateSummary(){
   var msg;
   if (wpMode === "roof"){
     msg = "Assalamualaikum! I made a roof preview on your website with " + plates +
-      " solar plates (" + wpWatt + "W each), estimated " + wpKwText() +
-      " kW. Please check if this setup will fit on my roof. I am attaching the preview photo here.";
+      " solar plates (" + wpWatt + "W each), estimated " + wpKwText() + " kW" +
+      (counts.battery ? " and " + counts.battery + " lithium " +
+        (counts.battery === 1 ? "battery" : "batteries") : "") +
+      ". Please check if this setup will fit on my roof. I am attaching the preview photo here.";
   } else if (parts.length){
     msg = "Assalamualaikum! I made a wall preview on your website with: " + parts.join(", ") +
       ". Please check if this setup will fit on my wall. I am attaching the preview photo here.";
@@ -3054,13 +3101,16 @@ function wpSyncPhoto(){
   }
 }
 function wpRenderPalette(){
-  var types = wpMode === "roof" ? ["panel"] : ["inverter", "battery", "panel", "dbbox"];
+  var types = wpMode === "roof" ? ["panel", "battery"]
+                                : ["inverter", "battery", "panel", "dbbox"];
+  var addLabel = {inverter:"Add Inverter", battery:"Add Battery",
+                  panel:"Add Solar Plate", dbbox:"Add DB Box"};
   wpPaletteEl.className = "wp-palette" + (wpMode === "roof" ? " roof" : "");
   document.getElementById("wpPaletteTitle").textContent =
-    wpMode === "roof" ? "Add solar plates" : "Add equipment";
+    wpMode === "roof" ? "Add plates or battery" : "Add equipment";
   wpPaletteEl.innerHTML = types.map(function(t){
     return '<button type="button" class="wp-add" data-add="' + t + '">' + WP_TYPES[t].svg +
-      '<span><b>' + WP_TYPES[t].label + '</b><small>Tap to add</small></span>' +
+      '<span><b>' + addLabel[t] + '</b><small>' + WP_TYPES[t].label + ' — tap to add</small></span>' +
       '<span class="plus" aria-hidden="true">+</span></button>';
   }).join("");
 }
@@ -3079,16 +3129,20 @@ function wpAddItem(type, x, y, w, rot){
 function wpPlaceGrid(){
   var st = wpState.roof;
   st.items = st.items.filter(function(it){ return it.type !== "panel"; });
-  var gapX = 1.6, gapY = 3, availW = 88, availH = 80;
-  /* panel height as % of stage height: width% x (4/3) / panel aspect */
-  var hFactor = (4 / 3) / WP_TYPES.panel.aspect;
+  var gapX = 1.6, gapY = 3, availW = 74, availH = 82;
+  /* panel height as % of stage height, from the stage's real shape
+     (square on phones, 4/3 on desktop); grid stays left of x=79 so
+     there is always room for a battery beside the plates */
+  var stageAspect = (wpStage.clientWidth && wpStage.clientHeight)
+    ? wpStage.clientWidth / wpStage.clientHeight : 4 / 3;
+  var hFactor = stageAspect / WP_TYPES.panel.aspect;
   var wByW = (availW - (wpCols - 1) * gapX) / wpCols;
   var wByH = ((availH - (wpRows - 1) * gapY) / wpRows) / hFactor;
   var w = Math.min(wByW, wByH, 42);
   var h = w * hFactor;
   var totalW = wpCols * w + (wpCols - 1) * gapX;
   var totalH = wpRows * h + (wpRows - 1) * gapY;
-  var startX = 50 - totalW / 2 + w / 2, startY = 47 - totalH / 2 + h / 2;
+  var startX = 41 - totalW / 2 + w / 2, startY = 47 - totalH / 2 + h / 2;
   for (var r = 0; r < wpRows; r++) for (var c = 0; c < wpCols; c++)
     wpAddItem("panel", startX + c * (w + gapX), startY + r * (h + gapY), w, 0);
   wpSelId = null;
@@ -3106,6 +3160,8 @@ function wpSetMode(mode){
   if (mode === "roof" && !wpRoofInit){
     wpRoofInit = true;
     wpPlaceGrid();
+    wpAddItem("battery", 89, 47, 17, 0);
+    wpRenderItems(); wpSyncControls(); wpUpdateSummary();
     return;
   }
   wpRenderItems(); wpSyncControls(); wpUpdateSummary();
@@ -3115,7 +3171,16 @@ document.getElementById("wpTabRoof").addEventListener("click", function(){ wpSet
 wpPaletteEl.addEventListener("click", function(e){
   var btn = e.target.closest ? e.target.closest("[data-add]") : null;
   if (!btn) return;
-  var it = wpAddItem(btn.getAttribute("data-add"));
+  var type = btn.getAttribute("data-add");
+  var existing = wpItems().filter(function(i){ return i.type === type; }).length;
+  var it;
+  if (!existing && type === "battery")
+    it = wpMode === "roof" ? wpAddItem(type, 89, 47, 17, 0)
+                           : wpAddItem(type, 60, 47, 22, 0);
+  else if (!existing && type === "inverter")
+    it = wpAddItem(type, 34, 44, 25, 0);
+  else
+    it = wpAddItem(type);
   wpSelId = it.id;
   wpRenderItems(); wpSyncControls(); wpUpdateSummary();
 });
@@ -3298,7 +3363,10 @@ document.getElementById("wpDownload").addEventListener("click", function(){
   var btn = this, label = btn.innerHTML;
   btn.disabled = true;
   btn.textContent = "Preparing your picture…";
-  var W = 1400, H = 1050;
+  var W = 1400;
+  var H = (wpStage.clientWidth && wpStage.clientHeight)
+    ? Math.round(W * wpStage.clientHeight / wpStage.clientWidth) : 1050;
+  H = Math.min(1400, Math.max(700, H));
   var canvas = document.createElement("canvas");
   canvas.width = W; canvas.height = H;
   var ctx = canvas.getContext("2d");
@@ -3373,9 +3441,9 @@ document.getElementById("wpDownload").addEventListener("click", function(){
   });
 });
 /* starter scene so the page shows the idea before any photo */
-wpAddItem("inverter", 36, 44, 23, 0);
-wpAddItem("battery", 60, 47, 21, 0);
-wpAddItem("dbbox", 79, 42, 17, 0);
+wpAddItem("inverter", 33, 43, 25, 0);
+wpAddItem("battery", 59, 46, 22, 0);
+wpAddItem("dbbox", 81, 41, 18, 0);
 wpRenderPalette();
 wpSyncPhoto();
 wpRenderItems();
