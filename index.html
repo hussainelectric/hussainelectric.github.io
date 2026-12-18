@@ -211,8 +211,10 @@ section{padding:60px 0 8px}
 .gallery figcaption span{display:block;font-family:"Barlow",sans-serif;font-weight:500;color:var(--muted);font-size:.95rem;margin-top:2px}
 
 /* calculator */
-.calc{background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:30px 26px;display:grid;gap:28px}
-@media(min-width:900px){.calc{grid-template-columns:1.1fr .9fr;padding:40px}}
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:30px 26px;display:grid;gap:28px;grid-template-columns:minmax(0,1fr);max-width:100%}
+.calc>*{min-width:0}
+@media(max-width:640px){.calc{padding:24px 18px}}
+@media(min-width:900px){.calc{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);padding:40px}}
 .calc label{font-weight:700;display:grid;gap:10px;margin-bottom:22px}
 .calc output{font-family:"Archivo",sans-serif;font-size:1.5rem;font-weight:900;color:var(--orange)}
 .calc input[type=range]{width:100%;min-height:44px;accent-color:var(--orange)}
@@ -321,23 +323,27 @@ section{padding:60px 0 8px}
 .faq summary{cursor:pointer;font-family:"Archivo",sans-serif;font-weight:800;padding:16px 0;min-height:52px}
 .faq details p{color:var(--muted);line-height:1.6;margin:0 0 18px}
 
-/* quote / contact */
+/* quote / contact — minmax(0,1fr) columns + min-width:0 children keep
+   everything inside the card on mobile: with plain 1fr/auto columns the
+   one-line heading's natural width stretched the grid column (and the
+   whole card, form fields included) past the screen edge. */
 .quote{background:linear-gradient(135deg,var(--navy),#0a4d2e);border-radius:24px;color:#fff;
-  padding:34px 26px;display:grid;gap:26px}
-@media(min-width:900px){.quote{grid-template-columns:1fr 1fr;padding:44px}}
+  padding:34px 26px;display:grid;gap:26px;grid-template-columns:minmax(0,1fr);max-width:100%}
+@media(min-width:900px){.quote{grid-template-columns:repeat(2,minmax(0,1fr));padding:44px}}
+.quote>*{min-width:0}
 .quote h2{margin:0 0 10px;font-size:clamp(1.6rem,3.6vw,2.3rem);font-weight:900}
 .quote h2 em{font-style:normal;color:var(--sun)}
-.quote p{color:#dbe7fa;line-height:1.6;margin:0}
+.quote p{color:#dbe7fa;line-height:1.6;margin:0;overflow-wrap:break-word}
 .quote .tag{margin-top:20px;font-family:"Archivo",sans-serif;font-weight:800;font-size:1.05rem}
 .quote .tag span{color:var(--orange2)}
-.qform{display:grid;gap:12px}
-.qform label{font-weight:700;font-size:.95rem;display:grid;gap:6px}
+.qform{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);min-width:0}
+.qform label{font-weight:700;font-size:.95rem;display:grid;gap:6px;grid-template-columns:minmax(0,1fr);min-width:0}
 .qform select,.qform input{min-height:52px;border-radius:12px;border:2px solid transparent;
-  padding:12px 14px;font:inherit;font-size:1rem;background:#fff;color:#13263f;width:100%}
-.qform .btn{width:100%;margin-top:4px}
-.qform textarea{min-height:96px;border-radius:12px;border:2px solid transparent;padding:12px 14px;font:inherit;background:#fff;color:#13263f;width:100%;resize:vertical}
-.qform .row{display:grid;gap:12px}
-@media(min-width:640px){.qform .row{grid-template-columns:1fr 1fr}}
+  padding:12px 14px;font:inherit;font-size:1rem;background:#fff;color:#13263f;width:100%;min-width:0;max-width:100%}
+.qform .btn{width:100%;max-width:100%;margin-top:4px}
+.qform textarea{min-height:96px;border-radius:12px;border:2px solid transparent;padding:12px 14px;font:inherit;background:#fff;color:#13263f;width:100%;min-width:0;max-width:100%;resize:vertical}
+.qform .row{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);min-width:0}
+@media(min-width:640px){.qform .row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .qform .err{display:none;background:#fff3e8;color:#8a3a00;border-radius:10px;padding:11px 14px;font-weight:700}
 .qform .err.show{display:block}
 
@@ -433,6 +439,13 @@ footer{margin-top:64px;background:#061c44;color:#c9d9f2;padding:44px 0 calc(34px
 .calc-tabs{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap}
 .calc-tabs button{min-height:50px;padding:11px 20px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-family:"Archivo",sans-serif;font-weight:800;cursor:pointer}
 .calc-tabs button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+/* "By Monthly Bill" / "By Monthly Units": two equal buttons side by side
+   in one row at every width, mobile included; the text shrinks a little
+   on small phones (and wraps inside its button on the narrowest) so it
+   always stays inside the button. */
+#calculator .calc-tabs{flex-wrap:nowrap;gap:8px}
+#calculator .calc-tabs button{flex:1 1 0;min-width:0;padding:11px 8px;text-align:center;
+  line-height:1.25;overflow-wrap:break-word;font-size:clamp(.82rem,3.7vw,1rem)}
 
 /* mission / about extras */
 .mission{display:grid;gap:16px;margin-top:26px}
@@ -615,8 +628,8 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
 .wp-panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:24px 22px}
 .wp-panel h3{margin:0 0 14px;font-size:1.2rem}
 .wp-panel h3:not(:first-child){margin-top:26px}
-.wp-palette{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.wp-palette.roof{grid-template-columns:1fr}
+.wp-palette{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.wp-palette.roof{grid-template-columns:minmax(0,1fr)}
 .wp-add{display:flex;align-items:center;gap:12px;min-height:72px;padding:10px 14px;border:2px solid var(--line);
   border-radius:16px;background:var(--surface);color:var(--ink);cursor:pointer;text-align:left;font:inherit}
 .wp-add:hover{border-color:var(--orange)}
@@ -643,7 +656,7 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
 .wp-sel output{font-family:"Archivo",sans-serif;font-weight:900;color:var(--orange)}
 .wp-sel input[type=range]{width:100%;min-height:44px;accent-color:var(--orange)}
 .wp-sel input[type=range]:disabled{opacity:.4}
-.wp-sel-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wp-sel-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .wp-sel-btns .btn{min-height:48px;padding:9px 12px;font-size:.95rem}
 .wp-sel-btns .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
 .btn-outline{background:transparent;border-color:var(--line);color:var(--ink)}
@@ -804,8 +817,10 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
 /* ===== free site visit booking ===== */
 .btn-sun{background:var(--sun);color:#13263f;box-shadow:0 8px 20px rgba(255,183,3,.4)}
 .visit-band{background:linear-gradient(120deg,#f45d04,#ff7a1a 55%,#ffb703 130%);border-radius:24px;
-  color:#fff;padding:36px 28px;box-shadow:var(--shadow);display:grid;gap:20px;align-items:center}
-@media(min-width:900px){.visit-band{grid-template-columns:1.35fr .65fr;padding:42px 44px}}
+  color:#fff;padding:36px 28px;box-shadow:var(--shadow);display:grid;gap:20px;align-items:center;
+  grid-template-columns:minmax(0,1fr);max-width:100%}
+.visit-band>*{min-width:0}
+@media(min-width:900px){.visit-band{grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);padding:42px 44px}}
 .visit-band .free-tag{display:inline-block;background:#13263f;color:var(--sun);font-family:"Archivo",sans-serif;
   font-weight:900;font-size:.86rem;letter-spacing:.06em;padding:7px 14px;border-radius:999px;margin-bottom:14px}
 .visit-band h2{margin:0 0 10px;font-size:clamp(1.65rem,3.8vw,2.4rem);font-weight:900;line-height:1.12}
@@ -953,6 +968,35 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
 .b-field input:focus,.b-field textarea:focus,.calc select:focus{
   outline:none;border-color:var(--orange);box-shadow:0 0 0 4px rgba(255,183,3,.35)}
 .calc select{border-radius:14px;min-height:56px;font-weight:600}
+
+/* ===== mobile overflow guard (all pages) =====
+   A grid with no explicit columns sizes its column to the widest
+   item's natural width, so a one-line heading label (or a long form
+   field) stretched whole cards past the phone screen edge — seen on
+   Get Free Quote, Contact and About. Single-column grids get a
+   minmax(0,1fr) column and every grid child may shrink below its
+   content size, so headings shrink to fit their label and all
+   content stays inside its card. :where() keeps specificity at zero,
+   so the wider-screen multi-column rules above still win. */
+:where(.hero-grid,.about-grid,.gallery,.builder,.choices-grid,.custom-size.show,
+  .b-field,.b-row,.b-summary dl,.reviews-grid,.reviews-side,.faq,.socials,
+  .why-grid,.proj-grid,.prod-grid,.steps,.trust-grid,.mission,.leads,.lead-row,
+  .tools-grid,.tool label,.tool .btn-row,.wp-steps,.wp-layout,.wp-grid-ctl,
+  .wp-actions,.pkg-detail,.visit-band .visit-actions,.calc label,.calc-field){
+  grid-template-columns:minmax(0,1fr)}
+:where(.hero-grid,.about-grid,.stats,.svcs,.pkgs,.gallery,.builder,.choices-grid,
+  .addons,.custom-size.show,.b-field,.b-row,.b-summary dl,.reviews-grid,
+  .reviews-side,.faq,.visit,.socials,.why-grid,.proj-grid,.prod-grid,.steps,
+  .trust-grid,.mission,.leads,.lead-row,.tools-grid,.tool label,.tool .btn-row,
+  .wp-steps,.wp-layout,.wp-palette,.wp-grid-ctl,.wp-sel-btns,.wp-actions,
+  .pkg-detail,.visit-band,.calc,.quote)>*{min-width:0}
+:where(input,select,textarea){min-width:0;max-width:100%}
+:where(button,.btn){max-width:100%}
+.card,.stat,.tool,.why-card,.review-note,.rating-card,.admin-box,.faq details,
+  .wp-panel,.wp-addbox,.about-text,.sec-head p{overflow-wrap:break-word}
+.socials a>span{min-width:0;overflow-wrap:anywhere}
+.hours td{overflow-wrap:break-word}
+.visit-band .free-tag{max-width:100%;overflow-wrap:break-word}
 </style>
 <noscript><style>.page[hidden]{display:block!important}</style></noscript>
 </head>
@@ -2466,6 +2510,7 @@ var SITE = {
   phone: "0308 0426282",
   whatsapp: "923080426282",
   address: "Hussnan Abad, Street No 8, Husnainabad Cantt, Lahore 45000",
+  mapsUrl: "https://share.google/xA54kftluLLLJs5xZ",
   rating: 5.0,
   reviews: 11,
   hours: { monThuSat: "9:45 am – 8:45 pm", fri: "2:45 pm – 8:45 pm", sun: "Closed" },
@@ -4527,7 +4572,8 @@ function chatAnswer(raw){
     return;
   }
   if (/(location|address|where|hours|timing|open|close|when)/.test(s)){
-    chatBot("We are at <b>" + esc(SITE.address) + "</b> and serve customers across <b>Lahore</b>.<br><br>" +
+    chatBot("We are at <b>" + esc(SITE.address) + "</b> and serve customers across <b>Lahore</b>.<br>" +
+      "<a href=\"" + SITE.mapsUrl + "\" target=\"_blank\" rel=\"noopener\">Open in Google Maps</a><br><br>" +
       "<b>Hours:</b><br>Mon–Thu &amp; Sat: " + esc(SITE.hours.monThuSat) +
       "<br>Friday: " + esc(SITE.hours.fri) +
       "<br>Sunday: " + esc(SITE.hours.sun) +
