@@ -474,6 +474,11 @@ footer{margin-top:64px;background:#061c44;color:#c9d9f2;padding:44px 0 calc(34px
   .pkg:hover{transform:translateY(-8px) scale(1.015);box-shadow:0 28px 52px rgba(244,93,4,.24);outline:3px solid var(--sun);outline-offset:-3px}
 }
 .pkg-custom{outline:3px solid var(--sun);outline-offset:-3px}
+a.pkg-custom{cursor:pointer}
+a.pkg-custom:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.back-link{margin:0 0 18px}
+.back-link a{font-family:"Archivo",sans-serif;font-weight:800;color:var(--orange);text-decoration:none;font-size:1.02rem;display:inline-flex;align-items:center;min-height:44px}
+.back-link a:hover{text-decoration:underline}
 .calc-result .big.pop{animation:calcPop .45s ease}
 @keyframes calcPop{0%{transform:scale(.82)}55%{transform:scale(1.14)}100%{transform:scale(1)}}
 .to-top{position:fixed;left:16px;z-index:60;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;
@@ -748,6 +753,30 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
 .chat-send{width:50px;height:50px;border-radius:50%;border:0;cursor:pointer;flex:0 0 auto;
   background:var(--orange);color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(244,93,4,.35)}
 .chat-send svg{width:22px;height:22px}
+
+/* ===== free site visit booking ===== */
+.btn-sun{background:var(--sun);color:#13263f;box-shadow:0 8px 20px rgba(255,183,3,.4)}
+.visit-band{background:linear-gradient(120deg,#f45d04,#ff7a1a 55%,#ffb703 130%);border-radius:24px;
+  color:#fff;padding:36px 28px;box-shadow:var(--shadow);display:grid;gap:20px;align-items:center}
+@media(min-width:900px){.visit-band{grid-template-columns:1.35fr .65fr;padding:42px 44px}}
+.visit-band .free-tag{display:inline-block;background:#13263f;color:var(--sun);font-family:"Archivo",sans-serif;
+  font-weight:900;font-size:.86rem;letter-spacing:.06em;padding:7px 14px;border-radius:999px;margin-bottom:14px}
+.visit-band h2{margin:0 0 10px;font-size:clamp(1.65rem,3.8vw,2.4rem);font-weight:900;line-height:1.12}
+.visit-band p{color:#fff3e8;line-height:1.6;margin:0;font-size:1.06rem}
+.visit-band p strong{color:#fff}
+.visit-band .visit-actions{display:grid;gap:12px}
+.visit-band .visit-actions .btn{width:100%}
+.visit-band .visit-note{font-size:.95rem;color:#fff3e8;text-align:center}
+.qform input[type="date"]{appearance:none;-webkit-appearance:none}
+.qform .hint{font-weight:500;font-size:.9rem;color:#cfe0f5;line-height:1.45}
+.qform .ok{display:none;background:#e7f7ee;color:#0a5a2c;border-radius:10px;padding:13px 15px;
+  font-weight:700;line-height:1.55}
+.qform .ok.show{display:block}
+.visit-hours{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:9px;color:#dbe7fa;line-height:1.5}
+.visit-hours li{display:flex;gap:10px;align-items:flex-start}
+.visit-hours li::before{content:"✓";flex:0 0 auto;width:24px;height:24px;border-radius:50%;
+  background:rgba(255,183,3,.22);color:var(--sun);display:grid;place-items:center;font-weight:900;font-size:.85rem}
+.visit-hours b{color:#fff}
 </style>
 <noscript><style>.page[hidden]{display:block!important}</style></noscript>
 </head>
@@ -770,6 +799,7 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
       <a href="#/wall-preview">Wall &amp; Roof Preview</a>
       <a href="#/packages">Packages</a>
       <a href="#/calculator">Calculator</a>
+      <a href="#/contact" data-scroll-to="site-visit">Free Site Visit</a>
       <a href="#/contact">Contact</a>
       <a href="#/about">About</a>
     </nav>
@@ -789,6 +819,7 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
     <a href="#/wall-preview">Wall &amp; Roof Preview — See It On Your Wall</a>
     <a href="#/packages">Solar Packages</a>
     <a href="#/calculator">Solar Calculator</a>
+    <a href="#/contact" data-scroll-to="site-visit">Book Free Site Visit in Lahore</a>
     <a href="#/contact">Contact Us — Free Quote, Address &amp; Hours</a>
     <a href="#/about">About Us</a>
   </nav>
@@ -813,6 +844,10 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
           <a class="btn btn-wa" href="https://wa.me/923080426282?text=Assalamualaikum!%20I%20want%20details%20about%20solar%20installation." target="_blank" rel="noopener" data-wa data-wa-text="Assalamualaikum! I want details about solar installation.">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>
             <span data-i18n="whatsappUs">WhatsApp Us</span>
+          </a>
+          <a class="btn btn-sun" href="#/contact" data-scroll-to="site-visit">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+            Book Free Site Visit in Lahore
           </a>
         </div>
         <p style="margin:16px 0 0"><a href="#/contact" style="color:var(--sun);font-weight:800">Get a free quote &rarr;</a> &nbsp;·&nbsp; <a href="#/calculator" style="color:#fff;font-weight:700">Try the solar calculator</a></p>
@@ -843,6 +878,26 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
     <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,32 C240,62 480,2 720,30 C960,58 1200,6 1440,34 L1440,60 L0,60 Z" fill="var(--bg)"></path></svg>
   </div>
 
+
+  <!-- HOME: FREE SITE VISIT -->
+  <section id="home-site-visit">
+    <div class="wrap">
+      <div class="visit-band">
+        <div>
+          <span class="free-tag">FREE SITE VISIT IN LAHORE</span>
+          <h2>We Come to Your Home — Free Site Visit in Lahore</h2>
+          <p>Not sure which solar system fits your home? Book a <strong>free site visit anywhere within Lahore</strong> and our team will check your roof, load and wiring, then guide you to the right system size. <strong>Available within Lahore only.</strong></p>
+        </div>
+        <div class="visit-actions">
+          <a class="btn btn-sun" href="#/contact" data-scroll-to="site-visit">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+            Book Free Site Visit
+          </a>
+          <p class="visit-note">Pick your date &amp; time — our team confirms on WhatsApp. Sunday closed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- HOME: SERVICES PREVIEW -->
   <section id="home-services">
@@ -900,7 +955,7 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
         <a class="pkg" href="#/packages"><div class="kw">15<small>kW</small></div><h3>15kW Solar System</h3><p>For large homes and small businesses with heavy daytime load.</p><div class="price">View package &rarr;</div></a>
         <a class="pkg" href="#/packages"><div class="kw">20<small>kW</small></div><h3>20kW Solar System</h3><p>Our largest standard size for big homes and commercial setups.</p><div class="price">View package &rarr;</div></a>
       </div>
-      <p class="sec-more"><a href="#/packages" data-scroll-to="custom">Build your own custom package &rarr;</a></p>
+      <p class="sec-more"><a href="#/custom-package">Build your own custom package &rarr;</a></p>
     </div>
   </section>
 
@@ -1249,15 +1304,19 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
     <div class="wrap">
       <div class="sec-head">
         <h2 data-i18n-html="packagesTitle">Solar <em>Packages</em></h2>
-        <p data-i18n="packagesIntro">Four system sizes for homes and businesses — or build your own custom package below. Prices depend on your load and site, so ask us on WhatsApp for an exact quote. Not sure which size fits? Consultation is part of the service.</p>
+        <p data-i18n="packagesIntro">Four system sizes for homes and businesses — or tap the Custom card to build your own package on its own page. Prices depend on your load and site, so ask us on WhatsApp for an exact quote. Not sure which size fits? Consultation is part of the service.</p>
       </div>
       <div class="pkgs" id="pkgGrid"></div>
     </div>
   </section>
+  </div>
 
+  <!-- ===== PAGE: CUSTOM PACKAGE ===== -->
+  <div class="page" data-page="custom-package" hidden>
   <!-- CUSTOM PACKAGE BUILDER -->
   <section id="custom">
     <div class="wrap">
+      <p class="back-link"><a href="#/packages">&larr; Back to Solar Packages</a></p>
       <div class="sec-head">
         <h2 data-i18n-html="customTitle">Build Your Own <em>Custom Package</em></h2>
         <p data-i18n="customIntro">Tell us what you run at home — lights, fans, ACs and more — and we will work out your total load, the right inverter size, how many panels you need and the battery for your backup hours. Then get the exact cost on WhatsApp.</p>
@@ -1458,6 +1517,76 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
 
   <!-- ===== PAGE: CONTACT ===== -->
   <div class="page" data-page="contact" hidden>
+  <!-- FREE SITE VISIT BOOKING -->
+  <section id="site-visit">
+    <div class="wrap">
+      <div class="quote">
+        <div>
+          <h2>Book a Free Site Visit in <em>Lahore</em></h2>
+          <p>Choose a date and time that suit you — our team will visit your home, check your roof and load, and guide you to the right solar system. <strong style="color:#fff">Available within Lahore only.</strong></p>
+          <ul class="visit-hours">
+            <li><span><b>Monday – Thursday &amp; Saturday:</b> 9:45 am – 8:45 pm</span></li>
+            <li><span><b>Friday:</b> 2:45 pm – 8:45 pm</span></li>
+            <li><span><b>Sunday:</b> closed — please pick another day</span></li>
+            <li><span>After you send the form, <b>our team will confirm your visit on WhatsApp</b>. Your booking is confirmed only once the team replies.</span></li>
+          </ul>
+        </div>
+        <form class="qform" id="visitForm" novalidate>
+          <div class="row">
+            <label><span>Your name *</span>
+              <input id="svName" type="text" placeholder="e.g. Ahmed Raza" autocomplete="name">
+            </label>
+            <label><span>Phone / WhatsApp number *</span>
+              <input id="svPhone" type="tel" placeholder="e.g. 03xx xxxxxxx" autocomplete="tel">
+            </label>
+          </div>
+          <label><span>Your area / address in Lahore *</span>
+            <input id="svArea" type="text" placeholder="e.g. DHA Phase 5, Johar Town, Cantt, Lahore…" autocomplete="street-address">
+            <span class="hint">Free site visits are available within Lahore only.</span>
+          </label>
+          <div class="row">
+            <label><span>Preferred date *</span>
+              <input id="svDate" type="date">
+              <span class="hint" id="svDateHint">Sunday is closed.</span>
+            </label>
+            <label><span>Preferred time *</span>
+              <select id="svTime">
+                <option value="">Select a date first</option>
+              </select>
+              <span class="hint" id="svTimeHint">Time slots follow our working hours.</span>
+            </label>
+          </div>
+          <label><span>What are you interested in?</span>
+            <select id="svService">
+              <option value="Solar system — not sure of size, please guide me">Solar system — not sure of size, please guide me</option>
+              <option value="6kW solar system">6kW solar system</option>
+              <option value="10kW solar system">10kW solar system</option>
+              <option value="15kW solar system">15kW solar system</option>
+              <option value="20kW solar system">20kW solar system</option>
+              <option value="Solar maintenance">Solar maintenance</option>
+              <option value="House wiring">House wiring</option>
+              <option value="CCTV installation">CCTV installation</option>
+              <option value="UPS &amp; inverter">UPS &amp; inverter</option>
+              <option value="Meter &amp; DB box">Meter &amp; DB box</option>
+              <option value="General home repair">General home repair</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+          <label><span>Notes (optional)</span>
+            <textarea id="svNotes" placeholder="Monthly bill, number of ACs, roof type, or anything we should know before the visit…"></textarea>
+          </label>
+          <div class="err" id="svErr" role="alert"></div>
+          <div class="ok" id="svOk" role="status"></div>
+          <button class="btn btn-sun" type="submit">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+            <span>Book Free Site Visit on WhatsApp</span>
+          </button>
+          <span class="hint">WhatsApp will open with your booking details ready to send to <span data-phone-display>0308 0426282</span>. Our team will then confirm the visit time with you on WhatsApp.</span>
+        </form>
+      </div>
+    </div>
+  </section>
+
   <!-- CONTACT / QUOTE -->
   <section id="quote">
     <div class="wrap">
@@ -1575,8 +1704,10 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
       <div class="faq">
         <details><summary>What solar system sizes do you install?</summary>
           <p>We install complete solar systems in 6kW, 10kW, 15kW and 20kW sizes. If you are not sure which one fits your home, try our <a href="#/calculator">solar calculator</a> or message us your monthly bill and load on WhatsApp — consultation is part of the service.</p></details>
+        <details><summary>Can I book a free site visit?</summary>
+          <p>Yes — free site visits are available <strong>within Lahore only</strong>. Use the <a href="#/contact" data-scroll-to="site-visit">Free Site Visit booking form</a> at the top of this page, pick a date and time (Monday to Thursday &amp; Saturday 9:45 am – 8:45 pm, Friday 2:45 pm – 8:45 pm, Sunday closed), and send it on WhatsApp. Our team will confirm your visit time on WhatsApp.</p></details>
         <details><summary>How do I get a quote?</summary>
-          <p>Fill in the <a href="#/contact" data-scroll-to="quote">free quote form</a> at the top of this page and it opens WhatsApp with your details ready to send to <span data-phone-display>0308 0426282</span>. You can also simply call the same number. We will discuss your load and requirements, then share a quote for the right system or repair.</p></details>
+          <p>Fill in the <a href="#/contact" data-scroll-to="quote">free quote form</a> on this page and it opens WhatsApp with your details ready to send to <span data-phone-display>0308 0426282</span>. You can also simply call the same number. We will discuss your load and requirements, then share a quote for the right system or repair.</p></details>
         <details><summary>Do you only do solar, or electrical work too?</summary>
           <p>Both. Along with solar installation, maintenance and consultation, we do house wiring, CCTV installation, fan/motor and AC wiring, UPS and inverter work, meter and DB box work, and general home electrical repair.</p></details>
         <details><summary>Where are you located, and which areas do you serve?</summary>
@@ -1684,6 +1815,7 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
       <a href="#/wall-preview">Wall &amp; Roof Preview</a>
       <a href="#/packages">Packages</a>
       <a href="#/calculator">Calculator</a>
+      <a href="#/contact" data-scroll-to="site-visit">Free Site Visit in Lahore</a>
       <a href="#/contact">Contact</a>
       <a href="#/about">About</a>
     </nav>
@@ -1846,7 +1978,7 @@ var STRINGS = {
     servicesTitle:"Our <em>Services</em>",
     servicesIntro:"From a complete rooftop solar setup to a single faulty switch — one call covers your home's electrical work.",
     packagesTitle:"Solar <em>Packages</em>",
-    packagesIntro:"Four system sizes for homes and businesses — or build your own custom package below. Prices depend on your load and site, so ask us on WhatsApp for an exact quote. Not sure which size fits? Consultation is part of the service.",
+    packagesIntro:"Four system sizes for homes and businesses — or tap the Custom card to build your own package on its own page. Prices depend on your load and site, so ask us on WhatsApp for an exact quote. Not sure which size fits? Consultation is part of the service.",
     priceOnRequest:"Price on request — ask on WhatsApp",
     askWhatsapp:"Ask on WhatsApp",
     customCardTitle:"Build Your Own Package",
@@ -2004,10 +2136,10 @@ function renderPackages(){
       waLink("Assalamualaikum! I want details and a quote for the " + p.title + ".") +
       '">' + esc(t("askWhatsapp")) + '</a></article>';
   }).join("") +
-  '<article class="pkg pkg-custom"><div class="kw">Custom</div>' +
+  '<a class="pkg pkg-custom" href="#/custom-package" aria-label="Custom package — open the Build My Package page"><div class="kw">Custom</div>' +
     '<h3>' + esc(t("customCardTitle")) + '</h3><p>' + esc(t("customCardText")) + '</p>' +
     '<div class="price">' + esc(t("customCardPrice")) + '</div>' +
-    '<a class="btn btn-call btn-sm" href="#/packages" data-scroll-to="custom">' + esc(t("customCardBtn")) + '</a></article>';
+    '<span class="btn btn-call btn-sm">' + esc(t("customCardBtn")) + '</span></a>';
   var qSize = document.getElementById("qSize"), keep = qSize.value;
   qSize.innerHTML = '<option value="Not sure — please guide me">' + esc(t("notSure")) + '</option>' +
     SITE.packages.map(function(p){
@@ -2251,6 +2383,177 @@ document.getElementById("quoteForm").addEventListener("submit", function(e){
       }).catch(function(){});
     } catch (err) { /* WhatsApp below still carries the request */ }
   }
+  window.open(waLink(lines.join("\n")), "_blank");
+});
+
+/* free site visit booking (Lahore only) -> WhatsApp + leads endpoint.
+   Slots follow business hours: Mon-Thu & Sat 9:45am-8:45pm,
+   Fri 2:45pm-8:45pm, Sunday closed. Past dates are not allowed,
+   and today's slots that have already started are hidden. */
+var svName = document.getElementById("svName"),
+    svPhone = document.getElementById("svPhone"),
+    svArea = document.getElementById("svArea"),
+    svDate = document.getElementById("svDate"),
+    svTime = document.getElementById("svTime"),
+    svService = document.getElementById("svService"),
+    svNotes = document.getElementById("svNotes"),
+    svErr = document.getElementById("svErr"),
+    svOk = document.getElementById("svOk"),
+    svDateHint = document.getElementById("svDateHint"),
+    svTimeHint = document.getElementById("svTimeHint");
+function lahoreNow(){
+  return new Date(new Date().toLocaleString("en-US", {timeZone:"Asia/Karachi"}));
+}
+function dateKey(d){
+  var m = d.getMonth() + 1, day = d.getDate();
+  return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
+}
+function fmtSlot(mins){
+  var h = Math.floor(mins / 60), mm = mins % 60, ap = h >= 12 ? "pm" : "am";
+  h = h % 12 || 12;
+  return h + ":" + (mm < 10 ? "0" : "") + mm + " " + ap;
+}
+function selectedVisitDate(){
+  if (!svDate.value) return null;
+  var p = svDate.value.split("-");
+  if (p.length !== 3) return null;
+  return new Date(+p[0], +p[1] - 1, +p[2]);
+}
+function refreshVisitSlots(){
+  var d = selectedVisitDate();
+  svTime.innerHTML = "";
+  function addOption(value, label){
+    var o = document.createElement("option");
+    o.value = value; o.textContent = label;
+    svTime.appendChild(o);
+  }
+  if (!d){
+    addOption("", "Select a date first");
+    svTimeHint.textContent = "Time slots follow our working hours.";
+    return;
+  }
+  var day = d.getDay();
+  if (day === 0){
+    addOption("", "Sunday — closed");
+    svTimeHint.textContent = "We are closed on Sunday. Please choose another day.";
+    return;
+  }
+  var open = day === 5 ? 14 * 60 + 45 : 9 * 60 + 45;
+  var close = 20 * 60 + 45;
+  var now = lahoreNow();
+  var isToday = svDate.value === dateKey(now);
+  var nowMins = now.getHours() * 60 + now.getMinutes();
+  var count = 0;
+  addOption("", "Choose a time slot");
+  for (var start = open; start + 60 <= close; start += 60){
+    if (isToday && start <= nowMins) continue;
+    var label = fmtSlot(start) + " – " + fmtSlot(start + 60);
+    addOption(label, label);
+    count++;
+  }
+  if (!count){
+    svTime.innerHTML = "";
+    addOption("", "No slots left today");
+    svTimeHint.textContent = "All of today's slots have passed. Please choose tomorrow or a later date.";
+  } else {
+    svTimeHint.textContent = day === 5
+      ? "Friday hours: 2:45 pm – 8:45 pm."
+      : "Working hours: 9:45 am – 8:45 pm.";
+  }
+}
+function initVisitForm(){
+  var today = lahoreNow();
+  svDate.min = dateKey(today);
+  /* pre-select the next open day so slots are ready to pick */
+  var d = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  if (d.getDay() === 0) d.setDate(d.getDate() + 1);
+  svDate.value = dateKey(d);
+  refreshVisitSlots();
+  /* if today has no slots left, move to the next open day */
+  if (svTime.options.length && !svTime.options[0].value &&
+      /No slots/.test(svTime.options[0].textContent)){
+    d.setDate(d.getDate() + 1);
+    if (d.getDay() === 0) d.setDate(d.getDate() + 1);
+    svDate.value = dateKey(d);
+    refreshVisitSlots();
+  }
+}
+svDate.addEventListener("change", function(){
+  svErr.classList.remove("show");
+  refreshVisitSlots();
+});
+initVisitForm();
+document.getElementById("visitForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  svOk.classList.remove("show");
+  var d = selectedVisitDate();
+  var todayKey = dateKey(lahoreNow());
+  var problem = "", focusEl = null;
+  if (!svName.value.trim()){
+    problem = "Please enter your name."; focusEl = svName;
+  } else if (svPhone.value.replace(/\D/g, "").length < 10){
+    problem = "Please enter a valid phone / WhatsApp number."; focusEl = svPhone;
+  } else if (!svArea.value.trim()){
+    problem = "Please enter your area / address in Lahore. Free site visits are available within Lahore only.";
+    focusEl = svArea;
+  } else if (!d){
+    problem = "Please choose a preferred date for the visit."; focusEl = svDate;
+  } else if (svDate.value < todayKey){
+    problem = "That date has already passed. Please choose today or a future date.";
+    focusEl = svDate;
+  } else if (d.getDay() === 0){
+    problem = "We are closed on Sunday. Please choose another day for your free site visit.";
+    focusEl = svDate;
+  } else if (!svTime.value){
+    problem = "Please choose a preferred time slot within our working hours.";
+    focusEl = svTime;
+  }
+  if (problem){
+    svErr.textContent = problem;
+    svErr.classList.add("show");
+    if (focusEl) focusEl.focus();
+    return;
+  }
+  svErr.classList.remove("show");
+  var dateLabel = d.toLocaleDateString("en-GB",
+    {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+  var lines = ["Assalamualaikum! I want to book a Free Site Visit in Lahore.",
+    "Name: " + svName.value.trim(),
+    "Phone: " + svPhone.value.trim(),
+    "Area/Address (Lahore): " + svArea.value.trim(),
+    "Preferred date: " + dateLabel,
+    "Preferred time: " + svTime.value,
+    "Interested in: " + svService.value];
+  if (svNotes.value.trim()) lines.push("Notes: " + svNotes.value.trim());
+  lines.push("Please confirm this visit on WhatsApp. Thank you!");
+  if (LEADS_ENDPOINT) {
+    var sizeMatch = /(\d+kW)/.exec(svService.value);
+    var lead = {
+      name: svName.value.trim(),
+      phone: svPhone.value.trim(),
+      area: svArea.value.trim(),
+      service: svService.value,
+      systemSize: sizeMatch ? sizeMatch[1] : "",
+      monthlyBill: "",
+      message: "Free Site Visit request (Lahore only) — Preferred date: " + dateLabel +
+        "; Preferred time: " + svTime.value +
+        (svNotes.value.trim() ? "; Notes: " + svNotes.value.trim() : ""),
+      source: "Free Site Visit"
+    };
+    try {
+      fetch(LEADS_ENDPOINT, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {"Content-Type": "text/plain;charset=utf-8"},
+        body: JSON.stringify(lead)
+      }).catch(function(){});
+    } catch (err) { /* WhatsApp below still carries the booking */ }
+  }
+  svOk.textContent = "Thank you, " + svName.value.trim().split(" ")[0] +
+    "! WhatsApp has opened with your free site visit request for " + dateLabel +
+    " at " + svTime.value + " — please press send there. Our team will confirm " +
+    "your visit on WhatsApp; the booking is confirmed only after the team replies.";
+  svOk.classList.add("show");
   window.open(waLink(lines.join("\n")), "_blank");
 });
 
@@ -2739,7 +3042,7 @@ document.getElementById("loadToCustom").addEventListener("click", function(){
   });
   renderBApps();
   updateBuilder();
-  goTo("packages", "custom");
+  goTo("custom-package");
 });
 document.getElementById("loadToQuote").addEventListener("click", function(){
   qService.value = "Solar system installation"; syncSize();
@@ -3653,7 +3956,7 @@ function chatAnswer(raw){
     return;
   }
   if (/(custom|appliance|build my|my load)/.test(s)){
-    chatBot("Our <a href=\"#/packages\">Custom Package Builder</a> lets you count your lights, fans, ACs and other appliances — " +
+    chatBot("Our <a href=\"#/custom-package\">Custom Package Builder</a> lets you count your lights, fans, ACs and other appliances — " +
       "it works out your total load and suggests the inverter, panel count and battery. Then you get the exact cost on WhatsApp.");
     return;
   }
@@ -3760,7 +4063,8 @@ chatSyncWa();
 
 /* ---------- multi-page routing ----------
    Front page: #/ (home). Back pages: #/services, #/projects,
-   #/products, #/wall-preview, #/packages, #/calculator, #/contact,
+   #/products, #/wall-preview, #/packages, #/custom-package,
+   #/calculator, #/contact,
    #/about, #/admin.
    Each opens as its own page view, scrolled to the top, with the
    matching nav item highlighted; browser back/forward and deep
@@ -3772,7 +4076,8 @@ var PAGE_TITLES = {
   projects: "Our Projects | Hussain Electric Solar Installation",
   products: "Products & Equipment | Hussain Electric Solar Installation",
   "wall-preview": "Wall & Roof Preview | Hussain Electric Solar Installation",
-  packages: "Solar Packages & Custom Package Builder | Hussain Electric Solar Installation",
+  packages: "Solar Packages | Hussain Electric Solar Installation",
+  "custom-package": "Build Your Custom Package | Hussain Electric Solar Installation",
   calculator: "Solar Calculator | Hussain Electric Solar Installation",
   contact: "Contact Us & Free Quote | Hussain Electric Solar Installation",
   about: "About Us | Hussain Electric Solar Installation",
@@ -3784,9 +4089,9 @@ var PAGE_ALIASES = {
   projects:"projects",
   products:"products", trust:"products",
   "wall-preview":"wall-preview",
-  packages:"packages", custom:"packages",
+  packages:"packages", custom:"custom-package", "custom-package":"custom-package",
   calculator:"calculator", netmetering:"calculator",
-  quote:"contact", contact:"contact", faq:"contact",
+  quote:"contact", contact:"contact", faq:"contact", "site-visit":"contact",
   about:"about", admin:"admin"
 };
 var pendingScroll = null;
@@ -3808,7 +4113,7 @@ function showPage(page){
   document.querySelectorAll(".top-nav a, .mobile-menu a, .foot-nav a").forEach(function(a){
     var href = a.getAttribute("href") || "";
     var target = href === "#/" ? "home" : href.replace(/^#\//, "");
-    var on = target === page;
+    var on = target === page || (page === "custom-package" && target === "packages");
     a.classList.toggle("active", on);
     if (on) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
@@ -3845,8 +4150,8 @@ function goTo(page, targetId){
   else
     location.hash = want;
 }
-/* links that land on a section inside another page (e.g. the custom
-   package builder inside the Packages page) */
+/* links that land on a section inside another page (e.g. the Free
+   Site Visit form inside the Contact page) */
 document.addEventListener("click", function(e){
   var a = e.target.closest ? e.target.closest("a[data-scroll-to]") : null;
   if (!a) return;
