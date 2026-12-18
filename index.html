@@ -759,6 +759,10 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
 .chat-msg.bot{align-self:flex-start;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-bottom-left-radius:5px}
 .chat-msg.user{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:5px}
 .chat-msg a{color:var(--orange);font-weight:800}
+.chat-msg a.chat-book-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:46px;padding:10px 18px;margin-top:4px;border-radius:999px;text-decoration:none;
+  background:var(--orange);color:#fff;font-family:"Archivo",sans-serif;font-weight:800;
+  box-shadow:0 8px 20px rgba(244,93,4,.35)}
 .chat-msg.user a{color:var(--sun)}
 .chat-typing{align-self:flex-start;background:var(--surface);border:1px solid var(--line);
   border-radius:16px;border-bottom-left-radius:5px;padding:13px 16px;display:flex;gap:5px}
@@ -767,16 +771,16 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
 .chat-typing span:nth-child(3){animation-delay:.36s}
 @keyframes chatDot{0%,100%{transform:translateY(0);opacity:.45}50%{transform:translateY(-4px);opacity:1}}
 @media(prefers-reduced-motion:reduce){.chat-typing span{animation:none}}
-.chat-actions{display:flex;gap:8px;padding:10px 12px 0;background:var(--surface);flex:0 0 auto}
-.chat-quick{position:relative;flex:1 1 0;min-width:0}
-.chat-quick-btn{width:100%;min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:7px;
-  padding:9px 10px;border-radius:999px;cursor:pointer;border:2px solid var(--line);white-space:nowrap;
-  background:var(--chip);color:var(--ink);font-family:"Archivo",sans-serif;font-weight:800;font-size:.88rem}
+.chat-actions{display:flex;justify-content:flex-end;padding:8px 12px 0;background:var(--surface);flex:0 0 auto}
+.chat-quick{position:relative;flex:0 0 auto}
+.chat-quick-btn{width:auto;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  padding:7px 13px;border-radius:999px;cursor:pointer;border:2px solid var(--line);white-space:nowrap;
+  background:var(--chip);color:var(--ink);font-family:"Archivo",sans-serif;font-weight:800;font-size:.82rem}
 .chat-quick-btn:hover,.chat-quick-btn[aria-expanded="true"]{border-color:var(--orange);color:var(--orange)}
-.chat-quick-btn svg{width:16px;height:16px;flex:0 0 auto}
+.chat-quick-btn svg{width:14px;height:14px;flex:0 0 auto}
 .chat-quick-btn .chev{transition:transform .18s}
 .chat-quick-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
-.chat-chips{position:absolute;left:0;bottom:calc(100% + 8px);z-index:5;width:min(238px,calc(100vw - 48px));
+.chat-chips{position:absolute;left:auto;right:0;bottom:calc(100% + 8px);z-index:5;width:min(238px,calc(100vw - 48px));
   display:grid;gap:6px;padding:8px;background:var(--surface);border:1.5px solid var(--line);
   border-radius:16px;box-shadow:0 18px 40px rgba(4,20,46,.32)}
 .chat-chips[hidden]{display:none!important}
@@ -784,7 +788,6 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
   border:1.5px solid var(--line);background:var(--chip);color:var(--ink);
   font-family:"Archivo",sans-serif;font-weight:700;font-size:.9rem}
 .chat-chips button:hover,.chat-chips button:active{border-color:var(--orange);color:var(--orange)}
-.chat-wa{flex:1 1 0;min-width:0;margin:0;min-height:46px;padding:9px 12px;font-size:.9rem;white-space:nowrap}
 .chat-form{display:flex;gap:8px;padding:10px 12px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));flex:0 0 auto}
 .chat-form input{flex:1;min-width:0;min-height:48px;border-radius:999px;border:2px solid var(--line);
   padding:10px 16px;font:inherit;font-size:1rem;background:var(--surface);color:var(--ink)}
@@ -997,6 +1000,49 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
 .socials a>span{min-width:0;overflow-wrap:anywhere}
 .hours td{overflow-wrap:break-word}
 .visit-band .free-tag{max-width:100%;overflow-wrap:break-word}
+
+/* ===== About page: heading fit + simple mobile single column =====
+   The backend heading is "About Hussain Electric" (longer than the old
+   "About Us"), so this label gets a smaller responsive size that fits
+   one line with padding to spare at 320/360/390px even before the JS
+   fit runs; fitHeadingLabels() then shrinks it further if a future
+   backend heading is longer still. Everything on the page stacks in
+   one column on mobile, inside padded cards, and the scroll-reveal
+   transform is off here so cards never sit blank or overlap the
+   tagline while animating. */
+#aboutHeading{font-size:clamp(1.05rem,6.05vw,2.5rem);
+  padding-inline:clamp(12px,3.2vw,26px);max-width:100%}
+#about .reveal{opacity:1;transform:none;transition:none}
+@media(max-width:700px){
+  #about{padding-top:38px}
+  #about .wrap{width:calc(100% - 32px)}
+  #about .sec-head{margin-bottom:22px;max-width:100%}
+  #about .sec-head p{font-size:1.04rem}
+  #about .about-grid{grid-template-columns:minmax(0,1fr);gap:18px;max-width:100%}
+  #about .about-text{min-width:0;max-width:100%}
+  #about #aboutText{background:var(--surface);border:1px solid var(--line);
+    border-radius:18px;box-shadow:var(--shadow);padding:20px 18px}
+  #about #aboutText p{font-size:1.04rem;line-height:1.62;overflow-wrap:break-word}
+  #about #aboutText p:last-child{margin-bottom:0}
+  #about .mission{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:18px}
+  #about .mission .card{padding:20px 18px;min-width:0;max-width:100%}
+  #about .mission .card h3{overflow-wrap:break-word;line-height:1.3}
+  #about .mission .card p{line-height:1.6;overflow-wrap:break-word}
+  #about .about-tagline{margin-top:18px;background:var(--chip);
+    border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;
+    line-height:1.5;overflow-wrap:break-word;box-shadow:inset 0 -4px 0 rgba(255,183,3,.85)}
+  #about .stats{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:18px}
+  #about .stat{display:flex;align-items:center;gap:16px;padding:16px 18px;min-width:0}
+  #about .stat b{flex:0 0 auto;min-width:max-content;white-space:nowrap;font-size:1.42rem}
+  #about .stat>span{flex:1;margin-top:0;min-width:0;overflow-wrap:break-word}
+  #about .stat b span{display:inline}
+  footer .wrap{width:calc(100% - 32px)}
+  footer .foot{flex-direction:column;align-items:flex-start;gap:20px}
+  footer .foot-brand{flex-wrap:nowrap;max-width:100%;min-width:0}
+  footer .foot-brand .logo-plain{height:50px;flex:0 0 auto}
+  footer .foot-brand>div{min-width:0;overflow-wrap:break-word}
+  footer .btn{width:100%;white-space:normal;text-align:center;line-height:1.35;padding-inline:18px}
+}
 </style>
 <noscript><style>.page[hidden]{display:block!important}</style></noscript>
 </head>
@@ -2328,7 +2374,7 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
   <section id="about">
     <div class="wrap">
       <div class="sec-head">
-        <h2 id="aboutHeading">About <em>Us</em></h2>
+        <h2 id="aboutHeading">About Hussain <em>Electric</em></h2>
         <p data-i18n="aboutIntro">Solar and complete home electrical work in Lahore.</p>
       </div>
       <div class="about-grid">
@@ -2467,10 +2513,6 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
         <button type="button" data-chip="Book a free visit">Book a free visit</button>
       </div>
     </div>
-  <a class="btn btn-wa btn-sm chat-wa" id="chatWa" href="https://wa.me/923080426282" target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>
-    WhatsApp
-  </a>
   </div>
   <form class="chat-form" id="chatForm">
     <input id="chatInput" type="text" placeholder="Type your question…" autocomplete="off" aria-label="Type your message">
@@ -2506,7 +2548,7 @@ var SITE_DATA_ENDPOINT = "https://script.google.com/macros/s/AKfycbzQzxSaUqKkZ27
 var SITE = {
   /* About comes from the backend when connected; empty text keeps the
      built-in paragraphs already in the page. */
-  about: { heading: "About Us", text: "", tagline: "Clean Energy for a Brighter Future" },
+  about: { heading: "About Hussain Electric", text: "", tagline: "Clean Energy for a Brighter Future" },
   phone: "0308 0426282",
   whatsapp: "923080426282",
   address: "Hussnan Abad, Street No 8, Husnainabad Cantt, Lahore 45000",
@@ -2581,7 +2623,7 @@ var STRINGS = {
     call:"Call", whatsappUs:"WhatsApp Us", onGoogle:"on Google", reviewsWord:"reviews",
     stripSystems:"6kW · 10kW · 15kW · 20kW Systems", stripSave:"Save Energy, Save Money",
     stripTomorrow:"Build a Better Tomorrow",
-    aboutHeadingHtml:"About <em>Us</em>",
+    aboutHeadingHtml:"About Hussain <em>Electric</em>",
     aboutIntro:"Solar and complete home electrical work in Lahore.",
     tagline:"Clean Energy for a Brighter Future",
     taglineRest:"Save Energy, Save Money. Go Solar, Go Green.",
@@ -2801,7 +2843,7 @@ var ABOUT_HTML = '<p><strong>Hussain Electric Solar Installation</strong> — Hu
       '<p>Customers rate us <strong><span data-rating>5.0</span> \u2605 on Google from <span data-reviews>11</span> reviews</strong>. See our work on social media, or call/WhatsApp <strong data-phone-display>0308 0426282</strong>.</p>';
 function renderAbout(){
   var a = SITE.about || {};
-  if (a.heading && a.heading !== "About Us") {
+  if (a.heading) {
     var words = String(a.heading).trim().split(/\s+/);
     var last = words.pop();
     document.getElementById("aboutHeading").innerHTML =
@@ -2819,6 +2861,12 @@ function renderAbout(){
   var tagEl = document.getElementById("aboutTagline");
   if (tagEl) tagEl.textContent =
     (a.tagline && a.tagline !== "Clean Energy for a Brighter Future") ? a.tagline : t("tagline");
+  /* heading text may have just changed (backend data): refit its label
+     right away instead of waiting for a scroll/resize/page change */
+  if (typeof fitHeadingLabels === "function") {
+    fitHeadingLabels();
+    if (window.requestAnimationFrame) requestAnimationFrame(fitHeadingLabels);
+  }
 }
 function renderAll(){
   applyI18n(); renderAbout(); renderPackages(); renderServices(); renderGallery();
@@ -2850,6 +2898,10 @@ function loadSiteData(){
       SITE.services = normServices(d.services);
       SITE.gallery = normGallery(d.gallery);
       renderAll();
+      if (typeof fitHeadingLabels === "function") {
+        fitHeadingLabels();
+        if (window.requestAnimationFrame) requestAnimationFrame(fitHeadingLabels);
+      }
     })
     .catch(function(){ /* built-in data already on screen */ });
 }
@@ -4428,7 +4480,7 @@ function chatSummaryText(){
   return lines.join("\n");
 }
 function chatSyncWa(){
-  document.getElementById("chatWa").href = waLink(chatSummaryText());
+  /* WhatsApp button removed from the chat panel; nothing to sync. */
 }
 function chatParseAmount(text){
   var s = text.toLowerCase().replace(/,/g, "");
@@ -4462,18 +4514,23 @@ function chatSuggestSize(amount){
   chatSyncWa();
   chatBot("For a home " + basis + ", a <b>" + kw + "kW system</b> is the sensible place to start. " +
     "We install 6kW, 10kW, 15kW and 20kW systems, and the final size is confirmed after checking your full load.<br><br>" +
-    "Want an exact price? I can book a <b>free visit</b> for you — please share your <b>name</b>.");
+    "Want an exact price? Share your <b>name</b> here and I will note a <b>free visit</b> for the team, or book it yourself:<br>" + chatBookLinkHtml());
   chatState = "askName";
+}
+function chatBookLinkHtml(label){
+  return '<a class="chat-book-link" href="#/book-visit">' + (label || "Book Free Site Visit") + "</a>";
 }
 function chatStartLead(reason){
   chatLead.reason = reason;
   chatSyncWa();
   if (chatLead.name && chatLead.phone){ chatSaveLead(); return; }
   if (chatLead.name){
-    chatBot("Thanks, " + esc(chatLead.name) + ". What is your <b>phone / WhatsApp number</b>? Our team will call you to arrange it.");
+    chatBot("Thanks, " + esc(chatLead.name) + ". What is your <b>phone / WhatsApp number</b>? Our team will call you to arrange it." +
+      "<br><br>Or book it yourself with your preferred date, time and address:<br>" + chatBookLinkHtml());
     chatState = "askPhone";
   } else {
-    chatBot("Great — I will note that down for the team. What is your <b>name</b>?");
+    chatBot("Great — two easy ways:<br><br><b>1.</b> Share your <b>name</b> here and our team will call you to arrange the visit." +
+      "<br><br><b>2.</b> Or book it yourself with your preferred date, time and address:<br>" + chatBookLinkHtml());
     chatState = "askName";
   }
 }
@@ -4501,7 +4558,7 @@ function chatSaveLead(){
   chatSyncWa();
   chatBot("Thank you, " + esc(chatLead.name) + " — your request is saved and the team will contact you on <b>" +
     esc(chatLead.phone) + "</b> during working hours (" + esc(SITE.hours.monThuSat) + ").<br><br>" +
-    "For a faster reply, tap <b>Continue on WhatsApp</b> below — your chat details go with the message.");
+    "Want to pick your preferred date, time and address yourself?<br>" + chatBookLinkHtml());
 }
 function chatAnswer(raw){
   var s = raw.toLowerCase();
@@ -4513,7 +4570,7 @@ function chatAnswer(raw){
       chatSaveLead();
     } else if (/\b(skip|no|later)\b/.test(s)){
       chatState = "idle";
-      chatBot("No problem. You can call or WhatsApp us anytime on <b>" + esc(SITE.phone) + "</b>, or tap <b>Continue on WhatsApp</b> below.");
+      chatBot("No problem. You can call or WhatsApp us anytime on <b>" + esc(SITE.phone) + "</b>, or book the visit yourself:<br>" + chatBookLinkHtml());
     } else {
       chatBot("That number looks incomplete. Please type your full <b>phone / WhatsApp number</b>, for example 03xx xxxxxxx.");
     }
@@ -4617,7 +4674,7 @@ function chatAnswer(raw){
   if (/(phone|number|contact|whatsapp|call|human|talk|person)/.test(s)){
     chatBot("You can call or WhatsApp us on <b>" + esc(SITE.phone) + "</b> during working hours (" +
       esc(SITE.hours.monThuSat) + ", Friday " + esc(SITE.hours.fri) + "). " +
-      "Or tap <b>Continue on WhatsApp</b> below and your chat details go with the message.");
+      "Or book a free site visit here:<br>" + chatBookLinkHtml());
     return;
   }
   if (/(assalam|salam|hello|hi|hey)\b/.test(s)){
@@ -4690,7 +4747,17 @@ document.getElementById("chatChips").addEventListener("click", function(e){
 });
 chatMsgs.addEventListener("click", function(e){
   var a = e.target.closest ? e.target.closest('a[href^="#/"]') : null;
-  if (a) chatHide();
+  if (!a) return;
+  if (a.classList.contains("chat-book-link")){
+    var svName = document.getElementById("svName"),
+        svPhone = document.getElementById("svPhone"),
+        svService = document.getElementById("svService");
+    if (svName && chatLead.name) svName.value = chatLead.name;
+    if (svPhone && chatLead.phone) svPhone.value = chatLead.phone;
+    if (svService && chatLead.kw) svService.value = chatLead.kw + "kW solar system";
+    chatState = "idle";
+  }
+  chatHide();
 });
 document.addEventListener("keydown", function(e){
   if (e.key !== "Escape" || chatPanel.hidden) return;
@@ -4762,10 +4829,10 @@ function fitHeadingLabels(){
        then shrink the font until that width fits the container */
     el.style.maxWidth = "none";
     var size = parseFloat(getComputedStyle(el).fontSize);
-    for (var i = 0; i < 5 && size > 10; i++){
+    for (var i = 0; i < 6 && size > 10; i++){
       var w = el.getBoundingClientRect().width;
-      if (w <= avail) break;
-      size = Math.max(10, size * (avail / w) * 0.99);
+      if (w <= avail - 2) break;
+      size = Math.max(10, size * ((avail - 2) / w) * 0.99);
       el.style.fontSize = size + "px";
     }
     el.style.maxWidth = "";
@@ -4778,6 +4845,16 @@ window.addEventListener("resize", function(){
 });
 if (document.fonts && document.fonts.ready)
   document.fonts.ready.then(fitHeadingLabels);
+/* If the About heading text is ever swapped after load (backend data),
+   refit its label immediately. Observing childList/characterData only,
+   so the font-size change fitHeadingLabels makes cannot retrigger it. */
+var aboutHeadingEl = document.getElementById("aboutHeading");
+if (aboutHeadingEl && "MutationObserver" in window) {
+  new MutationObserver(function(){
+    fitHeadingLabels();
+    if (window.requestAnimationFrame) requestAnimationFrame(fitHeadingLabels);
+  }).observe(aboutHeadingEl, {childList:true, characterData:true, subtree:true});
+}
 
 var pendingScroll = null;
 function routePage(){
