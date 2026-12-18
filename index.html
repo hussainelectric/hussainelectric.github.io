@@ -726,8 +726,8 @@ footer{margin-top:64px;background:#061c44;color:#c9d9f2;padding:44px 0 calc(34px
    in one row at every width, mobile included; the text shrinks a little
    on small phones (and wraps inside its button on the narrowest) so it
    always stays inside the button. */
-#calculator .calc-tabs{flex-wrap:nowrap;gap:8px}
-#calculator .calc-tabs button{flex:1 1 0;min-width:0;padding:11px 8px;text-align:center;
+.calc-size-tool .calc-tabs{flex-wrap:nowrap;gap:8px}
+.calc-size-tool .calc-tabs button{flex:1 1 0;min-width:0;padding:11px 8px;text-align:center;
   line-height:1.25;overflow-wrap:break-word;font-size:clamp(.82rem,3.7vw,1rem)}
 
 /* mission / about extras */
@@ -1361,6 +1361,42 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
 .socials a>span{min-width:0;overflow-wrap:anywhere}
 .hours td{overflow-wrap:break-word}
 .visit-band .free-tag{max-width:100%;overflow-wrap:break-word}
+
+
+/* ===== calculator hub: three named tool cards, each opens its own page ===== */
+.calc-hub{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.calc-hub{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.calc-hub-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;
+  box-shadow:var(--shadow);padding:28px 24px;display:flex;flex-direction:column;gap:10px;
+  text-decoration:none;color:inherit;position:relative;overflow:hidden;min-width:0}
+.calc-hub-card::before{content:"";position:absolute;inset:0 0 auto;height:6px;
+  background:linear-gradient(90deg,var(--sun),var(--orange))}
+.calc-hub-card:nth-child(2)::before{background:linear-gradient(90deg,var(--green2),var(--navy2))}
+.calc-hub-card:nth-child(3)::before{background:linear-gradient(90deg,var(--orange),var(--green2))}
+.calc-hub-card .hub-ic{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;
+  background:linear-gradient(140deg,var(--navy),#0a4d2e);color:var(--sun);flex:0 0 auto}
+.calc-hub-card .hub-ic svg{width:30px;height:30px}
+.calc-hub-card h3{margin:4px 0 0;font-size:1.38rem;line-height:1.22;color:var(--navy);overflow-wrap:break-word}
+@media(prefers-color-scheme:dark){.calc-hub-card h3{color:#fff}}
+.calc-hub-card p{margin:0;color:var(--muted);line-height:1.58;flex:1;overflow-wrap:break-word}
+.calc-hub-card .hub-tags{display:flex;flex-wrap:wrap;gap:8px}
+.calc-hub-card .hub-tags span{background:var(--chip);border:1.5px solid var(--line);border-radius:999px;
+  padding:6px 13px;font-family:"Archivo",sans-serif;font-weight:800;font-size:.86rem;color:var(--navy)}
+@media(prefers-color-scheme:dark){.calc-hub-card .hub-tags span{color:#fff}}
+.calc-hub-card .btn{align-self:flex-start;margin-top:8px}
+.calc-hub-card:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+@media(hover:hover) and (pointer:fine){
+  .calc-hub-card{transition:transform .25s ease,box-shadow .25s ease}
+  .calc-hub-card:hover{transform:translateY(-6px);box-shadow:0 24px 44px rgba(8,39,94,.22)}
+}
+@media(prefers-reduced-motion:reduce){.calc-hub-card{transition:none}}
+/* sub-pages: links across to the other two tools */
+.calc-other{margin-top:26px;background:var(--surface);border:1px solid var(--line);
+  border-radius:20px;box-shadow:var(--shadow);padding:22px}
+.calc-other h3{margin:0 0 14px;font-size:1.12rem}
+.calc-other-links{display:flex;flex-wrap:wrap;gap:10px}
+.calc-other-links a{flex:1 1 220px;min-width:0}
+.tool-solo{max-width:820px}
 
 /* ===== About page: heading fit + simple mobile single column =====
    The backend heading is "About Hussain Electric" (longer than the old
@@ -2366,16 +2402,63 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
 
   </div>
 
-  <!-- ===== PAGE: CALCULATOR ===== -->
+  <!-- ===== PAGE: CALCULATOR (hub: pick one of the three tools) ===== -->
   <div class="page" data-page="calculator" hidden>
-  <!-- CALCULATOR -->
-  <section id="calculator">
+  <section id="calculator" style="padding-top:34px">
     <div class="wrap">
+      <p class="back-link"><a href="#/">&larr; Back to Home</a></p>
+      <div class="sec-head">
+        <h2>Solar <em>Calculator</em></h2>
+        <p>Pick the tool that suits you — each one opens on its own page.</p>
+      </div>
+      <div class="calc-hub">
+        <a class="calc-hub-card" href="#/calculator-size">
+          <span class="hub-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a5 5 0 0 1 5 5c0 1.6-.8 2.8-1.7 3.9-.7.8-1.3 1.6-1.3 2.6V15h-4v-1.5c0-1-.6-1.8-1.3-2.6C7.8 9.8 7 8.6 7 7a5 5 0 0 1 5-5zM10 17h4v2h-4v-2zm0 3h4v2h-4v-2z"/></svg></span>
+          <h3>Which Solar Size Do You Need?</h3>
+          <p>Enter your monthly bill or monthly units, plus how many ACs you run — we estimate the closest size (6–20kW).</p>
+          <span class="hub-tags"><span>By Monthly Bill</span><span>By Monthly Units</span></span>
+          <span class="btn btn-call">Open Size Calculator &rarr;</span>
+        </a>
+        <a class="calc-hub-card" href="#/calculator-savings">
+          <span class="hub-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 15h-2v-2h2v2zm2.1-6.3c-.6.4-1.1.7-1.1 1.3h-2c0-1.4.8-2.1 1.6-2.6.5-.3.9-.6.9-1.1 0-.6-.6-1-1.5-1S11.5 7.7 11.5 8.5h-2C9.5 6.5 11 5.5 13 5.5s3.5 1.1 3.5 2.8c0 1.2-.7 1.9-1.4 2.4z"/></svg></span>
+          <h3>Savings Estimator</h3>
+          <p>Estimate how much you could save every month and every year when solar covers part of your bill.</p>
+          <span class="hub-tags"><span>Monthly Saving</span><span>Yearly Saving</span></span>
+          <span class="btn btn-wa">Open Savings Estimator &rarr;</span>
+        </a>
+        <a class="calc-hub-card" href="#/calculator-load">
+          <span class="hub-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span>
+          <h3>Appliance Load Builder</h3>
+          <p>Build your own load — choose each appliance type and size, tap + and −, and we suggest the closest size (6–20kW).</p>
+          <span class="hub-tags"><span>Custom Load</span><span>ACs, Fans &amp; More</span></span>
+          <span class="btn btn-sun">Open Load Builder &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- NET BILLING TEASER (full guide on its own page) -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="tool">
+        <h3>Net Billing, Explained Simply</h3>
+        <p>Since <strong>9 February 2026</strong>, new grid-connected solar customers in Pakistan are generally under <strong>NEPRA net billing</strong> — not the old unit-for-unit net metering. Using your own solar power in the daytime is now the biggest saving, and surplus power still earns you a credit.</p>
+        <p style="margin:16px 0 0"><a class="btn btn-sun" href="#/net-billing">Read the Net Billing Guide &rarr;</a></p>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <!-- ===== PAGE: CALCULATOR — WHICH SOLAR SIZE DO YOU NEED? ===== -->
+  <div class="page" data-page="calculator-size" hidden>
+  <section style="padding-top:34px">
+    <div class="wrap">
+      <p class="back-link"><a href="#/calculator">&larr; Back to Calculator</a></p>
       <div class="sec-head">
         <h2 data-i18n-html="calcTitle">Which Solar Size <em>Do You Need?</em></h2>
         <p>Enter your monthly bill <strong>or</strong> units and AC count — we estimate the closest size (6–20kW).</p>
       </div>
-      <div class="calc">
+      <div class="calc calc-size-tool">
         <div>
           <div class="calc-tabs" role="group" aria-label="Calculate by bill or by units">
             <button type="button" id="tabBill" aria-pressed="true">By Monthly Bill</button>
@@ -2417,64 +2500,91 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
           <button class="btn btn-call" id="calcCta" type="button" data-i18n="calcCta">Get a Quote for This Size</button>
         </div>
       </div>
-
-      <div class="tools-grid">
-        <div class="tool" id="savings">
-          <h3>Savings Estimator</h3>
-          <p>Estimate your monthly saving with solar.</p>
-          <div class="calc-field">
-            <label for="saveBillNum">Monthly bill (Rs)</label>
-            <div class="calc-num-row">
-              <span class="calc-num"><span class="unit">Rs</span><input type="number" id="saveBillNum" min="0" max="1000000" step="500" value="50000" inputmode="numeric" aria-label="Monthly bill in rupees — type the exact amount"></span>
-              <span class="calc-hint">Type it, or move the slider</span>
-            </div>
-            <input type="range" id="saveBill" min="10000" max="250000" step="100" value="50000" aria-label="Monthly electricity bill in rupees for savings estimate (slider)">
-          </div>
-          <div class="calc-field">
-            <label for="saveShareNum">Share of the bill you want solar to cover</label>
-            <div class="calc-num-row">
-              <span class="calc-num"><input type="number" id="saveShareNum" min="5" max="95" step="5" value="70" inputmode="numeric" aria-label="Share of bill covered by solar, percent — type the exact number"><span class="unit">%</span></span>
-              <span class="calc-hint">Type it, or move the slider</span>
-            </div>
-            <input type="range" id="saveShare" min="30" max="90" step="1" value="70" aria-label="Share of bill covered by solar, percent (slider)">
-          </div>
-          <div class="save-result" aria-live="polite">
-            <div class="amt" id="saveAmt">Rs 30,000 – 40,000</div>
-            <p id="saveYear"></p>
-          </div>
-          <p class="disclaimer"><strong>Estimate only</strong> — actual savings depend on system size, daytime use, roof and tariff.</p>
-          <a class="btn btn-wa" id="saveWa" target="_blank" rel="noopener" href="https://wa.me/923080426282">Send This Estimate on WhatsApp</a>
-        </div>
-
-        <div class="tool" id="loadBuilder">
-          <h3>Appliance Load Builder</h3>
-          <p>Choose appliance type/size, then tap + and −. We suggest the closest size (6–20kW).</p>
-          <div id="appList"></div>
-          <div class="load-total" aria-live="polite">
-            <div class="big" id="loadTotal">0 W</div>
-            <p id="loadRec">Add your appliances above to see a suggested system size.</p>
-          </div>
-          <p class="disclaimer" style="margin-top:12px">Wattages are approximate. Final size is confirmed after a load check.</p>
-          <div class="btn-row">
-            <button class="btn btn-call" id="loadToCustom" type="button">Use in Custom Package</button>
-            <button class="btn btn-wa" id="loadToQuote" type="button">Use in Free Quote</button>
-          </div>
+      <div class="calc-other">
+        <h3>Try the Other Calculator Tools</h3>
+        <div class="calc-other-links">
+          <a class="btn btn-ghost btn-sm" href="#/calculator-savings">Savings Estimator &rarr;</a>
+          <a class="btn btn-ghost btn-sm" href="#/calculator-load">Appliance Load Builder &rarr;</a>
         </div>
       </div>
     </div>
   </section>
+  </div>
 
-  <!-- NET BILLING TEASER (full guide on its own page) -->
-  <section style="padding-top:0">
+  <!-- ===== PAGE: CALCULATOR — SAVINGS ESTIMATOR ===== -->
+  <div class="page" data-page="calculator-savings" hidden>
+  <section style="padding-top:34px">
     <div class="wrap">
-      <div class="tool">
-        <h3>Net Billing, Explained Simply</h3>
-        <p>Since <strong>9 February 2026</strong>, new grid-connected solar customers in Pakistan are generally under <strong>NEPRA net billing</strong> — not the old unit-for-unit net metering. Using your own solar power in the daytime is now the biggest saving, and surplus power still earns you a credit.</p>
-        <p style="margin:16px 0 0"><a class="btn btn-sun" href="#/net-billing">Read the Net Billing Guide &rarr;</a></p>
+      <p class="back-link"><a href="#/calculator">&larr; Back to Calculator</a></p>
+      <div class="sec-head">
+        <h2>Savings <em>Estimator</em></h2>
+        <p>Estimate your monthly saving with solar.</p>
+      </div>
+      <div class="tool tool-solo" id="savings">
+        <div class="calc-field">
+          <label for="saveBillNum">Monthly bill (Rs)</label>
+          <div class="calc-num-row">
+            <span class="calc-num"><span class="unit">Rs</span><input type="number" id="saveBillNum" min="0" max="1000000" step="500" value="50000" inputmode="numeric" aria-label="Monthly bill in rupees — type the exact amount"></span>
+            <span class="calc-hint">Type it, or move the slider</span>
+          </div>
+          <input type="range" id="saveBill" min="10000" max="250000" step="100" value="50000" aria-label="Monthly electricity bill in rupees for savings estimate (slider)">
+        </div>
+        <div class="calc-field">
+          <label for="saveShareNum">Share of the bill you want solar to cover</label>
+          <div class="calc-num-row">
+            <span class="calc-num"><input type="number" id="saveShareNum" min="5" max="95" step="5" value="70" inputmode="numeric" aria-label="Share of bill covered by solar, percent — type the exact number"><span class="unit">%</span></span>
+            <span class="calc-hint">Type it, or move the slider</span>
+          </div>
+          <input type="range" id="saveShare" min="30" max="90" step="1" value="70" aria-label="Share of bill covered by solar, percent (slider)">
+        </div>
+        <div class="save-result" aria-live="polite">
+          <div class="amt" id="saveAmt">Rs 30,000 – 40,000</div>
+          <p id="saveYear"></p>
+        </div>
+        <p class="disclaimer"><strong>Estimate only</strong> — actual savings depend on system size, daytime use, roof and tariff.</p>
+        <a class="btn btn-wa" id="saveWa" target="_blank" rel="noopener" href="https://wa.me/923080426282">Send This Estimate on WhatsApp</a>
+      </div>
+      <div class="calc-other">
+        <h3>Try the Other Calculator Tools</h3>
+        <div class="calc-other-links">
+          <a class="btn btn-ghost btn-sm" href="#/calculator-size">Which Solar Size Do You Need? &rarr;</a>
+          <a class="btn btn-ghost btn-sm" href="#/calculator-load">Appliance Load Builder &rarr;</a>
+        </div>
       </div>
     </div>
   </section>
+  </div>
 
+  <!-- ===== PAGE: CALCULATOR — APPLIANCE LOAD BUILDER ===== -->
+  <div class="page" data-page="calculator-load" hidden>
+  <section style="padding-top:34px">
+    <div class="wrap">
+      <p class="back-link"><a href="#/calculator">&larr; Back to Calculator</a></p>
+      <div class="sec-head">
+        <h2>Appliance Load <em>Builder</em></h2>
+        <p>Choose appliance type/size, then tap + and −. We suggest the closest size (6–20kW).</p>
+      </div>
+      <div class="tool tool-solo" id="loadBuilder">
+        <div id="appList"></div>
+        <div class="load-total" aria-live="polite">
+          <div class="big" id="loadTotal">0 W</div>
+          <p id="loadRec">Add your appliances above to see a suggested system size.</p>
+        </div>
+        <p class="disclaimer" style="margin-top:12px">Wattages are approximate. Final size is confirmed after a load check.</p>
+        <div class="btn-row">
+          <button class="btn btn-call" id="loadToCustom" type="button">Use in Custom Package</button>
+          <button class="btn btn-wa" id="loadToQuote" type="button">Use in Free Quote</button>
+        </div>
+      </div>
+      <div class="calc-other">
+        <h3>Try the Other Calculator Tools</h3>
+        <div class="calc-other-links">
+          <a class="btn btn-ghost btn-sm" href="#/calculator-size">Which Solar Size Do You Need? &rarr;</a>
+          <a class="btn btn-ghost btn-sm" href="#/calculator-savings">Savings Estimator &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
   </div>
 
   <!-- ===== PAGE: NET BILLING ===== -->
@@ -5476,7 +5586,8 @@ chatSyncWa();
    Front page: #/ (home). Back pages: #/services, #/projects,
    #/products, #/wall-preview, #/packages, #/package-6kw (and
    10/15/20kW), #/custom-package,
-   #/calculator, #/book-visit, #/get-quote, #/contact, #/faq,
+   #/calculator (+ #/calculator-size,
+   #/calculator-savings, #/calculator-load), #/book-visit, #/get-quote, #/contact, #/faq,
    #/about, #/admin.
    Each opens as its own page view, scrolled to the top, with the
    matching nav item highlighted; browser back/forward and deep
@@ -5495,6 +5606,9 @@ var PAGE_TITLES = {
   "package-20kw": "20kW Solar System Package | Hussain Electric Solar Installation",
   "custom-package": "Build Your Custom Package | Hussain Electric Solar Installation",
   calculator: "Solar Calculator | Hussain Electric Solar Installation",
+  "calculator-size": "Which Solar Size Do You Need? | Hussain Electric Solar Installation",
+  "calculator-savings": "Savings Estimator | Hussain Electric Solar Installation",
+  "calculator-load": "Appliance Load Builder | Hussain Electric Solar Installation",
   "net-billing": "Net Billing in Lahore, Explained Simply | Hussain Electric Solar Installation",
   "book-visit": "Book Free Site Visit in Lahore | Hussain Electric Solar Installation",
   contact: "Contact Us | Hussain Electric Solar Installation",
@@ -5521,7 +5635,10 @@ var PAGE_DESCS = {
   "package-15kw": "15kW solar system installation in Lahore for big homes and businesses. Ask for the latest 15kW solar system price in Lahore, see what is included and get a free quote from Hussain Electric on WhatsApp 0308 0426282.",
   "package-20kw": "20kW solar system installation in Lahore for large homes and commercial load. Ask for the latest 20kW solar system price in Lahore, see what is included and get a free quote from Hussain Electric on WhatsApp 0308 0426282.",
   "custom-package": "Build your own solar package in Lahore: choose system size, inverter type, battery backup and add-ons, then send it to Hussain Electric on WhatsApp for a quote.",
-  calculator: "Free solar calculator for Lahore: enter your monthly bill or units to find the right system size, estimate your savings and build your appliance load. Hussain Electric Solar Installation, Lahore.",
+  calculator: "Free solar calculator for Lahore: pick a tool to find the right system size by monthly bill or units, estimate your savings, or build your appliance load. Hussain Electric Solar Installation, Lahore.",
+  "calculator-size": "Which solar size do you need in Lahore? Enter your monthly bill or monthly units and AC count to estimate the closest 6kW to 20kW system size. Hussain Electric Solar Installation.",
+  "calculator-savings": "Solar savings estimator for Lahore: enter your monthly bill and the share solar should cover to estimate monthly and yearly savings. Hussain Electric Solar Installation.",
+  "calculator-load": "Appliance load builder for Lahore: add ACs, fans, fridge and other appliances to total your load in watts and see the suggested 6kW to 20kW solar size. Hussain Electric.",
   "net-billing": "Net billing in Lahore explained simply: what changed on 9 February 2026, how imported and exported units are billed, the benefit of daytime self-consumption, eligibility and LESCO approval. Hussain Electric Solar Installation.",
   "book-visit": "Book a free solar site visit in Lahore. Share your address or current location and preferred time — Hussain Electric confirms on WhatsApp 0308 0426282.",
   contact: "Contact Hussain Electric Solar Installation, Hussnan Abad Street No 8, Husnainabad Cantt, Lahore. Call or WhatsApp 0308 0426282. Opening hours and directions.",
@@ -5559,7 +5676,11 @@ var PAGE_ALIASES = {
   "wall-preview":"wall-preview",
   packages:"packages", custom:"custom-package", "custom-package":"custom-package",
   "package-6kw":"package-6kw", "package-10kw":"package-10kw", "package-15kw":"package-15kw", "package-20kw":"package-20kw",
-  calculator:"calculator", "net-billing":"net-billing", netbilling:"net-billing", netmetering:"net-billing",
+  calculator:"calculator",
+  "calculator-size":"calculator-size", "solar-size":"calculator-size", size:"calculator-size",
+  "calculator-savings":"calculator-savings", savings:"calculator-savings",
+  "calculator-load":"calculator-load", loadbuilder:"calculator-load", "load-builder":"calculator-load",
+  "net-billing":"net-billing", netbilling:"net-billing", netmetering:"net-billing",
   quote:"get-quote", "get-quote":"get-quote", contact:"contact", faq:"faq",
   "book-visit":"book-visit", "site-visit":"book-visit",
   about:"about", admin:"admin"
@@ -5631,7 +5752,7 @@ function showPage(page){
   document.querySelectorAll(".top-nav a, .mobile-menu a, .foot-nav a").forEach(function(a){
     var href = a.getAttribute("href") || "";
     var target = href === "#/" ? "home" : href.replace(/^#\//, "");
-    var on = target === page || ((page === "custom-package" || page.indexOf("package-") === 0) && target === "packages");
+    var on = target === page || ((page === "custom-package" || page.indexOf("package-") === 0) && target === "packages") || (page.indexOf("calculator-") === 0 && target === "calculator");
     a.classList.toggle("active", on);
     if (on) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
