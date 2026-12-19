@@ -6302,12 +6302,13 @@ document.addEventListener("keydown", function(e){
   if (e.key === "ArrowRight") lbShow(lbIndex + 1);
 });
 
-/* ---------- real work videos: play inside the website ----------
+/* ---------- real work videos: play inside the website, muted ----------
    Each card keeps its TikTok link as a no-JS fallback, but a normal
-   click opens this modal and lazy-loads the official TikTok embed,
-   so visitors watch without leaving the site. Closing the modal
-   removes the iframe, which stops playback. No embed is loaded
-   until a card is tapped, so the page stays fast. */
+   click opens this modal and lazy-loads TikTok's official embed
+   player with force_muted=1, so the video autoplays with the sound
+   locked off (volume 0 — visitors cannot turn it on). Closing the
+   modal removes the iframe, which stops playback. No embed is
+   loaded until a card is tapped, so the page stays fast. */
 var vidModal = document.getElementById("vidModal"),
     vidFrame = document.getElementById("vidFrame"),
     vidLoading = document.getElementById("vidLoading"),
@@ -6328,7 +6329,7 @@ function vidOpen(card){
   vidLoadingText.textContent = "Loading video…";
   vidLoading.hidden = false;
   var f = document.createElement("iframe");
-  f.src = "https://www.tiktok.com/embed/v2/" + id;
+  f.src = "https://www.tiktok.com/player/v1/" + id + "?autoplay=1&force_muted=1&muted=1";
   f.title = "TikTok video: " + vidModalTitle.textContent;
   f.setAttribute("allow", "autoplay; encrypted-media; fullscreen; picture-in-picture");
   f.setAttribute("allowfullscreen", "");
