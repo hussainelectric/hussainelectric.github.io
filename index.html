@@ -871,6 +871,42 @@ footer{margin-top:64px;background:#061c44;color:#c9d9f2;padding:44px 0 calc(34px
   .lead-row{grid-template-columns:1.2fr 1fr 1fr 1.2fr .8fr .8fr;align-items:center}
 }
 
+/* owner editor (hidden admin): tabs, package/product forms */
+.admin-tabs{display:flex;gap:8px;flex-wrap:nowrap;margin:18px 0 6px}
+.admin-tabs button{flex:1 1 0;min-width:0;min-height:50px;padding:10px 4px;border-radius:999px;
+  border:2px solid var(--line);background:var(--surface);color:var(--ink);
+  font-family:"Archivo",sans-serif;font-weight:800;cursor:pointer;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;font-size:clamp(.74rem,3.5vw,.98rem)}
+.admin-tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.admin-panel{min-width:0}
+.admin-panel>p{color:var(--muted);line-height:1.6}
+.admin-msg{display:none;border-radius:12px;padding:13px 16px;font-weight:700;margin:14px 0;line-height:1.5}
+.admin-msg.show{display:block}
+.admin-msg.ok{background:#e7f7ee;color:#0a4d2e;border:1.5px solid #9fe0ba}
+.admin-msg.err{background:#fff3e8;color:#8a3a00;border:1.5px solid #ffc79e}
+.adm-item{border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;background:var(--surface);min-width:0}
+.adm-item h3{margin:0 0 14px;font-size:1.15rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adm-grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:700px){.adm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.adm-wide{grid-column:1/-1}}
+.adm-field{display:grid;gap:7px;font-weight:700;min-width:0;border:0;padding:0;margin:0}
+.adm-field legend{font-weight:700;padding:0;margin-bottom:7px}
+.adm-field input[type="text"],.adm-field textarea{min-height:52px;border-radius:12px;
+  border:2px solid var(--line);padding:12px 14px;font:inherit;font-weight:600;
+  background:var(--surface);color:var(--ink);width:100%}
+.adm-field textarea{min-height:110px;resize:vertical;line-height:1.5}
+.adm-field input:focus,.adm-field textarea:focus{outline:none;border-color:var(--orange);
+  box-shadow:0 0 0 4px rgba(255,183,3,.35)}
+.adm-hint{color:var(--muted);font-weight:500;font-size:.92rem;line-height:1.45}
+.adm-toggle{display:flex;align-items:center;gap:12px;min-height:52px;font-weight:700;cursor:pointer;min-width:0}
+.adm-toggle input{width:26px;height:26px;accent-color:var(--green2);flex:0 0 auto;margin:0}
+.adm-pages{display:flex;flex-wrap:wrap;gap:8px 18px}
+.adm-pages .adm-toggle{min-height:46px}
+.adm-actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 6px}
+.adm-actions .btn{flex:1 1 190px}
+.adm-item .adm-actions{margin-top:14px}
+.prod .price{font-family:"Archivo",sans-serif;font-weight:800;color:var(--orange);margin:0 0 16px;line-height:1.35}
+@media(max-width:640px){.admin-box{padding:20px 16px}.adm-item{padding:16px 14px}}
+
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 
 /* ===== polish pass ===== */
@@ -2780,6 +2816,7 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
         <a class="pkg" href="#/package-50kw" aria-label="50kW solar system — view package details"><div class="kw">50<small>kW</small></div><h3>50kW Solar System</h3><p>For factories and large commercial load.</p><div class="price">Price on request</div><span class="more">View package &rarr;</span></a>
       </div>
       <p class="sec-more"><a href="#/custom-package">Build your own custom package &rarr;</a></p>
+      <div data-backend-items="home" hidden><h3 class="subhead">Available Items</h3><div class="prod-grid" data-backend-grid></div></div>
     </div>
   </section>
 
@@ -2880,6 +2917,7 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
       </div>
       <h3 class="subhead">Electrical Services</h3>
       <div class="svcs" id="svcGrid"></div>
+      <div data-backend-items="services" hidden><h3 class="subhead">Available Items</h3><div class="prod-grid" data-backend-grid></div></div>
     </div>
   </section>
 
@@ -3019,6 +3057,7 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
           <ul><li>Mounting structure strength and roof fixing</li><li>Cable quality and correct sizing</li><li>Breakers, surge protection and earthing</li><li>Neat DB box wiring and labelling</li></ul>
           <a class="btn btn-wa btn-sm" target="_blank" rel="noopener" data-wa data-wa-text="Assalamualaikum! I want details about solar accessories for my system." href="https://wa.me/923080426282">Ask on WhatsApp</a></article>
       </div>
+      <div data-backend-items="products" hidden><h3 class="subhead">Available Items</h3><div class="prod-grid" data-backend-grid></div></div>
     </div>
   </section>
 
@@ -3217,6 +3256,7 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
         <p data-i18n="packagesIntro">Compare 4kW, 6kW, 10kW, 12kW, 15kW, 25kW and 50kW packages in Lahore — tap a package for details, or build your own. Prices are on request: get the exact price on WhatsApp.</p>
       </div>
       <div class="pkgs" id="pkgGrid"></div>
+      <div data-backend-items="packages" hidden><h3 class="subhead">Available Items</h3><div class="prod-grid" data-backend-grid></div></div>
     </div>
   </section>
   </div>
@@ -4873,26 +4913,50 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
     <div class="wrap">
       <div class="sec-head">
         <h2>Admin <em>Dashboard</em></h2>
-        <p>Leads and website content.</p>
+        <p>Inquiries, packages and items — owner only.</p>
       </div>
       <div class="admin-box">
-        <p class="admin-status" id="adminStatus">Backend connected — enter your admin access key to view inquiries.</p>
+        <p class="admin-status" id="adminStatus">Backend connected — enter your admin access key to manage inquiries, packages and items.</p>
         <form id="adminAuth" hidden style="display:flex;flex-wrap:wrap;gap:10px;margin:14px 0">
           <label style="flex:1 1 240px;font-weight:700">Admin access key
             <input id="adminKey" type="password" autocomplete="current-password" placeholder="Enter the admin key set in the backend"
               style="display:block;width:100%;min-height:52px;margin-top:6px;border-radius:12px;border:2px solid var(--line);padding:12px 14px;font:inherit;background:var(--surface);color:var(--ink)">
           </label>
-          <button class="btn btn-call" type="submit" style="align-self:flex-end">Load Inquiries</button>
+          <button class="btn btn-call" type="submit" style="align-self:flex-end">Unlock Admin</button>
         </form>
-        <p id="adminAuthNote" hidden>Inquiries load only after the backend verifies your admin key. The key is never stored on this page.</p>
-        <div id="adminLeads"></div>
-        <div id="adminSite"></div>
+        <p id="adminAuthNote" hidden>The editor opens only after the backend verifies your admin key. The key is never stored on this page.</p>
+        <div class="admin-tabs" id="adminTabs" role="tablist" aria-label="Admin sections" hidden>
+          <button type="button" role="tab" data-admin-tab="inquiries" aria-selected="true">Inquiries</button>
+          <button type="button" role="tab" data-admin-tab="packages" aria-selected="false">Packages</button>
+          <button type="button" role="tab" data-admin-tab="products" aria-selected="false">Products / Items</button>
+        </div>
+        <div class="admin-msg" id="adminMsg" role="status" aria-live="polite"></div>
+        <div class="admin-panel" data-admin-panel="inquiries" hidden>
+          <div id="adminLeads"></div>
+          <div id="adminSite"></div>
+        </div>
+        <div class="admin-panel" data-admin-panel="packages" hidden>
+          <p>Edit each package, then press <strong>Save Packages</strong>. Price stays hidden on the website until you turn <strong>Show price on website</strong> on for that package. Turn <strong>Visible on website</strong> off to hide a package.</p>
+          <div id="adminPkgList"></div>
+          <div class="adm-actions">
+            <button class="btn btn-call" type="button" id="adminSavePackages">Save Packages</button>
+          </div>
+        </div>
+        <div class="admin-panel" data-admin-panel="products" hidden>
+          <p>Add or edit items, choose which pages each item appears on, then press <strong>Save Products / Items</strong>. Price stays hidden until <strong>Show price on website</strong> is on.</p>
+          <div id="adminProdList"></div>
+          <div class="adm-actions">
+            <button class="btn btn-outline" type="button" id="adminAddProduct">+ Add Item</button>
+            <button class="btn btn-call" type="button" id="adminSaveProducts">Save Products / Items</button>
+          </div>
+        </div>
         <h3 style="margin:22px 0 8px">Managing this website</h3>
         <ul style="margin:0;padding-left:20px">
           <li><strong>Customer inquiries &amp; leads:</strong> requests are saved to the Google Sheet and also arrive on WhatsApp (<span data-phone-display>0308 0426282</span>).</li>
           <li><strong>Lead status:</strong> status changes save back to the Google Sheet. <strong>Security:</strong> inquiries need the admin key.</li>
+          <li><strong>Packages &amp; items:</strong> edit prices, inclusions and visibility in the Packages and Products / Items tabs above — changes save to the backend and the website picks them up on load.</li>
           <li><strong>Projects &amp; photos:</strong> add real photos via backend gallery data.</li>
-          <li><strong>Services &amp; products:</strong> from backend site data when connected; otherwise built-in content.</li>
+          <li><strong>Services:</strong> from backend site data when connected; otherwise built-in content.</li>
           <li><strong>Testimonials:</strong> rating and link are on the home page.</li>
         </ul>
       </div>
@@ -5033,17 +5097,25 @@ var SITE = {
   rating: 5.0,
   reviews: 11,
   hours: { monThuSat: "9:45 am – 8:45 pm", fri: "2:45 pm – 8:45 pm", sun: "Closed" },
-  /* Owner package sizes. Prices are always "Price on request" —
-     no package price is ever shown on the website. */
+  /* Owner package sizes. Built-in defaults: no price shown
+     (showPrice off = "Price on request"). The owner can change
+     price / showPrice / inclusions / note / visible from the
+     hidden admin editor; those values come back from the backend
+     site data on load and override these defaults. */
   packages: [
-    {kw:4, title:"4kW Solar System", price:"", text:"For smaller homes and everyday load."},
-    {kw:6, title:"6kW Solar System", price:"", text:"For a family home's everyday load."},
-    {kw:10, title:"10kW Solar System", price:"", text:"For ACs and heavier household load."},
-    {kw:12, title:"12kW Solar System", price:"", text:"For larger homes with heavier load."},
-    {kw:15, title:"15kW Solar System", price:"", text:"For large homes and small businesses."},
-    {kw:25, title:"25kW Solar System", price:"", text:"For big homes, shops and commercial setups."},
-    {kw:50, title:"50kW Solar System", price:"", text:"For factories and large commercial load."}
+    {kw:4, title:"4kW Solar System", price:"", showPrice:false, inclusions:"", note:"", visible:true, text:"For smaller homes and everyday load."},
+    {kw:6, title:"6kW Solar System", price:"", showPrice:false, inclusions:"", note:"", visible:true, text:"For a family home's everyday load."},
+    {kw:10, title:"10kW Solar System", price:"", showPrice:false, inclusions:"", note:"", visible:true, text:"For ACs and heavier household load."},
+    {kw:12, title:"12kW Solar System", price:"", showPrice:false, inclusions:"", note:"", visible:true, text:"For larger homes with heavier load."},
+    {kw:15, title:"15kW Solar System", price:"", showPrice:false, inclusions:"", note:"", visible:true, text:"For large homes and small businesses."},
+    {kw:25, title:"25kW Solar System", price:"", showPrice:false, inclusions:"", note:"", visible:true, text:"For big homes, shops and commercial setups."},
+    {kw:50, title:"50kW Solar System", price:"", showPrice:false, inclusions:"", note:"", visible:true, text:"For factories and large commercial load."}
   ],
+  /* Owner-added items (admin Products / Items tab), served by the
+     backend site data: {name, price, showPrice, description,
+     visible, showOn:["home"|"packages"|"products"|"services"]}.
+     Empty until the owner adds items in the backend. */
+  products: [],
   /* Gallery: illustrative photos for now. To use the team's real work
      photos, replace each src with the real photo file (or send a
      gallery list from the backend) and update the captions. */
@@ -5209,22 +5281,136 @@ var icons = {
   tools:'<path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18v3h3l5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/>'
 };
 
-/* Normalise backend shapes: packages may be ["6kW",...] or objects;
-   services may be ["House Wiring",...] or objects. Descriptions/icons
-   are filled in from the built-in copy when the backend sends names. */
+/* Owner-editable packages/products (hidden admin editor).
+   Backend site data may carry:
+     packages: [{size, price, showPrice, inclusions, note, visible, showOn}]
+     products: [{name, price, showPrice, description, visible, showOn}]
+   A price is shown on the website ONLY when showPrice is true and a
+   price is set; otherwise "Price on request". visible:false hides the
+   package/item. Old backend shapes (["6kW",...]) or a failed fetch
+   keep the built-in data, so the site never breaks. */
+function parseBool(v, def){
+  if (v === true || v === 1) return true;
+  if (v === false || v === 0) return false;
+  if (typeof v === "string"){
+    var t = v.trim().toLowerCase();
+    if (t === "true" || t === "1" || t === "yes" || t === "on") return true;
+    if (t === "false" || t === "0" || t === "no" || t === "off") return false;
+  }
+  return def;
+}
+function cleanPrice(v){
+  if (v == null) return "";
+  return String(v).replace(/[^\d]/g, "");
+}
+function fmtPrice(v){
+  var d = cleanPrice(v);
+  return d ? "Rs " + Number(d).toLocaleString("en-PK") : "";
+}
+function priceLabel(item, longText){
+  if (item && parseBool(item.showPrice, false) && cleanPrice(item.price))
+    return fmtPrice(item.price);
+  return longText || "Price on request";
+}
+var ITEM_PAGES = ["home", "packages", "products", "services"];
+function normShowOn(v){
+  if (!Array.isArray(v)) return ["products"];
+  return v.map(function(x){ return String(x).trim().toLowerCase(); })
+    .filter(function(x){ return ITEM_PAGES.indexOf(x) !== -1; });
+}
 function normPackages(list){
   if (!Array.isArray(list) || !list.length) return SITE.packages;
+  var bySize = {};
+  list.forEach(function(p){
+    if (!p || typeof p !== "object") return;
+    var size = parseFloat(p.size != null ? p.size : (p.kw != null ? p.kw : p.title));
+    if (size > 0) bySize[size] = p;
+  });
+  if (!Object.keys(bySize).length) return SITE.packages;
+  return SITE.packages.map(function(base){
+    var p = bySize[base.kw];
+    if (!p) return base;
+    return {
+      kw: base.kw,
+      title: p.title || base.title,
+      text: p.text || p.description || base.text,
+      price: p.price == null ? (base.price || "") : cleanPrice(p.price),
+      showPrice: parseBool(p.showPrice, base.showPrice || false),
+      inclusions: Array.isArray(p.inclusions) ? p.inclusions.join("\n")
+        : (p.inclusions != null ? String(p.inclusions) : (base.inclusions || "")),
+      note: p.note != null ? String(p.note) : (base.note || ""),
+      visible: parseBool(p.visible, base.visible !== false)
+    };
+  });
+}
+function normProducts(list){
+  if (!Array.isArray(list)) return SITE.products || [];
   return list.map(function(p){
-    if (typeof p === "string" || typeof p === "number"){
-      var kw = parseFloat(p) || 0;
-      var known = SITE.packages.filter(function(k){ return k.kw === kw; })[0];
-      return known || {kw:kw, title:kw + "kW Solar System", price:"",
-        text:"Complete " + kw + "kW solar system installation. Message us for details and a quote."};
+    if (!p || typeof p !== "object") return null;
+    var name = String(p.name || p.title || "").trim();
+    if (!name) return null;
+    return {
+      name: name,
+      price: cleanPrice(p.price),
+      showPrice: parseBool(p.showPrice, false),
+      description: String(p.description || p.text || ""),
+      visible: parseBool(p.visible, true),
+      showOn: normShowOn(p.showOn)
+    };
+  }).filter(Boolean);
+}
+/* Apply package overrides to the static home cards and detail pages:
+   price label, visibility, inclusions list and note. Built-in detail
+   copy is kept and restored when the backend sends no override. */
+function applyPackageDetailOverrides(){
+  SITE.packages.forEach(function(p){
+    var card = document.querySelector(
+      '#home-packages a.pkg[href="#/package-' + p.kw + 'kw"]');
+    if (card){
+      card.hidden = p.visible === false;
+      var cp = card.querySelector(".price");
+      if (cp) cp.textContent = priceLabel(p);
     }
-    var kw2 = parseFloat(p.kw) || parseFloat(p.title) || 0;
-    return {kw:kw2, title:p.title || (kw2 + "kW Solar System"),
-            price:"", text:p.text || p.description || ""};
-  }).filter(function(p){ return p.kw > 0; });
+    var page = document.querySelector('[data-page="package-' + p.kw + 'kw"]');
+    if (!page) return;
+    var dp = page.querySelector(".pkg-hero .price");
+    if (dp) dp.textContent = priceLabel(p, t("priceOnRequest"));
+    var ul = page.querySelector(".pkg-detail .card ul");
+    if (!ul) return;
+    if (!ul.getAttribute("data-orig")) ul.setAttribute("data-orig", ul.innerHTML);
+    var lines = String(p.inclusions || "").split(/\n+/)
+      .map(function(x){ return x.trim(); }).filter(Boolean);
+    ul.innerHTML = lines.length
+      ? lines.map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("")
+      : ul.getAttribute("data-orig");
+    var cardEl = ul.closest ? ul.closest(".card") : null;
+    var noteEl = cardEl ? cardEl.querySelector("p") : null;
+    if (noteEl){
+      if (!noteEl.getAttribute("data-orig"))
+        noteEl.setAttribute("data-orig", noteEl.innerHTML);
+      noteEl.innerHTML = p.note ? esc(p.note) : noteEl.getAttribute("data-orig");
+    }
+  });
+}
+/* Owner items on the pages they were assigned to (admin showOn). */
+function renderBackendProducts(){
+  document.querySelectorAll("[data-backend-items]").forEach(function(wrap){
+    var page = wrap.getAttribute("data-backend-items");
+    var items = (SITE.products || []).filter(function(p){
+      return p.visible !== false && (p.showOn || []).indexOf(page) !== -1;
+    });
+    wrap.hidden = !items.length;
+    var grid = wrap.querySelector("[data-backend-grid]");
+    if (!grid) return;
+    grid.innerHTML = items.map(function(p){
+      return '<article class="prod"><h3>' + esc(p.name) + '</h3>' +
+        (p.description ? '<p>' + esc(p.description) + '</p>' : '') +
+        '<div class="price">' + esc(priceLabel(p)) + '</div>' +
+        '<a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="' +
+        esc(waLink("Assalamualaikum! Please share details and price for " + p.name + ".")) +
+        '">Ask on WhatsApp</a></article>';
+    }).join("");
+  });
 }
 function normServices(list){
   if (!Array.isArray(list) || !list.length) return SITE.services;
@@ -5261,12 +5447,12 @@ function renderGallery(){
   }).join("");
 }
 function renderPackages(){
-  document.getElementById("pkgGrid").innerHTML = SITE.packages.map(function(p){
-    var text = p.text;
+  var visiblePkgs = SITE.packages.filter(function(p){ return p.visible !== false; });
+  document.getElementById("pkgGrid").innerHTML = visiblePkgs.map(function(p){
     return '<a class="pkg" href="#/package-' + esc(p.kw) + 'kw" aria-label="' +
       esc(p.title) + ' — view package details"><div class="kw">' + esc(p.kw) + '<small>kW</small></div>' +
-      '<h3>' + esc(p.title) + '</h3><p>' + esc(text) + '</p>' +
-      '<div class="price">' + esc(t("priceOnRequest")) + '</div>' +
+      '<h3>' + esc(p.title) + '</h3><p>' + esc(p.text) + '</p>' +
+      '<div class="price">' + esc(priceLabel(p, t("priceOnRequest"))) + '</div>' +
       '<span class="btn btn-call btn-sm">View Package \u2192</span></a>';
   }).join("") +
   '<a class="pkg pkg-custom" href="#/custom-package" aria-label="Custom package — open the Build My Package page"><div class="kw">Custom</div>' +
@@ -5275,7 +5461,7 @@ function renderPackages(){
     '<span class="btn btn-call btn-sm">' + esc(t("customCardBtn")) + '</span></a>';
   var qSize = document.getElementById("qSize"), keep = qSize.value;
   qSize.innerHTML = '<option value="Not sure — please guide me">' + esc(t("notSure")) + '</option>' +
-    SITE.packages.map(function(p){
+    visiblePkgs.map(function(p){
       return '<option value="' + esc(p.kw) + 'kW">' + esc(p.kw) + 'kW</option>';
     }).join("");
   if (keep) qSize.value = keep;
@@ -5350,6 +5536,7 @@ function renderAbout(){
 }
 function renderAll(){
   applyI18n(); renderAbout(); renderPackages(); renderServices(); renderGallery();
+  applyPackageDetailOverrides(); renderBackendProducts();
   renderHours(); applyContact(); runCalc(); updateOpenStatus();
   if (typeof updateBuilder === "function") updateBuilder();
 }
@@ -5374,11 +5561,16 @@ function loadSiteData(){
       if (d.rating != null) SITE.rating = d.rating;
       if (d.reviews != null) SITE.reviews = d.reviews;
       if (d.hours && typeof d.hours === "object") SITE.hours = d.hours;
-      /* package sizes/prices stay as built in: owner sizes only,
-         price on request — backend data never adds a price */
+      /* Owner editor overrides: packages (price/showPrice/inclusions/
+         note/visible) and products/items. Missing or old-format data
+         keeps the built-in defaults; a price shows only when the
+         owner turned showPrice on in the admin editor. */
+      SITE.packages = normPackages(d.packages);
+      SITE.products = normProducts(d.products);
       SITE.services = normServices(d.services);
       SITE.gallery = normGallery(d.gallery);
       renderAll();
+      if (typeof refreshAdminEditor === "function") refreshAdminEditor();
       if (typeof fitHeadingLabels === "function") {
         fitHeadingLabels();
         if (window.requestAnimationFrame) requestAnimationFrame(fitHeadingLabels);
@@ -5440,7 +5632,9 @@ var bill = document.getElementById("bill"), billNum = document.getElementById("b
     acs = document.getElementById("acs"), calcKw = document.getElementById("calcKw"),
     calcWhy = document.getElementById("calcWhy"), recommended = "10kW";
 function pickSize(neededKw){
-  var sizes = SITE.packages.map(function(p){ return p.kw; }).sort(function(a,b){ return a-b; });
+  var visible = SITE.packages.filter(function(p){ return p.visible !== false; });
+  var sizes = (visible.length ? visible : SITE.packages)
+    .map(function(p){ return p.kw; }).sort(function(a,b){ return a-b; });
   for (var i = 0; i < sizes.length; i++) if (sizes[i] >= neededKw) return sizes[i];
   return sizes[sizes.length - 1];
 }
@@ -6150,11 +6344,218 @@ function renderLeads(list){
       '</span></div>';
   }).join("") + "</div>";
 }
+/* Owner editor state: the tabs open only after the backend verifies
+   the admin key (leads request). The key stays in memory only. */
+var adminUnlocked = false;
+var adminEditorDirty = false;
+function adminMsg(text, ok){
+  var m = document.getElementById("adminMsg");
+  if (!m) return;
+  m.textContent = text || "";
+  m.className = "admin-msg" + (text ? " show " + (ok ? "ok" : "err") : "");
+}
+function switchAdminTab(name){
+  document.querySelectorAll("[data-admin-tab]").forEach(function(b){
+    b.setAttribute("aria-selected",
+      b.getAttribute("data-admin-tab") === name ? "true" : "false");
+  });
+  document.querySelectorAll("[data-admin-panel]").forEach(function(p){
+    p.hidden = p.getAttribute("data-admin-panel") !== name;
+  });
+  if (typeof fitHeadingLabels === "function") fitHeadingLabels();
+}
+document.getElementById("adminTabs").addEventListener("click", function(e){
+  var b = e.target.closest ? e.target.closest("[data-admin-tab]") : null;
+  if (b) switchAdminTab(b.getAttribute("data-admin-tab"));
+});
+function pkgEditorHtml(p){
+  return '<div class="adm-item" data-pkg-size="' + esc(p.kw) + '">' +
+    '<h3>' + esc(p.kw) + 'kW Solar System</h3><div class="adm-grid">' +
+    '<label class="adm-field">Price (Rs)' +
+      '<input type="text" inputmode="numeric" data-pkg-field="price" value="' +
+        esc(p.price || "") + '" placeholder="e.g. 850000">' +
+      '<small class="adm-hint">Leave empty for &ldquo;Price on request&rdquo;.</small></label>' +
+    '<div class="adm-field">Website display' +
+      '<label class="adm-toggle"><input type="checkbox" data-pkg-field="showPrice"' +
+        (p.showPrice ? " checked" : "") + '><span>Show price on website</span></label>' +
+      '<label class="adm-toggle"><input type="checkbox" data-pkg-field="visible"' +
+        (p.visible !== false ? " checked" : "") + '><span>Visible on website</span></label>' +
+      '<small class="adm-hint">Show price is off by default — visitors see &ldquo;Price on request&rdquo;.</small></div>' +
+    '<label class="adm-field adm-wide">Inclusions (one item per line)' +
+      '<textarea data-pkg-field="inclusions" rows="5" ' +
+      'placeholder="12 x Canadian Solar N-Type bifacial plates, 585W each&#10;6kW hybrid inverter, 3-year warranty&#10;Installation &amp; testing">' +
+      esc(p.inclusions || "") + '</textarea>' +
+      '<small class="adm-hint">Leave empty to keep the inclusions already on the package page.</small></label>' +
+    '<label class="adm-field adm-wide">Note' +
+      '<input type="text" data-pkg-field="note" value="' + esc(p.note || "") + '" ' +
+      'placeholder="e.g. Note: earthing is not included in this package.">' +
+      '<small class="adm-hint">Shown under the inclusions. Leave empty to keep the current note.</small></label>' +
+    '</div></div>';
+}
+function prodEditorHtml(item){
+  item = item || {name:"", price:"", showPrice:false, description:"",
+                  visible:true, showOn:["products"]};
+  var pageLabels = {home:"Home", packages:"Packages",
+                    products:"Products", services:"Services"};
+  return '<div class="adm-item" data-prod-item>' +
+    '<h3>' + esc(item.name || "New Item") + '</h3><div class="adm-grid">' +
+    '<label class="adm-field">Item name' +
+      '<input type="text" data-prod-field="name" value="' + esc(item.name || "") + '" ' +
+      'placeholder="e.g. Lithium Battery 5kWh"></label>' +
+    '<label class="adm-field">Price (Rs)' +
+      '<input type="text" inputmode="numeric" data-prod-field="price" value="' +
+        esc(item.price || "") + '" placeholder="e.g. 250000">' +
+      '<small class="adm-hint">Leave empty for &ldquo;Price on request&rdquo;.</small></label>' +
+    '<div class="adm-field">Website display' +
+      '<label class="adm-toggle"><input type="checkbox" data-prod-field="showPrice"' +
+        (item.showPrice ? " checked" : "") + '><span>Show price on website</span></label>' +
+      '<label class="adm-toggle"><input type="checkbox" data-prod-field="visible"' +
+        (item.visible !== false ? " checked" : "") + '><span>Visible on website</span></label></div>' +
+    '<fieldset class="adm-field"><legend>Show on pages</legend><div class="adm-pages">' +
+      ITEM_PAGES.map(function(pg){
+        return '<label class="adm-toggle"><input type="checkbox" data-prod-page="' + pg + '"' +
+          ((item.showOn || []).indexOf(pg) !== -1 ? " checked" : "") +
+          '><span>' + pageLabels[pg] + '</span></label>';
+      }).join("") +
+      '</div><small class="adm-hint">Tick every page where this item should appear.</small></fieldset>' +
+    '<label class="adm-field adm-wide">Description' +
+      '<textarea data-prod-field="description" rows="3" ' +
+      'placeholder="Short details customers should see">' +
+      esc(item.description || "") + '</textarea></label>' +
+    '</div><div class="adm-actions">' +
+    '<button class="btn btn-danger" type="button" data-prod-delete>Delete Item</button>' +
+    '</div></div>';
+}
+function renderAdminEditor(){
+  document.getElementById("adminPkgList").innerHTML =
+    SITE.packages.map(pkgEditorHtml).join("");
+  var prods = SITE.products || [];
+  document.getElementById("adminProdList").innerHTML = prods.length
+    ? prods.map(prodEditorHtml).join("")
+    : '<p class="adm-hint" data-prod-empty>No items yet. Press <strong>+ Add Item</strong> to add your first product or item.</p>';
+  adminEditorDirty = false;
+}
+/* Backend data arriving after unlock refreshes the editor prefill,
+   unless the owner has unsaved edits in progress. */
+function refreshAdminEditor(){
+  if (adminUnlocked && !adminEditorDirty) renderAdminEditor();
+}
+["adminPkgList", "adminProdList"].forEach(function(id){
+  var el = document.getElementById(id);
+  el.addEventListener("input", function(){ adminEditorDirty = true; });
+  el.addEventListener("change", function(){ adminEditorDirty = true; });
+});
+document.getElementById("adminProdList").addEventListener("click", function(e){
+  var b = e.target.closest ? e.target.closest("[data-prod-delete]") : null;
+  if (!b) return;
+  var item = b.closest("[data-prod-item]");
+  if (item) item.remove();
+  adminEditorDirty = true;
+  var list = document.getElementById("adminProdList");
+  if (!list.querySelector("[data-prod-item]"))
+    list.innerHTML = '<p class="adm-hint" data-prod-empty>No items left. Press <strong>Save Products / Items</strong> to remove them from the website, or <strong>+ Add Item</strong> to add one.</p>';
+  adminMsg("Item removed from the list — press Save Products / Items to apply it on the website.", true);
+});
+document.getElementById("adminAddProduct").addEventListener("click", function(){
+  var list = document.getElementById("adminProdList");
+  var empty = list.querySelector("[data-prod-empty]");
+  if (empty) empty.remove();
+  list.insertAdjacentHTML("beforeend", prodEditorHtml(null));
+  adminEditorDirty = true;
+  var items = list.querySelectorAll("[data-prod-item]");
+  var last = items[items.length - 1];
+  if (last){
+    last.scrollIntoView({behavior:"smooth", block:"center"});
+    var nameInput = last.querySelector('[data-prod-field="name"]');
+    if (nameInput) nameInput.focus();
+  }
+});
+function collectPackages(){
+  return Array.prototype.map.call(
+    document.querySelectorAll("[data-pkg-size]"), function(el){
+      function field(n){ return el.querySelector('[data-pkg-field="' + n + '"]'); }
+      var price = cleanPrice(field("price").value);
+      return {
+        size: Number(el.getAttribute("data-pkg-size")),
+        price: price ? Number(price) : "",
+        showPrice: field("showPrice").checked,
+        inclusions: field("inclusions").value.trim(),
+        note: field("note").value.trim(),
+        visible: field("visible").checked,
+        showOn: ["home", "packages"]
+      };
+    });
+}
+function collectProducts(){
+  var items = [], error = "";
+  document.querySelectorAll("[data-prod-item]").forEach(function(el){
+    function field(n){ return el.querySelector('[data-prod-field="' + n + '"]'); }
+    var name = field("name").value.trim();
+    var price = cleanPrice(field("price").value);
+    var description = field("description").value.trim();
+    if (!name && !price && !description) return; /* blank row: skip */
+    if (!name){ error = "Every item needs a name — please fill it in or delete that item."; return; }
+    var showOn = Array.prototype.filter.call(
+      el.querySelectorAll("[data-prod-page]"), function(c){ return c.checked; })
+      .map(function(c){ return c.getAttribute("data-prod-page"); });
+    items.push({
+      name: name,
+      price: price ? Number(price) : "",
+      showPrice: field("showPrice").checked,
+      description: description,
+      visible: field("visible").checked,
+      showOn: showOn
+    });
+  });
+  return error ? {error: error} : {items: items};
+}
+/* Save to the backend. Contract:
+     POST {action:"savePackages", key, packages:[{size,price,showPrice,inclusions,note,visible,showOn}]}
+     POST {action:"saveProducts", key, products:[{name,price,showPrice,description,visible,showOn}]}
+   The backend verifies the key server-side before saving. */
+function saveAdminList(action, listKey, list, btn, label){
+  if (!adminKeyValue){
+    adminMsg("Enter your admin access key above first, then save.", false);
+    return;
+  }
+  btn.disabled = true;
+  adminMsg("Saving " + label + "…", true);
+  var payload = {action: action, key: adminKeyValue};
+  payload[listKey] = list;
+  fetch(LEADS_ENDPOINT, {
+    method: "POST",
+    headers: {"Content-Type": "text/plain;charset=utf-8"},
+    body: JSON.stringify(payload)
+  })
+    .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(d){
+      if (d && d.error) throw new Error(d.error);
+      if (listKey === "packages") SITE.packages = normPackages(list);
+      else SITE.products = normProducts(list);
+      renderAll();
+      renderAdminEditor();
+      adminMsg(label + " saved. The website now shows the updated " +
+        label.toLowerCase() + ".", true);
+    })
+    .catch(function(){
+      adminMsg("Could not save " + label.toLowerCase() +
+        " — check the admin key and backend deployment. Your changes are not saved yet.", false);
+    })
+    .then(function(){ btn.disabled = false; });
+}
+document.getElementById("adminSavePackages").addEventListener("click", function(){
+  saveAdminList("savePackages", "packages", collectPackages(), this, "Packages");
+});
+document.getElementById("adminSaveProducts").addEventListener("click", function(){
+  var got = collectProducts();
+  if (got.error){ adminMsg(got.error, false); return; }
+  saveAdminList("saveProducts", "products", got.items, this, "Products / Items");
+});
 function loadAdmin(){
   if (adminLoaded) return;
   adminLoaded = true;
   var status = document.getElementById("adminStatus");
-  status.textContent = "Backend connected — enter your admin access key to view inquiries.";
+  status.textContent = "Backend connected — enter your admin access key to manage inquiries, packages and items.";
   document.getElementById("adminAuth").hidden = false;
   document.getElementById("adminAuthNote").hidden = false;
 }
@@ -6174,10 +6575,20 @@ function loadLeadsWithKey(key){
       .then(function(d){
         if (d && d.error) throw new Error(d.error);
         var list = Array.isArray(d) ? d : (d.leads || d.inquiries || []);
-        status.textContent = "Customer inquiries (" + list.length + ")";
+        adminUnlocked = true;
+        document.getElementById("adminTabs").hidden = false;
+        renderAdminEditor();
+        switchAdminTab("inquiries");
+        status.textContent = "Customer inquiries (" + list.length +
+          ") — use the tabs above to edit packages and items.";
         renderLeads(list);
       })
       .catch(function(){
+        adminUnlocked = false;
+        document.getElementById("adminTabs").hidden = true;
+        document.querySelectorAll("[data-admin-panel]").forEach(function(p){
+          p.hidden = true;
+        });
         status.textContent = "Access denied or backend error — check the admin key and backend deployment.";
         document.getElementById("adminLeads").innerHTML =
           "<p>Check the backend deployment. Inquiries still arrive on WhatsApp (" + esc(SITE.phone) + ") in the meantime.</p>";
@@ -6188,13 +6599,19 @@ function loadLeadsWithKey(key){
       .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function(d){
         if (!d || typeof d !== "object") return;
+        /* freshest owner data for the editor prefill + website */
+        SITE.packages = normPackages(d.packages);
+        SITE.products = normProducts(d.products);
+        renderAll();
+        refreshAdminEditor();
         var parts = [];
         if (Array.isArray(d.services)) parts.push(d.services.length + " services");
         if (Array.isArray(d.packages)) parts.push(d.packages.length + " packages");
+        if (Array.isArray(d.products)) parts.push(d.products.length + " items");
         if (Array.isArray(d.gallery)) parts.push(d.gallery.length + " gallery photos");
         document.getElementById("adminSite").innerHTML =
           "<p><strong>Site data connected</strong>" + (parts.length ? " — " + esc(parts.join(", ")) + " served from the backend." : ".") +
-          " Edit services, products/packages, testimonials guidance and project photos in the backend sheet.</p>";
+          " Edit packages and items in the tabs above.</p>";
       })
       .catch(function(){});
   }
