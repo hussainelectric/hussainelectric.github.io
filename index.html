@@ -859,53 +859,109 @@ footer{margin-top:64px;background:#061c44;color:#c9d9f2;padding:44px 0 calc(34px
 @media(min-width:900px){.mission{grid-template-columns:1fr 1fr}}
 .mission .card p{margin:0}
 
-/* admin */
-.admin-box{background:var(--surface);border:2px dashed var(--line);border-radius:20px;padding:28px}
+/* admin — premium owner dashboard, navy/orange/green, touch-friendly */
+.admin-box{position:relative;border:2px solid transparent;border-radius:26px;
+  padding:clamp(20px,4vw,34px);
+  background:linear-gradient(var(--surface),var(--surface)) padding-box,
+    linear-gradient(120deg,var(--sun),var(--orange) 38%,var(--green2) 78%,var(--navy2)) border-box;
+  box-shadow:0 26px 60px rgba(8,39,94,.20)}
+@media(prefers-color-scheme:dark){.admin-box{box-shadow:0 26px 60px rgba(0,0,0,.55)}}
 .admin-box p,.admin-box li{color:var(--muted);line-height:1.65}
-.admin-status{font-weight:800;color:var(--orange);font-family:"Archivo",sans-serif;font-size:1.1rem}
+.admin-box h3{font-family:"Archivo",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.admin-status{margin:0;padding:17px 20px;border-radius:18px;color:#fff;
+  font-weight:800;font-family:"Archivo",sans-serif;font-size:1.06rem;line-height:1.45;
+  background:linear-gradient(115deg,#08275e 0%,#0b3a86 55%,#0a6b34 135%);
+  border:1px solid rgba(255,183,3,.5);box-shadow:0 16px 34px rgba(8,39,94,.32),
+    inset 0 -4px 0 rgba(255,183,3,.9)}
+#adminAuth{align-items:flex-end}
+#adminAuth label{font-family:"Archivo",sans-serif}
+#adminAuth input{font-size:1rem;background:var(--bg)}
+#adminAuth .btn,.adm-actions .btn{min-height:58px;font-size:1.02rem;padding-inline:26px}
+#adminAuthNote{background:var(--chip);border-radius:14px;padding:12px 16px}
 .leads{display:grid;gap:12px;margin:18px 0}
-.lead-row{border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:6px}
-.lead-row .st{display:inline-block;background:var(--chip);border-radius:999px;padding:3px 12px;font-weight:800;font-size:.88rem}
-.lead-row select{min-height:46px;border-radius:10px;border:2px solid var(--line);padding:8px 10px;font:inherit;font-weight:700;background:var(--surface);color:var(--ink);width:100%}
+.lead-row{border:1px solid var(--line);border-radius:18px;padding:17px;display:grid;gap:7px;
+  background:var(--surface);box-shadow:0 10px 26px rgba(8,39,94,.09)}
+.lead-row .st{display:inline-block;background:var(--chip);color:var(--ink);
+  border-radius:999px;padding:4px 13px;font-weight:800;font-size:.88rem}
+.lead-row select{min-height:52px;border-radius:13px;border:2px solid var(--line);
+  padding:9px 12px;font:inherit;font-weight:700;background:var(--bg);color:var(--ink);width:100%}
 @media(min-width:900px){
   .lead-row{grid-template-columns:1.2fr 1fr 1fr 1.2fr .8fr .8fr;align-items:center}
 }
 
 /* owner editor (hidden admin): tabs, package/product forms */
-.admin-tabs{display:flex;gap:8px;flex-wrap:nowrap;margin:18px 0 6px}
-.admin-tabs button{flex:1 1 0;min-width:0;min-height:50px;padding:10px 4px;border-radius:999px;
-  border:2px solid var(--line);background:var(--surface);color:var(--ink);
+.admin-tabs{display:flex;gap:6px;flex-wrap:nowrap;margin:20px 0 8px;padding:6px;
+  border-radius:999px;background:var(--chip);border:1px solid var(--line);
+  box-shadow:inset 0 2px 8px rgba(8,39,94,.10)}
+.admin-tabs button{flex:1 1 0;min-width:0;min-height:54px;padding:11px 4px;border-radius:999px;
+  border:2px solid transparent;background:transparent;color:var(--ink);
   font-family:"Archivo",sans-serif;font-weight:800;cursor:pointer;white-space:nowrap;
-  overflow:hidden;text-overflow:ellipsis;font-size:clamp(.74rem,3.5vw,.98rem)}
-.admin-tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  overflow:hidden;text-overflow:ellipsis;font-size:clamp(.74rem,3.5vw,.98rem);
+  transition:background .18s,color .18s,box-shadow .18s}
+.admin-tabs button[aria-selected="true"]{color:#fff;
+  background:linear-gradient(115deg,#08275e,#0b3a86 60%,#0a6b34 140%);
+  box-shadow:0 10px 22px rgba(8,39,94,.35),inset 0 -3px 0 var(--sun)}
+.admin-tabs button:focus-visible,.adm-pkg-del:focus-visible{
+  outline:3px solid var(--orange);outline-offset:2px}
 .admin-panel{min-width:0}
-.admin-panel>p{color:var(--muted);line-height:1.6}
-.admin-msg{display:none;border-radius:12px;padding:13px 16px;font-weight:700;margin:14px 0;line-height:1.5}
+.admin-panel>p{color:var(--muted);line-height:1.6;background:var(--chip);
+  border-radius:16px;padding:14px 17px;margin:14px 0 4px}
+.admin-msg{display:none;border-radius:16px;padding:15px 18px;font-weight:700;margin:14px 0;line-height:1.5}
 .admin-msg.show{display:block}
 .admin-msg.ok{background:#e7f7ee;color:#0a4d2e;border:1.5px solid #9fe0ba}
 .admin-msg.err{background:#fff3e8;color:#8a3a00;border:1.5px solid #ffc79e}
-.adm-item{border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;background:var(--surface);min-width:0}
-.adm-item h3{margin:0 0 14px;font-size:1.15rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.adm-grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.adm-item{border:1px solid var(--line);border-radius:20px;padding:20px;margin:14px 0;
+  background:var(--surface);min-width:0;box-shadow:0 12px 30px rgba(8,39,94,.10)}
+.adm-item h3{margin:0 0 15px;font-size:1.18rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adm-grid{display:grid;gap:15px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:700px){.adm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.adm-wide{grid-column:1/-1}}
-.adm-field{display:grid;gap:7px;font-weight:700;min-width:0;border:0;padding:0;margin:0}
-.adm-field legend{font-weight:700;padding:0;margin-bottom:7px}
-.adm-field input[type="text"],.adm-field textarea{min-height:52px;border-radius:12px;
-  border:2px solid var(--line);padding:12px 14px;font:inherit;font-weight:600;
-  background:var(--surface);color:var(--ink);width:100%}
+.adm-field{display:grid;gap:8px;font-weight:700;min-width:0;border:0;padding:0;margin:0}
+.adm-field legend{font-weight:700;padding:0;margin-bottom:8px}
+.adm-field input[type="text"],.adm-field textarea{min-height:56px;border-radius:14px;
+  border:2px solid var(--line);padding:13px 15px;font:inherit;font-size:1rem;font-weight:600;
+  background:var(--bg);color:var(--ink);width:100%}
 .adm-field textarea{min-height:110px;resize:vertical;line-height:1.5}
 .adm-field input:focus,.adm-field textarea:focus{outline:none;border-color:var(--orange);
   box-shadow:0 0 0 4px rgba(255,183,3,.35)}
 .adm-hint{color:var(--muted);font-weight:500;font-size:.92rem;line-height:1.45}
-.adm-toggle{display:flex;align-items:center;gap:12px;min-height:52px;font-weight:700;cursor:pointer;min-width:0}
-.adm-toggle input{width:26px;height:26px;accent-color:var(--green2);flex:0 0 auto;margin:0}
-.adm-pages{display:flex;flex-wrap:wrap;gap:8px 18px}
-.adm-pages .adm-toggle{min-height:46px}
-.adm-actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 6px}
-.adm-actions .btn{flex:1 1 190px}
-.adm-item .adm-actions{margin-top:14px}
+/* on/off switches (real checkboxes, big touch target) */
+.adm-toggle{display:flex;align-items:center;gap:12px;min-height:54px;font-weight:700;cursor:pointer;min-width:0}
+.adm-toggle input{appearance:none;-webkit-appearance:none;width:54px;height:32px;flex:0 0 auto;
+  margin:0;border-radius:999px;border:2px solid var(--line);background:var(--chip);
+  position:relative;cursor:pointer;transition:background .18s,border-color .18s}
+.adm-toggle input::after{content:"";position:absolute;top:2px;left:2px;width:24px;height:24px;
+  border-radius:50%;background:#fff;box-shadow:0 2px 7px rgba(8,39,94,.35);transition:left .18s}
+.adm-toggle input:checked{background:linear-gradient(115deg,var(--green2),var(--green));
+  border-color:var(--green)}
+.adm-toggle input:checked::after{left:24px}
+.adm-toggle input:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.adm-pages{display:flex;flex-wrap:wrap;gap:8px 20px}
+.adm-pages .adm-toggle{min-height:50px}
+.adm-actions{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 6px}
+.adm-actions .btn{flex:1 1 200px}
+.adm-item .adm-actions{margin-top:15px}
+/* simple package list: name + price, small toggles, delete */
+.adm-pkg{padding:16px 18px;margin:11px 0}
+.adm-pkg-main{display:grid;gap:13px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.adm-pkg .adm-field{font-size:.94rem}
+.adm-pkg .adm-field input[type="text"]{min-height:54px;padding:11px 14px;
+  font-family:"Archivo",sans-serif;font-weight:800}
+.adm-pkg-row{display:flex;flex-wrap:wrap;align-items:center;gap:2px 22px;margin-top:9px}
+.adm-pkg-row .adm-toggle{min-height:48px;font-size:.94rem;gap:10px}
+.adm-pkg-del{margin-left:auto;min-height:48px;padding:9px 17px;border-radius:999px;
+  border:1.5px solid #e5b4a8;background:transparent;color:#b3351b;
+  font:inherit;font-weight:800;font-size:.94rem;cursor:pointer}
+@media(prefers-color-scheme:dark){.adm-pkg-del{border-color:#7a3a2c;color:#ffab91}}
+.pkg .kw.pkg-name{font-size:1.7rem;line-height:1.15;overflow-wrap:anywhere}
+@media(max-width:640px){.pkg .kw.pkg-name{font-size:1.25rem}.pkg h3.pkg-title{white-space:normal}}
 .prod .price{font-family:"Archivo",sans-serif;font-weight:800;color:var(--orange);margin:0 0 16px;line-height:1.35}
-@media(max-width:640px){.admin-box{padding:20px 16px}.adm-item{padding:16px 14px}}
+@media(max-width:640px){
+  .admin-box{padding:18px 14px;border-radius:22px}
+  .adm-item{padding:17px 15px}
+  .adm-pkg{padding:15px 14px}
+  .adm-actions .btn{flex:1 1 150px}
+  .admin-status{font-size:1rem;padding:15px 16px}
+}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 
@@ -1004,7 +1060,7 @@ a.pkg-custom:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
 .proj{position:relative}
 .proj .bd p{color:var(--muted);line-height:1.55;margin:0 0 14px;flex:1}
-.proj .more,.svc .more{font-family:"Archivo",sans-serif;font-weight:800;color:var(--orange)}
+.proj .more,.svc .more,.pkg .more{font-family:"Archivo",sans-serif;font-weight:800;color:var(--orange)}
 .svc .more{display:inline-block;margin-top:8px}
 .sec-more{margin:24px 0 0}
 .sec-more a{font-family:"Archivo",sans-serif;font-weight:800;color:var(--orange);text-decoration:none;font-size:1.05rem}
@@ -4936,9 +4992,10 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
           <div id="adminSite"></div>
         </div>
         <div class="admin-panel" data-admin-panel="packages" hidden>
-          <p>Edit each package, then press <strong>Save Packages</strong>. Price stays hidden on the website until you turn <strong>Show price on website</strong> on for that package. Turn <strong>Visible on website</strong> off to hide a package.</p>
+          <p>Write the <strong>package name</strong> (e.g. 8kW) and its <strong>price</strong>, then press <strong>Save Packages</strong>. Price stays hidden on the website until you turn <strong>Show price</strong> on for that package. Turn <strong>Visible</strong> off to hide a package.</p>
           <div id="adminPkgList"></div>
           <div class="adm-actions">
+            <button class="btn btn-outline" type="button" id="adminAddPackage">+ Add New Package</button>
             <button class="btn btn-call" type="button" id="adminSavePackages">Save Packages</button>
           </div>
         </div>
@@ -4954,7 +5011,7 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
         <ul style="margin:0;padding-left:20px">
           <li><strong>Customer inquiries &amp; leads:</strong> requests are saved to the Google Sheet and also arrive on WhatsApp (<span data-phone-display>0308 0426282</span>).</li>
           <li><strong>Lead status:</strong> status changes save back to the Google Sheet. <strong>Security:</strong> inquiries need the admin key.</li>
-          <li><strong>Packages &amp; items:</strong> edit prices, inclusions and visibility in the Packages and Products / Items tabs above — changes save to the backend and the website picks them up on load.</li>
+          <li><strong>Packages &amp; items:</strong> edit package names and prices in the Packages tab, and items in the Products / Items tab above — changes save to the backend and the website picks them up on load.</li>
           <li><strong>Projects &amp; photos:</strong> add real photos via backend gallery data.</li>
           <li><strong>Services:</strong> from backend site data when connected; otherwise built-in content.</li>
           <li><strong>Testimonials:</strong> rating and link are on the home page.</li>
@@ -5097,19 +5154,19 @@ var SITE = {
   rating: 5.0,
   reviews: 11,
   hours: { monThuSat: "9:45 am – 8:45 pm", fri: "2:45 pm – 8:45 pm", sun: "Closed" },
-  /* Owner package sizes. Built-in defaults: no price shown
-     (showPrice off = "Price on request"). The owner can change
-     price / showPrice / inclusions / note / visible from the
-     hidden admin editor; those values come back from the backend
-     site data on load and override these defaults. */
+  /* Owner packages. Built-in defaults: no price shown
+     (showPrice off = "Price on request"). From the hidden admin
+     editor the owner edits each package's name and price, toggles
+     showPrice / visible, and can add or delete packages; those
+     values come back from the backend site data on load. */
   packages: [
-    {kw:4, title:"4kW Solar System", price:"", showPrice:false, inclusions:"", note:"", visible:true, text:"For smaller homes and everyday load."},
-    {kw:6, title:"6kW Solar System", price:"", showPrice:false, inclusions:"", note:"", visible:true, text:"For a family home's everyday load."},
-    {kw:10, title:"10kW Solar System", price:"", showPrice:false, inclusions:"", note:"", visible:true, text:"For ACs and heavier household load."},
-    {kw:12, title:"12kW Solar System", price:"", showPrice:false, inclusions:"", note:"", visible:true, text:"For larger homes with heavier load."},
-    {kw:15, title:"15kW Solar System", price:"", showPrice:false, inclusions:"", note:"", visible:true, text:"For large homes and small businesses."},
-    {kw:25, title:"25kW Solar System", price:"", showPrice:false, inclusions:"", note:"", visible:true, text:"For big homes, shops and commercial setups."},
-    {kw:50, title:"50kW Solar System", price:"", showPrice:false, inclusions:"", note:"", visible:true, text:"For factories and large commercial load."}
+    {kw:4, name:"4kW", title:"4kW Solar System", price:"", showPrice:false, inclusions:"", note:"", visible:true, text:"For smaller homes and everyday load."},
+    {kw:6, name:"6kW", title:"6kW Solar System", price:"", showPrice:false, inclusions:"", note:"", visible:true, text:"For a family home's everyday load."},
+    {kw:10, name:"10kW", title:"10kW Solar System", price:"", showPrice:false, inclusions:"", note:"", visible:true, text:"For ACs and heavier household load."},
+    {kw:12, name:"12kW", title:"12kW Solar System", price:"", showPrice:false, inclusions:"", note:"", visible:true, text:"For larger homes with heavier load."},
+    {kw:15, name:"15kW", title:"15kW Solar System", price:"", showPrice:false, inclusions:"", note:"", visible:true, text:"For large homes and small businesses."},
+    {kw:25, name:"25kW", title:"25kW Solar System", price:"", showPrice:false, inclusions:"", note:"", visible:true, text:"For big homes, shops and commercial setups."},
+    {kw:50, name:"50kW", title:"50kW Solar System", price:"", showPrice:false, inclusions:"", note:"", visible:true, text:"For factories and large commercial load."}
   ],
   /* Owner-added items (admin Products / Items tab), served by the
      backend site data: {name, price, showPrice, description,
@@ -5284,11 +5341,14 @@ var icons = {
 /* Owner-editable packages/products (hidden admin editor).
    Backend site data may carry:
      packages: [{size, price, showPrice, inclusions, note, visible, showOn}]
+       — size carries the package name the owner typed (e.g. "8kW");
+         the saved list is the package list, so packages the owner
+         added appear as cards and deleted ones stay deleted.
      products: [{name, price, showPrice, description, visible, showOn}]
    A price is shown on the website ONLY when showPrice is true and a
    price is set; otherwise "Price on request". visible:false hides the
-   package/item. Old backend shapes (["6kW",...]) or a failed fetch
-   keep the built-in data, so the site never breaks. */
+   package/item. No package data (or a failed fetch) keeps the
+   built-in packages, so the site never breaks. */
 function parseBool(v, def){
   if (v === true || v === 1) return true;
   if (v === false || v === 0) return false;
@@ -5318,30 +5378,56 @@ function normShowOn(v){
   return v.map(function(x){ return String(x).trim().toLowerCase(); })
     .filter(function(x){ return ITEM_PAGES.indexOf(x) !== -1; });
 }
+/* Built-in packages (the ones with their own detail pages), kept so a
+   saved "6kW" still picks up its built-in text/inclusions defaults. */
+var DEFAULT_PACKAGES = SITE.packages.slice();
+function pkgName(p){
+  if (!p) return "";
+  if (p.name) return String(p.name).trim();
+  if (p.kw) return p.kw + "kW";
+  return String(p.title || "").trim();
+}
+function pkgKwFromName(name){
+  var m = String(name || "").match(/(\d+(?:\.\d+)?)\s*kw\b/i) ||
+          String(name || "").match(/^\s*(\d+(?:\.\d+)?)\s*$/);
+  var kw = m ? parseFloat(m[1]) : NaN;
+  return kw > 0 ? kw : null;
+}
+function isBuiltinPkg(p){
+  return !!p && DEFAULT_PACKAGES.some(function(b){
+    return b.kw === p.kw && pkgName(p).toLowerCase() === (b.kw + "kw");
+  });
+}
 function normPackages(list){
   if (!Array.isArray(list) || !list.length) return SITE.packages;
-  var bySize = {};
+  var seen = {}, out = [];
   list.forEach(function(p){
     if (!p || typeof p !== "object") return;
-    var size = parseFloat(p.size != null ? p.size : (p.kw != null ? p.kw : p.title));
-    if (size > 0) bySize[size] = p;
-  });
-  if (!Object.keys(bySize).length) return SITE.packages;
-  return SITE.packages.map(function(base){
-    var p = bySize[base.kw];
-    if (!p) return base;
-    return {
-      kw: base.kw,
-      title: p.title || base.title,
-      text: p.text || p.description || base.text,
-      price: p.price == null ? (base.price || "") : cleanPrice(p.price),
-      showPrice: parseBool(p.showPrice, base.showPrice || false),
+    var raw = p.size != null ? p.size
+      : (p.name != null ? p.name : (p.kw != null ? p.kw : p.title));
+    var name = String(raw == null ? "" : raw).trim();
+    if (/^\d+(?:\.\d+)?$/.test(name)) name = parseFloat(name) + "kW";
+    if (!name || seen[name.toLowerCase()]) return;
+    seen[name.toLowerCase()] = true;
+    var kw = pkgKwFromName(name);
+    var base = DEFAULT_PACKAGES.filter(function(b){ return b.kw === kw; })[0];
+    var builtin = !!base && name.toLowerCase() === (base.kw + "kw");
+    out.push({
+      kw: kw,
+      name: name,
+      title: builtin ? base.title
+        : (/^\d+(?:\.\d+)?\s*kw$/i.test(name) ? name.replace(/\s+/g, "") + " Solar System" : name),
+      text: p.text || p.description || (builtin ? base.text
+        : "Solar system package — ask us for full details."),
+      price: p.price == null ? "" : cleanPrice(p.price),
+      showPrice: parseBool(p.showPrice, false),
       inclusions: Array.isArray(p.inclusions) ? p.inclusions.join("\n")
-        : (p.inclusions != null ? String(p.inclusions) : (base.inclusions || "")),
-      note: p.note != null ? String(p.note) : (base.note || ""),
-      visible: parseBool(p.visible, base.visible !== false)
-    };
+        : (p.inclusions != null ? String(p.inclusions) : (base ? base.inclusions || "" : "")),
+      note: p.note != null ? String(p.note) : (base ? base.note || "" : ""),
+      visible: parseBool(p.visible, true)
+    });
   });
+  return out.length ? out : SITE.packages;
 }
 function normProducts(list){
   if (!Array.isArray(list)) return SITE.products || [];
@@ -5359,18 +5445,59 @@ function normProducts(list){
     };
   }).filter(Boolean);
 }
-/* Apply package overrides to the static home cards and detail pages:
-   price label, visibility, inclusions list and note. Built-in detail
-   copy is kept and restored when the backend sends no override. */
+/* One package card. Built-in sizes link to their detail page; a
+   package the owner added (no detail page) links to WhatsApp.
+   Price shows only when the owner turned showPrice on. */
+function pkgCardHtml(p, ctaClass){
+  var name = pkgName(p);
+  var big = /^\d+(?:\.\d+)?\s*kw$/i.test(name)
+    ? '<div class="kw">' + esc(parseFloat(name)) + '<small>kW</small></div>'
+    : '<div class="kw pkg-name">' + esc(name) + '</div>';
+  var inner = big + '<h3 class="pkg-title">' + esc(p.title || name) + '</h3>' +
+    '<p>' + esc(p.text || "") + '</p>' +
+    '<div class="price">' + esc(priceLabel(p, t("priceOnRequest"))) + '</div>';
+  if (isBuiltinPkg(p))
+    return '<a class="pkg" href="#/package-' + esc(p.kw) + 'kw" aria-label="' +
+      esc(p.title) + ' — view package details">' + inner +
+      '<span class="' + ctaClass + '">View Package \u2192</span></a>';
+  return '<a class="pkg" target="_blank" rel="noopener" href="' +
+    esc(waLink("Assalamualaikum! Please share details and price for the " + name + " package.")) +
+    '" aria-label="' + esc(name) + ' package — ask on WhatsApp">' + inner +
+    '<span class="' + ctaClass + '">Ask on WhatsApp \u2192</span></a>';
+}
+/* Sync the static home cards and detail pages with the package list:
+   price label, visibility (a deleted/hidden built-in card goes away),
+   inclusions list and note, plus a home card for each owner-added
+   package. Built-in detail copy is kept and restored when the
+   backend sends no override. */
 function applyPackageDetailOverrides(){
-  SITE.packages.forEach(function(p){
+  DEFAULT_PACKAGES.forEach(function(b){
     var card = document.querySelector(
-      '#home-packages a.pkg[href="#/package-' + p.kw + 'kw"]');
-    if (card){
-      card.hidden = p.visible === false;
+      '#home-packages a.pkg[href="#/package-' + b.kw + 'kw"]');
+    if (!card) return;
+    var p = SITE.packages.filter(function(x){
+      return isBuiltinPkg(x) && x.kw === b.kw;
+    })[0];
+    card.hidden = !p || p.visible === false;
+    if (p){
       var cp = card.querySelector(".price");
       if (cp) cp.textContent = priceLabel(p);
     }
+  });
+  var homeGrid = document.querySelector("#home-packages .pkgs");
+  if (homeGrid){
+    homeGrid.querySelectorAll("[data-owner-pkg]").forEach(function(el){ el.remove(); });
+    SITE.packages.filter(function(p){
+      return p.visible !== false && !isBuiltinPkg(p);
+    }).forEach(function(p){
+      var tpl = document.createElement("template");
+      tpl.innerHTML = pkgCardHtml(p, "more").trim();
+      var card = tpl.content.firstElementChild;
+      if (card){ card.setAttribute("data-owner-pkg", ""); homeGrid.appendChild(card); }
+    });
+  }
+  SITE.packages.forEach(function(p){
+    if (!isBuiltinPkg(p)) return;
     var page = document.querySelector('[data-page="package-' + p.kw + 'kw"]');
     if (!page) return;
     var dp = page.querySelector(".pkg-hero .price");
@@ -5449,11 +5576,7 @@ function renderGallery(){
 function renderPackages(){
   var visiblePkgs = SITE.packages.filter(function(p){ return p.visible !== false; });
   document.getElementById("pkgGrid").innerHTML = visiblePkgs.map(function(p){
-    return '<a class="pkg" href="#/package-' + esc(p.kw) + 'kw" aria-label="' +
-      esc(p.title) + ' — view package details"><div class="kw">' + esc(p.kw) + '<small>kW</small></div>' +
-      '<h3>' + esc(p.title) + '</h3><p>' + esc(p.text) + '</p>' +
-      '<div class="price">' + esc(priceLabel(p, t("priceOnRequest"))) + '</div>' +
-      '<span class="btn btn-call btn-sm">View Package \u2192</span></a>';
+    return pkgCardHtml(p, "btn btn-call btn-sm");
   }).join("") +
   '<a class="pkg pkg-custom" href="#/custom-package" aria-label="Custom package — open the Build My Package page"><div class="kw">Custom</div>' +
     '<h3>' + esc(t("customCardTitle")) + '</h3><p>' + esc(t("customCardText")) + '</p>' +
@@ -5462,7 +5585,7 @@ function renderPackages(){
   var qSize = document.getElementById("qSize"), keep = qSize.value;
   qSize.innerHTML = '<option value="Not sure — please guide me">' + esc(t("notSure")) + '</option>' +
     visiblePkgs.map(function(p){
-      return '<option value="' + esc(p.kw) + 'kW">' + esc(p.kw) + 'kW</option>';
+      return '<option value="' + esc(pkgName(p)) + '">' + esc(pkgName(p)) + '</option>';
     }).join("");
   if (keep) qSize.value = keep;
 }
@@ -5634,7 +5757,10 @@ var bill = document.getElementById("bill"), billNum = document.getElementById("b
 function pickSize(neededKw){
   var visible = SITE.packages.filter(function(p){ return p.visible !== false; });
   var sizes = (visible.length ? visible : SITE.packages)
-    .map(function(p){ return p.kw; }).sort(function(a,b){ return a-b; });
+    .map(function(p){ return p.kw; })
+    .filter(function(kw){ return kw > 0; })
+    .sort(function(a,b){ return a-b; });
+  if (!sizes.length) sizes = DEFAULT_PACKAGES.map(function(p){ return p.kw; });
   for (var i = 0; i < sizes.length; i++) if (sizes[i] >= neededKw) return sizes[i];
   return sizes[sizes.length - 1];
 }
@@ -6368,28 +6494,26 @@ document.getElementById("adminTabs").addEventListener("click", function(e){
   var b = e.target.closest ? e.target.closest("[data-admin-tab]") : null;
   if (b) switchAdminTab(b.getAttribute("data-admin-tab"));
 });
+/* Simple package row: name + price, small Show price / Visible
+   toggles, delete. Inclusions/note already saved for a package are
+   carried over on save (see collectPackages), just not edited here. */
 function pkgEditorHtml(p){
-  return '<div class="adm-item" data-pkg-size="' + esc(p.kw) + '">' +
-    '<h3>' + esc(p.kw) + 'kW Solar System</h3><div class="adm-grid">' +
+  p = p || {name:"", price:"", showPrice:false, visible:true};
+  var name = pkgName(p);
+  return '<div class="adm-item adm-pkg" data-pkg-item data-pkg-orig="' + esc(name) + '">' +
+    '<div class="adm-pkg-main">' +
+    '<label class="adm-field">Package name' +
+      '<input type="text" data-pkg-field="name" value="' + esc(name) + '" ' +
+      'placeholder="e.g. 8kW" autocomplete="off"></label>' +
     '<label class="adm-field">Price (Rs)' +
       '<input type="text" inputmode="numeric" data-pkg-field="price" value="' +
-        esc(p.price || "") + '" placeholder="e.g. 850000">' +
-      '<small class="adm-hint">Leave empty for &ldquo;Price on request&rdquo;.</small></label>' +
-    '<div class="adm-field">Website display' +
+        esc(p.price || "") + '" placeholder="e.g. 850000" autocomplete="off"></label>' +
+    '</div><div class="adm-pkg-row">' +
       '<label class="adm-toggle"><input type="checkbox" data-pkg-field="showPrice"' +
-        (p.showPrice ? " checked" : "") + '><span>Show price on website</span></label>' +
+        (p.showPrice ? " checked" : "") + '><span>Show price</span></label>' +
       '<label class="adm-toggle"><input type="checkbox" data-pkg-field="visible"' +
-        (p.visible !== false ? " checked" : "") + '><span>Visible on website</span></label>' +
-      '<small class="adm-hint">Show price is off by default — visitors see &ldquo;Price on request&rdquo;.</small></div>' +
-    '<label class="adm-field adm-wide">Inclusions (one item per line)' +
-      '<textarea data-pkg-field="inclusions" rows="5" ' +
-      'placeholder="12 x Canadian Solar N-Type bifacial plates, 585W each&#10;6kW hybrid inverter, 3-year warranty&#10;Installation &amp; testing">' +
-      esc(p.inclusions || "") + '</textarea>' +
-      '<small class="adm-hint">Leave empty to keep the inclusions already on the package page.</small></label>' +
-    '<label class="adm-field adm-wide">Note' +
-      '<input type="text" data-pkg-field="note" value="' + esc(p.note || "") + '" ' +
-      'placeholder="e.g. Note: earthing is not included in this package.">' +
-      '<small class="adm-hint">Shown under the inclusions. Leave empty to keep the current note.</small></label>' +
+        (p.visible !== false ? " checked" : "") + '><span>Visible</span></label>' +
+      '<button class="adm-pkg-del" type="button" data-pkg-delete>Delete</button>' +
     '</div></div>';
 }
 function prodEditorHtml(item){
@@ -6427,8 +6551,9 @@ function prodEditorHtml(item){
     '</div></div>';
 }
 function renderAdminEditor(){
-  document.getElementById("adminPkgList").innerHTML =
-    SITE.packages.map(pkgEditorHtml).join("");
+  document.getElementById("adminPkgList").innerHTML = SITE.packages.length
+    ? SITE.packages.map(pkgEditorHtml).join("")
+    : '<p class="adm-hint" data-pkg-empty>No packages yet. Press <strong>+ Add New Package</strong> to add one.</p>';
   var prods = SITE.products || [];
   document.getElementById("adminProdList").innerHTML = prods.length
     ? prods.map(prodEditorHtml).join("")
@@ -6444,6 +6569,31 @@ function refreshAdminEditor(){
   var el = document.getElementById(id);
   el.addEventListener("input", function(){ adminEditorDirty = true; });
   el.addEventListener("change", function(){ adminEditorDirty = true; });
+});
+document.getElementById("adminPkgList").addEventListener("click", function(e){
+  var b = e.target.closest ? e.target.closest("[data-pkg-delete]") : null;
+  if (!b) return;
+  var item = b.closest("[data-pkg-item]");
+  if (item) item.remove();
+  adminEditorDirty = true;
+  var list = document.getElementById("adminPkgList");
+  if (!list.querySelector("[data-pkg-item]"))
+    list.innerHTML = '<p class="adm-hint" data-pkg-empty>No packages left. Press <strong>+ Add New Package</strong> to add one, then <strong>Save Packages</strong>.</p>';
+  adminMsg("Package removed from the list — press Save Packages to apply it on the website.", true);
+});
+document.getElementById("adminAddPackage").addEventListener("click", function(){
+  var list = document.getElementById("adminPkgList");
+  var empty = list.querySelector("[data-pkg-empty]");
+  if (empty) empty.remove();
+  list.insertAdjacentHTML("beforeend", pkgEditorHtml(null));
+  adminEditorDirty = true;
+  var items = list.querySelectorAll("[data-pkg-item]");
+  var last = items[items.length - 1];
+  if (last){
+    last.scrollIntoView({behavior:"smooth", block:"center"});
+    var nameInput = last.querySelector('[data-pkg-field="name"]');
+    if (nameInput) nameInput.focus();
+  }
 });
 document.getElementById("adminProdList").addEventListener("click", function(e){
   var b = e.target.closest ? e.target.closest("[data-prod-delete]") : null;
@@ -6470,21 +6620,40 @@ document.getElementById("adminAddProduct").addEventListener("click", function(){
     if (nameInput) nameInput.focus();
   }
 });
+/* Package list for the backend: size carries the package name.
+   Blank rows are skipped; a price without a name, a duplicate name,
+   or an empty list is reported instead of saving. Inclusions/note
+   already saved for a package are carried over unchanged. */
 function collectPackages(){
-  return Array.prototype.map.call(
-    document.querySelectorAll("[data-pkg-size]"), function(el){
-      function field(n){ return el.querySelector('[data-pkg-field="' + n + '"]'); }
-      var price = cleanPrice(field("price").value);
-      return {
-        size: Number(el.getAttribute("data-pkg-size")),
-        price: price ? Number(price) : "",
-        showPrice: field("showPrice").checked,
-        inclusions: field("inclusions").value.trim(),
-        note: field("note").value.trim(),
-        visible: field("visible").checked,
-        showOn: ["home", "packages"]
-      };
+  var items = [], seen = {}, error = "";
+  document.querySelectorAll("[data-pkg-item]").forEach(function(el){
+    function field(n){ return el.querySelector('[data-pkg-field="' + n + '"]'); }
+    var name = field("name").value.trim().replace(/\s+/g, " ");
+    var price = cleanPrice(field("price").value);
+    if (!name && !price) return; /* blank row: skip */
+    if (!name){ error = "Every package needs a name — please write it (e.g. 8kW) or delete that row."; return; }
+    if (seen[name.toLowerCase()]){
+      error = "\u201C" + name + "\u201D is already in the list — change that package\u2019s price instead of adding it again.";
+      return;
+    }
+    seen[name.toLowerCase()] = true;
+    var orig = (el.getAttribute("data-pkg-orig") || "").toLowerCase();
+    var prev = SITE.packages.filter(function(x){
+      return pkgName(x).toLowerCase() === orig;
+    })[0] || {};
+    items.push({
+      size: name,
+      price: price ? Number(price) : "",
+      showPrice: field("showPrice").checked,
+      inclusions: prev.inclusions || "",
+      note: prev.note || "",
+      visible: field("visible").checked,
+      showOn: ["home", "packages"]
     });
+  });
+  if (!error && !items.length)
+    error = "Add at least one package before saving.";
+  return error ? {error: error} : {items: items};
 }
 function collectProducts(){
   var items = [], error = "";
@@ -6544,7 +6713,9 @@ function saveAdminList(action, listKey, list, btn, label){
     .then(function(){ btn.disabled = false; });
 }
 document.getElementById("adminSavePackages").addEventListener("click", function(){
-  saveAdminList("savePackages", "packages", collectPackages(), this, "Packages");
+  var got = collectPackages();
+  if (got.error){ adminMsg(got.error, false); return; }
+  saveAdminList("savePackages", "packages", got.items, this, "Packages");
 });
 document.getElementById("adminSaveProducts").addEventListener("click", function(){
   var got = collectProducts();
