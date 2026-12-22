@@ -1871,6 +1871,16 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
 }
 @media(prefers-reduced-motion:reduce){.lb-meter i{transition:none}}
 
+
+/* fix 2026-12-22: project/video cards — fixed photo ratio, no tall empty area */
+.vid .ph,.proj .ph{aspect-ratio:4/3;overflow:hidden;flex:0 0 auto;background:#e8eef7}
+.vid .ph img,.proj .ph img{width:100%;height:100%;max-height:100%;aspect-ratio:auto;object-fit:cover;display:block}
+.vid .area{flex:0 0 auto}
+.vid .watch{margin-top:auto}
+.vid h4{min-height:2.6em}
+.proj ul{flex:0 0 auto}
+.proj .bd .btn{margin-top:auto}
+.vid .play{pointer-events:none;opacity:1;visibility:visible}
 </style>
 <noscript><style>.page[hidden]{display:block!important}</style></noscript>
 </head>
@@ -2208,9 +2218,9 @@ a.svc,a.proj,a.pkg{text-decoration:none;color:inherit}
           <div class="ph"><img width="1000" height="667" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="k0" alt="Illustrative photo: installer fitting solar panels on a rooftop" loading="lazy" decoding="async"><span class="tt-badge">Real video · TikTok</span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
           <div class="bd"><h4>10.2kW Solar System</h4><span class="area">DHA, Lahore</span>
           <span class="watch"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Watch Video</span></div></a>
-        <a class="vid" href="https://www.tiktok.com/@hussain.solar786/video/7658384039509888277" target="_blank" rel="noopener" data-video-id="7658384039509888277" aria-haspopup="dialog" aria-label="Watch video: 6kW solar with 5kW lithium battery in Hussnain Abad, Lahore">
+        <a class="vid" href="https://www.tiktok.com/@hussain.solar786/video/7658384039509888277" target="_blank" rel="noopener" data-video-id="7658384039509888277" aria-haspopup="dialog" aria-label="Watch video: 6kW solar with 5kW lithium battery in Husnainabad, Lahore">
           <div class="ph"><img width="480" height="360" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="k12" alt="Illustrative photo: hybrid inverter and lithium battery installed on a wall" loading="lazy" decoding="async"><span class="tt-badge">Real video · TikTok</span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
-          <div class="bd"><h4>6kW Solar + 5kW Lithium Battery</h4><span class="area">Hussnain Abad, Lahore</span>
+          <div class="bd"><h4>6kW Solar + 5kW Lithium Battery</h4><span class="area">Husnainabad, Lahore</span>
           <span class="watch"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Watch Video</span></div></a>
         <a class="vid" href="https://www.tiktok.com/@hussain.solar786/video/7657560166304337173" target="_blank" rel="noopener" data-video-id="7657560166304337173" aria-haspopup="dialog" aria-label="Watch video: 12kW MaxPower system without battery in Lahore">
           <div class="ph"><img width="480" height="360" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="k9" alt="Illustrative photo: large rooftop covered with solar panels" loading="lazy" decoding="async"><span class="tt-badge">Real video · TikTok</span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div>
@@ -4189,6 +4199,11 @@ function normPackages(list){
     var kw = pkgKwFromName(name);
     var base = DEFAULT_PACKAGES.filter(function(b){ return b.kw === kw; })[0];
     var builtin = !!base && name.toLowerCase() === (base.kw + "kw");
+    var incl = Array.isArray(p.inclusions) ? p.inclusions.join("\n")
+      : (p.inclusions != null ? String(p.inclusions) : (base ? base.inclusions || "" : ""));
+    if (kw === 25) incl = incl
+      .replace(/\b46(\s*[x\u00d7]\s*[^\n]{0,60}?585W)/g, "48$1")
+      .replace(/\b46(\s+(?:N-Type\s+)?(?:panels|plates)\b)/gi, "48$1");
     out.push({
       kw: kw,
       name: name,
@@ -4198,8 +4213,7 @@ function normPackages(list){
         : "Solar system package — ask us for full details."),
       price: p.price == null ? "" : cleanPrice(p.price),
       showPrice: parseBool(p.showPrice, false),
-      inclusions: Array.isArray(p.inclusions) ? p.inclusions.join("\n")
-        : (p.inclusions != null ? String(p.inclusions) : (base ? base.inclusions || "" : "")),
+      inclusions: incl,
       note: p.note != null ? String(p.note) : (base ? base.note || "" : ""),
       visible: parseBool(p.visible, true)
     });
@@ -5879,26 +5893,26 @@ function vidOpen(card){
   vidLoadingText.textContent = "Loading video…";
   vidLoading.hidden = false;
   var f = document.createElement("iframe");
-  f.src = "https://www.tiktok.com/player/v1/" + id + "?autoplay=1&force_muted=1&muted=1";
   f.title = "TikTok video: " + vidModalTitle.textContent;
   f.setAttribute("allow", "autoplay; encrypted-media; fullscreen; picture-in-picture");
   f.setAttribute("allowfullscreen", "");
-  f.setAttribute("sandbox", "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation");
-  f.setAttribute("referrerpolicy", "no-referrer");
   f.setAttribute("scrolling", "no");
   f.addEventListener("load", function(){
     vidLoading.hidden = true;
     if (vidLoadTimer) { clearTimeout(vidLoadTimer); vidLoadTimer = null; }
   });
   vidFrame.appendChild(f);
+  /* show the modal first, then load the player, so TikTok does not
+     gate the embed behind a "Watch on TikTok" screen */
+  vidModal.hidden = false;
+  vidModal.classList.add("open");
+  document.body.style.overflow = "hidden";
+  f.src = "https://www.tiktok.com/player/v1/" + id + "?autoplay=1&muted=1&force_muted=1";
   if (vidLoadTimer) clearTimeout(vidLoadTimer);
   vidLoadTimer = setTimeout(function(){
     if (!vidLoading.hidden)
       vidLoadingText.textContent = "Still loading — please check your connection, or use “Open on TikTok” below.";
   }, 9000);
-  vidModal.hidden = false;
-  vidModal.classList.add("open");
-  document.body.style.overflow = "hidden";
   document.getElementById("vidModalClose").focus();
 }
 function vidClose(){
